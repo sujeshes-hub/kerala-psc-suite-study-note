@@ -744,7 +744,10 @@
 .locked::after{content:"⏸ പരീക്ഷ താൽക്കാലികമായി നിർത്തിവെച്ചിരിക്കുന്നു (Paused)";display:block;text-align:center;padding:36px 12px;font-weight:700;color:var(--amber)}
 .match-tbl{margin:0 0 16px}
 .match-tbl th,.match-tbl td{vertical-align:top}
-.q-text{margin-bottom:12px}
+.q-text{margin-bottom:12px;font-weight:400}
+.q-text strong{font-weight:700}
+.opt-text{font-weight:400}
+.option-item{font-weight:400}
 .start-note{margin:10px 0 0;font-size:.92rem;color:var(--text-muted)}
 @media print{.topbar,.btn,.tabs,.theme-group,.modal-backdrop{display:none !important}
 #tabTopicPanel,#tabKeyPanel,#tabReviewPanel{display:block !important}.card{box-shadow:none}}
@@ -1441,6 +1444,14 @@ function escapeHTML(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+// Bold ONLY the words that decide how the question must be read (correct / not correct / except / most ...).
+const KEY_WORDS = new RegExp(
+  "(ശരിയല്ലാത്തത്|ശരിയല്ലാത്തവ|ശരിയല്ലാത്ത|തെറ്റായത്|തെറ്റായ|അശുദ്ധമായത്|അശുദ്ധമായ|ശുദ്ധമായത്|ശുദ്ധമായ|ശരിയായത്|ശരിയായ|ഉൾപ്പെടാത്തത്|ഉൾപ്പെടാത്ത|ഒഴികെ|ഏറ്റവും)(?![\\u0D00-\\u0D7F])" +
+  "|\\b(NOT|EXCEPT|INCORRECT|INCORRECTLY|FALSE|LEAST|not|except|incorrect|incorrectly|false|least|correct|correctly)\\b", "g");
+function emphasize(text) {
+  return escapeHTML(text).replace(KEY_WORDS, m => "<strong>" + m + "</strong>");
+}
+
 function tableHTML(q) {
   if (!q.table || !q.table.length) return "";
   let h = '<div class="table-wrap"><table class="match-tbl"><thead><tr><th>' + escapeHTML(q.table[0][0]) +
@@ -1481,7 +1492,7 @@ function renderQuestion() {
   else if (isReviewed) { sb.classList.add("badge-amber"); sb.textContent = "Marked for Review"; }
   else sb.textContent = "Unanswered";
 
-  $("qText").textContent = q.question;
+  $("qText").innerHTML = emphasize(q.question);
   $("qTable").innerHTML = tableHTML(q);
 
   const box = $("optionsContainer");
@@ -1790,7 +1801,7 @@ function renderDetailedReview() {
     card.className = "review-card";
     card.innerHTML = '<div class="q-meta"><div class="badge-row">' + badges.join("") + "</div>" +
       (isCorrect ? '<span class="badge badge-green">Correct (+1)</span>' : isWrong ? '<span class="badge badge-red">Wrong (−' + fmtNeg(state.negativeMark) + ")</span>" : '<span class="badge">Unanswered (0)</span>') +
-      '</div><div class="q-text">' + escapeHTML(q.question) + "</div>" + tableHTML(q) + '<div class="options-list">' + opts + "</div>" + buildExplanationHTML(i);
+      '</div><div class="q-text">' + emphasize(q.question) + "</div>" + tableHTML(q) + '<div class="options-list">' + opts + "</div>" + buildExplanationHTML(i);
     list.appendChild(card);
   });
   if (!shown) list.innerHTML = '<p style="color:var(--text-muted);">ഈ ഫിൽട്ടറിൽ ചോദ്യങ്ങളൊന്നുമില്ല.</p>';
