@@ -6,6 +6,32 @@
    ===================================================================== */
 window.MOCK_TESTS_SUBJECTS = [
   {
+    "id": "kerala-psc-comparison-tables-2026",
+    "key": "kerala-psc-comparison-tables-2026",
+    "title": "കേരള PSC — സമ്പൂർണ്ണ താരതമ്യ പട്ടികകൾ &amp; റിവിഷൻ ഗൈഡ് (2026)",
+    "titleMl": "",
+    "updated": "2026-12-02 08:41:46",
+    "desc": "Question paper",
+    "file": "kerala_psc_comparison_tables_2026.html",
+    "qs": 0,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "Uncategorised"
+  },
+  {
+    "id": "kpsc-current-affairs-mock-test-nov2025-nov2026-improved",
+    "key": "kpsc-current-affairs-mock-test-nov2025-nov2026-improved",
+    "title": "KPSC Degree Level – Current Affairs Mock Test (Nov 2025 – Nov 2026)",
+    "titleMl": "",
+    "updated": "2026-12-02 08:41:46",
+    "desc": "92 questions",
+    "file": "kpsc_current_affairs_mock_test_nov2025_nov2026_improved.html",
+    "qs": 92,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "Current Affairs"
+  },
+  {
     "id": "psq-important-acts-mock-test-100q",
     "key": "psq-important-acts-mock-test-100q",
     "title": "KPSC Mock Test – (XI) Important Acts – 100 Q",
