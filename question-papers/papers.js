@@ -7,6 +7,32 @@
    ===================================================================== */
 window.KPSC_PAPERS = [
   {
+    "id": "kerala-psc-comparison-tables-2026",
+    "kind": "html",
+    "title": "കേരള PSC — സമ്പൂർണ്ണ താരതമ്യ പട്ടികകൾ &amp; റിവിഷൻ ഗൈഡ് (2026)",
+    "titleMl": "",
+    "url": "subjects/kerala_psc_comparison_tables_2026.html",
+    "file": "question-papers/subjects/kerala_psc_comparison_tables_2026.html",
+    "qs": 0,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "",
+    "updated": "2026-12-02 08:41:46"
+  },
+  {
+    "id": "kpsc-current-affairs-mock-test-nov2025-nov2026-improved",
+    "kind": "html",
+    "title": "KPSC Degree Level – Current Affairs Mock Test (Nov 2025 – Nov 2026)",
+    "titleMl": "",
+    "url": "subjects/kpsc_current_affairs_mock_test_nov2025_nov2026_improved.html",
+    "file": "question-papers/subjects/kpsc_current_affairs_mock_test_nov2025_nov2026_improved.html",
+    "qs": 92,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "",
+    "updated": "2026-12-02 08:41:46"
+  },
+  {
     "id": "qp-002",
     "kind": "json",
     "title": "Full Length Mock Test 2",
@@ -16,7 +42,7 @@ window.KPSC_PAPERS = [
     "qs": 100,
     "duration": 75,
     "tag": "573",
-    "updated": "2026-11-29 07:33:31"
+    "updated": "2026-12-02 08:41:46"
   },
   {
     "id": "qp-001",
@@ -28,7 +54,7 @@ window.KPSC_PAPERS = [
     "qs": 99,
     "duration": 74,
     "tag": "573",
-    "updated": "2026-11-29 07:33:31"
+    "updated": "2026-12-02 08:41:46"
   },
   {
     "id": "qp-573-bio-001",
@@ -40,7 +66,7 @@ window.KPSC_PAPERS = [
     "qs": 25,
     "duration": 12,
     "tag": "573",
-    "updated": "2026-11-29 07:33:31"
+    "updated": "2026-12-02 08:41:46"
   },
   {
     "id": "psq-important-acts-mock-test-100q",
