@@ -101,6 +101,22 @@
   .chips a:hover{background:var(--primary); color:#fff; border-color:var(--primary);}
   .chips a.done{background:var(--green); border-color:var(--green); color:#fff;}
 
+
+  /* Toolbar Show / Hide */
+  .tb-head{display:flex; justify-content:flex-end; margin:-4px 0 8px;}
+  .tb-toggle{min-height:40px; font-size:.84rem;}
+  nav.revision-tools[hidden]{display:none!important;}
+  .tb-show-wrap{
+    position:sticky; top:8px; z-index:31;
+    display:none; justify-content:flex-end; margin:0 0 12px;
+    pointer-events:none;
+  }
+  .tb-show-wrap.on{display:flex;}
+  .tb-show-wrap .tool-btn{
+    pointer-events:auto; background:var(--surface); box-shadow:var(--shadow);
+  }
+  .tb-show-wrap .tool-btn:hover{background:var(--primary);}
+
   /* Concept Map & Rapid Cards */
   section.panel{
     background:var(--surface); border:1px solid var(--border);
@@ -407,7 +423,7 @@
   @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto!important;}}
   @media print{
     body{background:#fff; color:#000; padding:0; font-size:10pt;}
-    nav.revision-tools,#toTop,.vp-zoom-hint,.fc-controls,.map-controls{display:none!important;}
+    nav.revision-tools,.tb-head,.tb-show-wrap,#toTop,.vp-zoom-hint,.fc-controls,.map-controls{display:none!important;}
     details.card,details.map-table-wrap{break-inside:avoid; box-shadow:none;}
     details:not([open]) > .content{display:block!important;}
   }
@@ -429,7 +445,13 @@
   </div>
 </header>
 
-<nav class="revision-tools" aria-label="റിവിഷൻ നിയന്ത്രണങ്ങൾ">
+<div class="tb-show-wrap" id="tbShowWrap">
+  <button type="button" class="tool-btn tb-toggle" id="tbShowBtn" aria-controls="revisionTools" aria-expanded="false">🔽 ടൂൾബാർ കാണിക്കുക (Show)</button>
+</div>
+<nav class="revision-tools" id="revisionTools" aria-label="റിവിഷൻ നിയന്ത്രണങ്ങൾ">
+  <div class="tb-head">
+    <button type="button" class="tool-btn tb-toggle" id="tbHideBtn" aria-controls="revisionTools" aria-expanded="true">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+  </div>
   <div class="search-row">
     <input id="noteSearch" type="search" placeholder="🔎 തിരയുക (ഉദാ: ഓം, ലെൻസ്, 4°C, കൂടംകുളം, VSSC, പ്രിസം)..." aria-label="നോട്ടുകളിൽ തിരയുക">
     <button class="tool-btn" type="button" id="filterStar">⭐ 5-Star മാത്രം</button>
@@ -451,6 +473,39 @@
     <a href="#flashcards-sec">🃏 ഫ്ലാഷ് കാർഡ്</a>
   </div>
 </nav>
+<script>
+(function(){
+  var KEY = 'psc-physics-v3-toolbar-hidden';
+  var nav = document.getElementById('revisionTools');
+  var wrap = document.getElementById('tbShowWrap');
+  var showBtn = document.getElementById('tbShowBtn');
+  var hideBtn = document.getElementById('tbHideBtn');
+  if(!nav || !wrap || !showBtn || !hideBtn) return;
+  var mem = null;
+
+  function save(hidden){
+    mem = hidden ? '1' : '0';
+    try { localStorage.setItem(KEY, mem); } catch(e){}
+  }
+  function load(){
+    try { var v = localStorage.getItem(KEY); if(v !== null) return v === '1'; } catch(e){}
+    return mem === '1';
+  }
+  function apply(hidden){
+    if(hidden){ nav.setAttribute('hidden',''); } else { nav.removeAttribute('hidden'); }
+    wrap.classList.toggle('on', hidden);
+    hideBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    showBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+  }
+  hideBtn.addEventListener('click', function(){
+    apply(true); save(true); showBtn.focus({preventScroll:true});
+  });
+  showBtn.addEventListener('click', function(){
+    apply(false); save(false); hideBtn.focus({preventScroll:true});
+  });
+  apply(load());
+})();
+</script>
 
 <main id="main-content">
 

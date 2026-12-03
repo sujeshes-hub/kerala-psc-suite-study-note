@@ -55,6 +55,17 @@
     position:sticky;top:6px;z-index:40;background:var(--card);border:1px solid var(--line);
     box-shadow:0 6px 20px rgba(15,23,42,.1);border-radius:14px;padding:12px;margin:0 0 14px;
   }
+
+  /* ===== Toolbar Show/Hide toggle ===== */
+  .tools-toggle{
+    position:sticky;top:6px;z-index:45;display:block;margin:0 0 8px auto;
+    border:1px solid var(--line);background:var(--card);color:var(--accent2);
+    padding:9px 14px;border-radius:10px;font:inherit;font-size:.84rem;font-weight:700;
+    cursor:pointer;min-height:44px;box-shadow:0 4px 14px rgba(15,23,42,.12);transition:.15s;
+  }
+  .tools-toggle:hover,.tools-toggle:focus-visible{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .revision-tools{top:60px;}
+  .revision-tools[hidden]{display:none!important;}
   .search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
   .search-box{flex:1;min-width:200px;display:flex;gap:4px;}
   .search-box input{
@@ -345,6 +356,7 @@
   @media(max-width:600px){
     body{padding:6px 6px 64px;font-size:.96rem;}
     .revision-tools{position:static;}
+    .tools-toggle{font-size:.8rem;padding:8px 12px;}
     summary{padding:12px 10px;gap:7px;flex-wrap:wrap;}
     .content{padding:12px 10px 16px;}
     .toc-grid{grid-template-columns:1fr;}
@@ -354,7 +366,7 @@
   }
   @media print{
     body{background:#fff!important;color:#000!important;padding:0!important;font-size:10pt;}
-    .revision-tools,.btt-btn,.zoom-btn,.mcq-controls,.atlas-tabs,.map-filter-bar,.skip-link{display:none!important;}
+    .revision-tools,.tools-toggle,.btt-btn,.zoom-btn,.mcq-controls,.atlas-tabs,.map-filter-bar,.skip-link{display:none!important;}
     details.card{box-shadow:none;border:1px solid #999;break-inside:avoid;}
     details.card:not([open]) > .content{display:block!important;}
     .atlas-panel[hidden]{display:block!important;margin-top:16px;}
@@ -385,7 +397,8 @@
   </div>
 </header>
 
-<section class="revision-tools" aria-label="റിവിഷൻ ടൂളുകൾ">
+<button type="button" class="tools-toggle" id="toolsToggle" aria-controls="revisionTools" aria-expanded="true">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+<section class="revision-tools" id="revisionTools" aria-label="റിവിഷൻ ടൂളുകൾ">
   <div class="search-row">
     <div class="search-box">
       <input id="noteSearch" type="search" placeholder="🔎 വിഷയം / പദ്ധതി / കമ്മിറ്റി / ബാങ്ക് / ആർട്ടിക്കിൾ തിരയുക..." aria-label="നോട്ടുകളിൽ തിരയുക">
@@ -414,6 +427,24 @@
   </div>
   <div class="progress-track" aria-hidden="true"><span id="reviewProgress"></span></div>
 </section>
+<script>
+(function(){
+  var KEY='econ_toolbar_hidden', mem=null;
+  var btn=document.getElementById('toolsToggle'), bar=document.getElementById('revisionTools');
+  if(!btn||!bar) return;
+  function load(){ try{ return localStorage.getItem(KEY); }catch(e){ return mem; } }
+  function save(v){ try{ localStorage.setItem(KEY,v); }catch(e){ mem=v; } }
+  function apply(hidden){
+    bar.hidden=hidden;
+    btn.setAttribute('aria-expanded', hidden?'false':'true');
+    btn.textContent=hidden?'🔽 ടൂൾബാർ കാണിക്കുക (Show)':'🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+  apply(load()==='1');
+  btn.addEventListener('click',function(){
+    var h=!bar.hidden; apply(h); save(h?'1':'0');
+  });
+})();
+</script>
 
 <div class="study-tip">
   <strong>💡 പ്രോ ടിപ്പ്:</strong> <strong>"🎯 ക്വിസ് മോഡ്"</strong> ഓൺ ആക്കിയാൽ പ്രധാന ഉത്തരങ്ങൾ മറയും — ക്ലിക്ക് ചെയ്തോ <code>Enter</code>/<code>Space</code> അമർത്തിയോ ഓരോന്നും തുറന്ന് സ്വയം പരീക്ഷിക്കാം. മുകളിലെ <strong>ഭൂപടത്തിൽ</strong> ക്ലിക്ക് ചെയ്താൽ പ്രധാന PSC കേന്ദ്രങ്ങൾ ഒറ്റനോട്ടത്തിൽ കാണാം!
