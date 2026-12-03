@@ -7,6 +7,42 @@
    ===================================================================== */
 window.KPSC_PAPERS = [
   {
+    "id": "qp-002",
+    "kind": "json",
+    "title": "Full Length Mock Test 2",
+    "titleMl": "പൂർണ്ണ ദൈർഘ്യ മോക്ക് ടെസ്റ്റ് 2",
+    "url": "../mock-test.html?paper=question-papers/573/qp-573-002-full-mock-2.json",
+    "data": "question-papers/573/qp-573-002-full-mock-2.json",
+    "qs": 100,
+    "duration": 75,
+    "tag": "573",
+    "updated": "2026-12-03 07:27:20"
+  },
+  {
+    "id": "qp-001",
+    "kind": "json",
+    "title": "Full Length Mock Test 1",
+    "titleMl": "പൂർണ്ണ ദൈർഘ്യ മോക്ക് ടെസ്റ്റ് 1",
+    "url": "../mock-test.html?paper=question-papers/573/qp-573-001-full-mock-1.json",
+    "data": "question-papers/573/qp-573-001-full-mock-1.json",
+    "qs": 99,
+    "duration": 74,
+    "tag": "573",
+    "updated": "2026-12-03 07:27:20"
+  },
+  {
+    "id": "qp-573-bio-001",
+    "kind": "json",
+    "title": "Biology & Public Health Mock Test",
+    "titleMl": "ജീവശാസ്ത്രവും പൊതുജനാരോഗ്യവും",
+    "url": "../mock-test.html?paper=question-papers/573/qp-573-bio-001.json",
+    "data": "question-papers/573/qp-573-bio-001.json",
+    "qs": 25,
+    "duration": 12,
+    "tag": "573",
+    "updated": "2026-12-03 07:27:20"
+  },
+  {
     "id": "kerala-psc-comparison-tables-2026",
     "kind": "html",
     "title": "കേരള PSC — സമ്പൂർണ്ണ താരതമ്യ പട്ടികകൾ &amp; റിവിഷൻ ഗൈഡ് (2026)",
@@ -30,42 +66,6 @@ window.KPSC_PAPERS = [
     "duration": 0,
     "tag": "BOTH",
     "subject": "",
-    "updated": "2026-12-02 08:41:46"
-  },
-  {
-    "id": "qp-002",
-    "kind": "json",
-    "title": "Full Length Mock Test 2",
-    "titleMl": "പൂർണ്ണ ദൈർഘ്യ മോക്ക് ടെസ്റ്റ് 2",
-    "url": "../mock-test.html?paper=question-papers/573/qp-573-002-full-mock-2.json",
-    "data": "question-papers/573/qp-573-002-full-mock-2.json",
-    "qs": 100,
-    "duration": 75,
-    "tag": "573",
-    "updated": "2026-12-02 08:41:46"
-  },
-  {
-    "id": "qp-001",
-    "kind": "json",
-    "title": "Full Length Mock Test 1",
-    "titleMl": "പൂർണ്ണ ദൈർഘ്യ മോക്ക് ടെസ്റ്റ് 1",
-    "url": "../mock-test.html?paper=question-papers/573/qp-573-001-full-mock-1.json",
-    "data": "question-papers/573/qp-573-001-full-mock-1.json",
-    "qs": 99,
-    "duration": 74,
-    "tag": "573",
-    "updated": "2026-12-02 08:41:46"
-  },
-  {
-    "id": "qp-573-bio-001",
-    "kind": "json",
-    "title": "Biology & Public Health Mock Test",
-    "titleMl": "ജീവശാസ്ത്രവും പൊതുജനാരോഗ്യവും",
-    "url": "../mock-test.html?paper=question-papers/573/qp-573-bio-001.json",
-    "data": "question-papers/573/qp-573-bio-001.json",
-    "qs": 25,
-    "duration": 12,
-    "tag": "573",
     "updated": "2026-12-02 08:41:46"
   },
   {
@@ -127,7 +127,7 @@ window.KPSC_PAPERS = [
     "titleMl": "",
     "url": "subjects/psq%20geography_mock_test_improved.html",
     "file": "question-papers/subjects/psq geography_mock_test_improved.html",
-    "qs": 100,
+    "qs": 101,
     "duration": 0,
     "tag": "BOTH",
     "subject": "",

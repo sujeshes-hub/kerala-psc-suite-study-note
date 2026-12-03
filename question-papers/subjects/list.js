@@ -63,9 +63,9 @@ window.MOCK_TESTS_SUBJECTS = [
     "title": "കേരള PSC ഭൂമിശാസ്ത്രം — 100 ചോദ്യങ്ങളുടെ മാസ്റ്റർ മോക്ക് ടെസ്റ്റ്",
     "titleMl": "",
     "updated": "2026-11-24 17:21:38",
-    "desc": "100 questions",
+    "desc": "101 questions",
     "file": "psq geography_mock_test_improved.html",
-    "qs": 100,
+    "qs": 101,
     "duration": 0,
     "tag": "BOTH",
     "subject": "Geography"
