@@ -38,7 +38,7 @@
   .legend span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
     padding:4px 10px;border-radius:30px;}
 
-  .revision-tools{position:sticky;top:8px;z-index:20;background:var(--card);
+  .revision-tools{position:sticky;top:52px;z-index:20;background:var(--card);
     border:1px solid var(--line);box-shadow:0 6px 22px rgba(19,38,47,.12);
     border-radius:14px;padding:12px;margin:0 0 16px;}
   .search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
@@ -165,6 +165,15 @@
   .review-check input{accent-color:#0f9d58;width:17px;height:17px;}
   .hidden-by-search{display:none!important;}
 
+
+  /* Toolbar Show/Hide */
+  .tb-toggle-row{position:sticky;top:8px;z-index:30;display:flex;justify-content:flex-end;
+    margin:0 0 8px;pointer-events:none;}
+  .tb-toggle-btn{pointer-events:auto;border:1px solid var(--line);background:var(--card);color:var(--accent);
+    padding:8px 14px;border-radius:10px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;
+    box-shadow:0 4px 14px rgba(19,38,47,.18);transition:.2s;}
+  .tb-toggle-btn:hover,.tb-toggle-btn:focus-visible{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .revision-tools[hidden]{display:none!important;}
   @media(max-width:600px){
     body{font-size:1.02rem;padding:6px 2px 50px;}
     .title{font-size:.94rem;}
@@ -177,7 +186,7 @@
   @media print{
     body{background:#fff;padding:0;color:#000;font-size:10.5pt;}
     .wrap{max-width:none;}.hero{box-shadow:none!important;}
-    .revision-tools{display:none!important;}
+    .revision-tools,.tb-toggle-row{display:none!important;}
     details.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid;}
     details.card:not([open]) > .content{display:block!important;}
   }
@@ -198,7 +207,11 @@
   </div>
 </header>
 
-<section class="revision-tools" aria-label="Revision tools">
+<div class="tb-toggle-row">
+  <button type="button" class="tb-toggle-btn" id="tbToggle" aria-expanded="true" aria-controls="revisionTools">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+</div>
+
+<section class="revision-tools" id="revisionTools" aria-label="Revision tools">
   <div class="search-row">
     <input id="noteSearch" type="search" placeholder="🔎 വിഷയം / നദി / ചുരം / ഡാം / ധാതു തിരയുക..." aria-label="Search notes">
     <button class="tool-btn" type="button" id="quizToggle">🎯 ക്വിസ് മോഡ്</button>
@@ -1262,6 +1275,27 @@
   darkBtn.addEventListener('click', ()=>{
     document.body.classList.toggle('dark');
     darkBtn.classList.toggle('active');
+  });
+})();
+</script>
+<script>
+(function(){
+  var KEY='geo-v4-toolbar-hidden';
+  var btn=document.getElementById('tbToggle');
+  var bar=document.getElementById('revisionTools');
+  if(!btn||!bar) return;
+  function apply(visible){
+    bar.hidden=!visible;
+    btn.setAttribute('aria-expanded',visible?'true':'false');
+    btn.textContent=visible?'🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)':'🔽 ടൂൾബാർ കാണിക്കുക (Show)';
+  }
+  var hidden=false;
+  try{ hidden = localStorage.getItem(KEY)==='1'; }catch(e){}
+  apply(!hidden);
+  btn.addEventListener('click',function(){
+    var nowVisible=bar.hidden; // was hidden -> becomes visible
+    apply(nowVisible);
+    try{ localStorage.setItem(KEY, nowVisible?'0':'1'); }catch(e){}
   });
 })();
 </script>
