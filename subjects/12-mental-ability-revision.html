@@ -186,9 +186,19 @@
   .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.85em;line-height:1.2;margin:0 2px}
   .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}.fr>span:last-child{padding:0 3px}
   sup,sub{line-height:0}
+
+  /* Toolbar Show/Hide */
+  .tb-head{display:flex;justify-content:flex-end;margin:0 0 8px;}
+  .tb-show-wrap{display:none;position:sticky;top:8px;z-index:40;justify-content:flex-end;
+    margin:0 0 10px;padding-top:env(safe-area-inset-top,0px);pointer-events:none;}
+  .tb-show-wrap .tool-btn{pointer-events:auto;background:var(--card);box-shadow:0 4px 14px rgba(24,24,47,.18);}
+  body.tb-collapsed .tb-show-wrap{display:flex;}
+  body.tb-collapsed .revision-tools{display:none!important;}
+  @media print{.tb-show-wrap,.tb-head{display:none!important;}}
 </style>
 </head>
 <body>
+<script>try{if(localStorage.getItem('mental-v7-toolbar-hidden')==='1')document.body.classList.add('tb-collapsed');}catch(e){}</script>
 <div class="wrap">
 
 <header class="hero">
@@ -203,7 +213,14 @@
   </div>
 </header>
 
-<section class="revision-tools" aria-label="Revision tools">
+<div class="tb-show-wrap" id="tbShowWrap">
+  <button class="tool-btn" type="button" id="tbShow" aria-controls="revisionTools" aria-expanded="false">🔽 ടൂൾബാർ കാണിക്കുക (Show)</button>
+</div>
+
+<section class="revision-tools" id="revisionTools" aria-label="Revision tools">
+  <div class="tb-head">
+    <button class="tool-btn" type="button" id="tbHide" aria-controls="revisionTools" aria-expanded="true">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+  </div>
   <div class="search-row">
     <input id="noteSearch" type="search" placeholder="🔎 കോഡിംഗ് / ദിശ / ക്ലോക്ക് / കലണ്ടർ / പകിട / ത്രികോണം / രക്തബന്ധം തിരയുക..." aria-label="Search notes">
     <button class="tool-btn" type="button" id="quizToggle">🎯 ക്വിസ് മോഡ്</button>
@@ -966,6 +983,28 @@
     document.body.classList.toggle('dark');
     darkBtn.classList.toggle('active');
   });
+})();
+</script>
+<script>
+(function(){
+  var KEY='mental-v7-toolbar-hidden';
+  var body=document.body;
+  var hideBtn=document.getElementById('tbHide');
+  var showBtn=document.getElementById('tbShow');
+  function apply(hidden,focusTarget){
+    body.classList.toggle('tb-collapsed',hidden);
+    hideBtn.setAttribute('aria-expanded',hidden?'false':'true');
+    showBtn.setAttribute('aria-expanded',hidden?'false':'true');
+    try{localStorage.setItem(KEY,hidden?'1':'0');}catch(e){}
+    if(focusTarget){try{focusTarget.focus({preventScroll:true});}catch(e){}}
+  }
+  hideBtn.addEventListener('click',function(){apply(true,showBtn);});
+  showBtn.addEventListener('click',function(){apply(false,hideBtn);});
+  var saved=null;try{saved=localStorage.getItem(KEY);}catch(e){}
+  var hidden=(saved==='1');
+  body.classList.toggle('tb-collapsed',hidden);
+  hideBtn.setAttribute('aria-expanded',hidden?'false':'true');
+  showBtn.setAttribute('aria-expanded',hidden?'false':'true');
 })();
 </script>
 </body>
