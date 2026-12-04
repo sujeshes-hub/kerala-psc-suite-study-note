@@ -204,10 +204,16 @@
   header.hero,.revision-tools,.toc-box,details.card,.mod-banner{border-radius:12px;}
   .content{padding:14px 12px 18px;}
   @media(max-width:600px){body{padding:6px 3px 40px;}.content{padding:12px 9px 16px;}}
+
+  /* === Toolbar Show/Hide === */
+  .tb-hide-row{display:flex;justify-content:flex-end;margin:0 0 8px;}
+  .tb-showbar{position:sticky;top:8px;z-index:40;display:flex;justify-content:flex-end;margin:0 0 12px;pointer-events:none;}
+  .tb-showbar .tool-btn{pointer-events:auto;box-shadow:0 4px 14px rgba(19,27,46,.18);background:var(--card);}
+  .tb-showbar[hidden],.revision-tools[hidden]{display:none!important;}
   @media print{
     body{background:#fff;padding:0;color:#000;font-size:10pt;}
     .wrap{max-width:none;}.hero,.mod-banner{box-shadow:none!important;}
-    .revision-tools,.toc-box{display:none!important;}
+    .revision-tools,.toc-box,.tb-showbar{display:none!important;}
     details.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid;}
     details.card:not([open]) > .content{display:block!important;}
   }
@@ -229,7 +235,14 @@
   </div>
 </header>
 
-<section class="revision-tools" aria-label="Revision tools">
+<div class="tb-showbar" id="tbShowBar" hidden>
+  <button class="tool-btn" type="button" id="tbShow" aria-controls="revisionTools" aria-expanded="false">🔽 ടൂൾബാർ കാണിക്കുക (Show)</button>
+</div>
+
+<section class="revision-tools" aria-label="Revision tools" id="revisionTools">
+  <div class="tb-hide-row">
+    <button class="tool-btn" type="button" id="tbHide" aria-controls="revisionTools" aria-expanded="true">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+  </div>
   <div class="search-row">
     <input id="noteSearch" type="search" placeholder="🔎 സൂത്രവാക്യം / ട്രെയിൻ / പലിശ / ക്ലോക്ക് / കലണ്ടർ / പരപ്പളവ് തിരയുക..." aria-label="Search notes">
     <button class="tool-btn" type="button" id="quizToggle">🎯 ക്വിസ് മോഡ്</button>
@@ -994,6 +1007,24 @@
     document.body.classList.toggle('dark');
     darkBtn.classList.toggle('active');
   });
+})();
+</script>
+<script>
+(function(){
+  var KEY='toolbarHidden',bar=document.getElementById('revisionTools'),
+      showBar=document.getElementById('tbShowBar'),
+      hideBtn=document.getElementById('tbHide'),showBtn=document.getElementById('tbShow');
+  if(!bar||!showBar||!hideBtn||!showBtn)return;
+  function save(v){try{localStorage.setItem(KEY,v?'1':'0');}catch(e){}}
+  function load(){try{return localStorage.getItem(KEY)==='1';}catch(e){return false;}}
+  function apply(h){
+    bar.hidden=h;showBar.hidden=!h;
+    hideBtn.setAttribute('aria-expanded',h?'false':'true');
+    showBtn.setAttribute('aria-expanded',h?'false':'true');
+  }
+  hideBtn.addEventListener('click',function(){apply(true);save(true);showBtn.focus();});
+  showBtn.addEventListener('click',function(){apply(false);save(false);hideBtn.focus();});
+  apply(load());
 })();
 </script>
 </body>
