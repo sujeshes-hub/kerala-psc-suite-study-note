@@ -236,6 +236,19 @@
   .hidden-by-search{display:none!important;}
   body.tricks-only .content > :not(.trick):not(h3){display:none;}
 
+
+  /* Toolbar Show/Hide toggle */
+  .tb-hide-row{display:flex;justify-content:flex-end;margin:0 0 9px;}
+  .tb-toggle{border:1px solid var(--line);background:var(--subcard);color:var(--accent);
+    min-height:44px;padding:7px 13px;border-radius:10px;font:inherit;font-size:.82rem;
+    font-weight:700;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:4px;}
+  .tb-toggle:hover{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .tb-show-row{position:sticky;top:8px;z-index:31;display:flex;justify-content:flex-end;
+    margin:0 0 12px;pointer-events:none;}
+  .tb-show-row[hidden]{display:none;}
+  .tb-show-row .tb-toggle{pointer-events:auto;box-shadow:0 6px 22px rgba(28,25,23,.18);}
+  .revision-tools.is-hidden{display:none;}
+
   @media(max-width:640px){
     body{font-size:.97rem;padding:6px 6px 64px;}
     html{font-size:17px;}
@@ -249,7 +262,7 @@
   @media print{
     body{background:#fff!important;padding:0;color:#000!important;font-size:10pt;}
     .wrap{max-width:none;}.hero,.mod-banner{box-shadow:none!important;}
-    .revision-tools,.toc-box,.back-top,.quiz-scorebar button{display:none!important;}
+    .revision-tools,.tb-show-row,.toc-box,.back-top,.quiz-scorebar button{display:none!important;}
     details.card{box-shadow:none;border:1px solid #999;break-inside:avoid;}
     details.card:not([open]) > .content{display:block!important;}
     .mcq-exp{display:block!important;}
@@ -277,7 +290,14 @@
   </div>
 </header>
 
-<section class="revision-tools" aria-label="Revision tools">
+<div class="tb-show-row" id="tbShowRow" hidden>
+  <button class="tb-toggle" type="button" id="tbShowBtn" aria-controls="revisionTools" aria-expanded="false">🔽 ടൂൾബാർ കാണിക്കുക (Show)</button>
+</div>
+
+<section class="revision-tools" id="revisionTools" aria-label="Revision tools">
+  <div class="tb-hide-row">
+    <button class="tb-toggle" type="button" id="tbHideBtn" aria-controls="revisionTools" aria-expanded="true">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+  </div>
   <div class="search-row">
     <input id="noteSearch" type="search" placeholder="🔎 RTI / POCSO / POSH / ലോകായുക്ത / ഉപഭോക്തൃ / SC-ST / BNS / ദുരന്തനിവാരണം തിരയുക..." aria-label="Search notes">
     <button class="tool-btn" type="button" id="quizToggle" aria-pressed="false">🎯 ക്വിസ് മോഡ്</button>
@@ -305,6 +325,30 @@
   </div>
   <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarWrap"><span id="reviewProgress"></span></div>
 </section>
+
+<script>
+(function(){
+  var KEY='acts-revision-toolbar-hidden';
+  var bar=document.getElementById('revisionTools');
+  var showRow=document.getElementById('tbShowRow');
+  var showBtn=document.getElementById('tbShowBtn');
+  var hideBtn=document.getElementById('tbHideBtn');
+  if(!bar||!showRow||!showBtn||!hideBtn) return;
+  var mem=null;
+  function load(){ try{ return localStorage.getItem(KEY); }catch(e){ return mem; } }
+  function save(v){ try{ localStorage.setItem(KEY,v); }catch(e){ mem=v; } }
+  function apply(hidden,focus){
+    bar.classList.toggle('is-hidden',hidden);
+    showRow.hidden=!hidden;
+    showBtn.setAttribute('aria-expanded',hidden?'false':'true');
+    hideBtn.setAttribute('aria-expanded',hidden?'false':'true');
+    if(focus){ (hidden?showBtn:hideBtn).focus(); }
+  }
+  hideBtn.addEventListener('click',function(){ apply(true,true); save('1'); });
+  showBtn.addEventListener('click',function(){ apply(false,true); save('0'); });
+  apply(load()==='1',false);
+})();
+</script>
 
 <!-- Quick Jump Table of Contents -->
 <nav class="toc-box" aria-label="Table of Contents">
