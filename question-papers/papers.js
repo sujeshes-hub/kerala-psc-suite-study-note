@@ -7,6 +7,19 @@
    ===================================================================== */
 window.KPSC_PAPERS = [
   {
+    "id": "kpsc-102-2026-m-mock-test",
+    "kind": "html",
+    "title": "KPSC Mock Test – 102/2026-M (100 Questions)",
+    "titleMl": "",
+    "url": "573/KPSC_102_2026_M_Mock_Test.html",
+    "file": "question-papers/573/KPSC_102_2026_M_Mock_Test.html",
+    "qs": 100,
+    "duration": 0,
+    "tag": "573",
+    "subject": "",
+    "updated": "2026-12-06 05:55:11"
+  },
+  {
     "id": "qp-002",
     "kind": "json",
     "title": "Full Length Mock Test 2",
@@ -16,7 +29,7 @@ window.KPSC_PAPERS = [
     "qs": 100,
     "duration": 75,
     "tag": "573",
-    "updated": "2026-12-03 07:27:20"
+    "updated": "2026-12-06 05:55:11"
   },
   {
     "id": "qp-001",
@@ -28,7 +41,7 @@ window.KPSC_PAPERS = [
     "qs": 99,
     "duration": 74,
     "tag": "573",
-    "updated": "2026-12-03 07:27:20"
+    "updated": "2026-12-06 05:55:11"
   },
   {
     "id": "qp-573-bio-001",
@@ -40,7 +53,7 @@ window.KPSC_PAPERS = [
     "qs": 25,
     "duration": 12,
     "tag": "573",
-    "updated": "2026-12-03 07:27:20"
+    "updated": "2026-12-06 05:55:11"
   },
   {
     "id": "kerala-psc-comparison-tables-2026",
