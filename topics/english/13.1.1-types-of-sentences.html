@@ -279,6 +279,21 @@
     .util-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     [data-theme="dark"] .util-btn.active { color: #101018; }
 
+
+    /* Toolbar Show/Hide */
+    .tb-hide-row { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+    .tb-show-row {
+      display: none; position: sticky; top: 8px; z-index: 70;
+      justify-content: flex-end; height: 0; overflow: visible; pointer-events: none;
+    }
+    .tb-toggle-btn { white-space: nowrap; max-width: 100%; }
+    .tb-show-row .tb-toggle-btn {
+      pointer-events: auto; box-shadow: var(--shadow); background: var(--bg);
+    }
+    body.toolbar-hidden .utility-wrap { display: none; }
+    body.toolbar-hidden .tb-show-row { display: flex; }
+    body.toolbar-hidden .legend-bar { margin-bottom: 52px; }
+
     /* Filter Pills */
     .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
     .pill {
@@ -593,7 +608,7 @@
     @media print {
       body { background: #fff; color: #000; padding: 0; font-size: 10.5pt; line-height: 1.55; }
       .layout { display: block; }
-      .toc, .utility-wrap, .quiz-dashboard, .q-controls, .fc-actions, .explorer-tabs, .section-done-check, .toggle-icon, .back-top, .skip-link { display: none !important; }
+      .toc, .utility-wrap, .tb-show-row, .tb-hide-row, .quiz-dashboard, .q-controls, .fc-actions, .explorer-tabs, .section-done-check, .toggle-icon, .back-top, .skip-link { display: none !important; }
       .main-container { border: none; box-shadow: none; padding: 0; }
       .section { border: 1px solid #bbb; page-break-inside: avoid; }
       .section.collapsed .section-body { display: block !important; }
@@ -666,7 +681,14 @@
       <span class="tag tag-fixed">✎ Fixed: തിരുത്തിയത്</span>
     </div>
 
-    <div class="utility-wrap">
+    <div class="tb-show-row" id="tbShowRow">
+      <button type="button" class="util-btn tb-toggle-btn" id="toolbarShow" aria-expanded="false" aria-controls="utilityWrap">🔽 ടൂൾബാർ കാണിക്കുക (Show)</button>
+    </div>
+
+    <div class="utility-wrap" id="utilityWrap">
+      <div class="tb-hide-row">
+        <button type="button" class="util-btn tb-toggle-btn" id="toolbarHide" aria-expanded="true" aria-controls="utilityWrap">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
       <div class="utility-bar">
         <div class="search-box-wrap">
           <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 തിരയുക (ഉദാ: too to, In spite of, FANBOYS, complex, No sooner)...">
@@ -2986,6 +3008,31 @@
       applyFilters();
     }
   });
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'kpsc1311_v2_toolbarHidden';
+  var hideBtn = document.getElementById('toolbarHide');
+  var showBtn = document.getElementById('toolbarShow');
+  if (!hideBtn || !showBtn) return;
+
+  function apply(hidden, focusTarget) {
+    document.body.classList.toggle('toolbar-hidden', hidden);
+    hideBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    showBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+    if (focusTarget) { try { (hidden ? showBtn : hideBtn).focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function save(hidden) { try { localStorage.setItem(KEY, hidden ? '1' : '0'); } catch (e) {} }
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  apply(saved === '1', false);
+
+  hideBtn.addEventListener('click', function () { apply(true, true); save(true); });
+  showBtn.addEventListener('click', function () { apply(false, true); save(false); });
 })();
 </script>
 </body>
