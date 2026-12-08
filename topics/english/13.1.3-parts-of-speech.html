@@ -84,6 +84,16 @@
     .chapter-header h1 { font-size: 25px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
     .utility-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; background: var(--light-bg); padding: 10px 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border); }
+    .toolbar-sticky-wrap { position: sticky; top: 10px; z-index: 95; margin-bottom: 20px; }
+    .toolbar-sticky-wrap.toolbar-hidden { pointer-events: none; margin-bottom: 10px; }
+    .toolbar-toggle-row { display: flex; justify-content: flex-end; margin-bottom: 6px; pointer-events: none; }
+    .toolbar-sticky-wrap.toolbar-hidden .toolbar-toggle-row { margin-bottom: 0; }
+    .toolbar-toggle-btn { pointer-events: auto; padding: 6px 12px; font-size: 12.5px; font-family: inherit; font-weight: 700; border: 1.5px solid var(--primary); border-radius: 999px; background: var(--bg); color: var(--primary); cursor: pointer; box-shadow: 0 2px 10px rgba(74, 20, 140, 0.16); transition: background 0.2s, color 0.2s, box-shadow 0.2s; }
+    .toolbar-toggle-btn:hover { background: var(--primary); color: var(--bg); }
+    .toolbar-toggle-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    [data-theme="dark"] .toolbar-toggle-btn { box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45); }
+    .toolbar-sticky-wrap .utility-bar { margin-bottom: 0; box-shadow: 0 2px 10px rgba(74, 20, 140, 0.08); }
+    .toolbar-sticky-wrap.toolbar-hidden .utility-bar { display: none; }
     .search-input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; }
     .utility-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .util-btn { padding: 7px 12px; font-size: 13px; font-family: inherit; font-weight: 600; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--primary); cursor: pointer; transition: all 0.2s; }
@@ -127,7 +137,7 @@
     tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
     tbody tr:nth-child(even) { background: var(--table-alt); }
     tbody tr:hover { background: var(--light-bg); }
-    .quiz-dashboard { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--light-bg); padding: 14px 18px; border-radius: 10px; margin-bottom: 16px; border: 2px solid var(--primary); position: sticky; top: 10px; z-index: 50; }
+    .quiz-dashboard { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: var(--light-bg); padding: 14px 18px; border-radius: 10px; margin-bottom: 16px; border: 2px solid var(--primary); position: sticky; top: 54px; z-index: 50; }
     .score-stats { display: flex; gap: 16px; font-weight: 700; font-size: 14px; flex-wrap: wrap; }
     .score-stats span { color: var(--text); }
     .score-stats .sc-correct { color: var(--memory-border); }
@@ -181,6 +191,7 @@
       .toc-nav a { padding: 6px 12px; background: var(--light-bg); border-radius: 20px; border-left: none; font-size: 12px; }
       .toc-nav a.active { background: var(--primary); color: #fff; }
       .quiz-dashboard { position: static; }
+      .toolbar-sticky-wrap { top: 62px; z-index: 95; }
     }
     @media (max-width: 600px) {
       body { font-size: 15.2px; }
@@ -192,11 +203,14 @@
       .q-text { font-size: 14.7px; }
       .options { grid-template-columns: 1fr; }
       .options .opt-btn { font-size: 13.5px; }
+      .toolbar-toggle-btn { font-size: 12px; padding: 6px 10px; }
+      .toolbar-sticky-wrap .utility-bar { padding: 8px 10px; gap: 8px; }
+      .search-input { min-width: 0; width: 100%; }
     }
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-sticky-wrap, .toolbar-toggle-row, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #4a148c !important; color: #fff !important; }
@@ -262,12 +276,17 @@
       <div class="subtitle">8 Parts of Speech | Noun · Pronoun · Adjective · Verb · Adverb · Preposition · Conjunction · Interjection | Kerala PSC Rank File</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 തിരയുക (ഉദാ: Noun, Linking Verb, friendly, after, still)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-sticky-wrap" id="toolbarWrap">
+      <div class="toolbar-toggle-row">
+        <button type="button" class="toolbar-toggle-btn" id="toggleToolbarBtn" aria-expanded="true" aria-controls="utilityBar">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="utilityBar">
+        <input type="search" id="noteSearch" class="search-input" placeholder="🔍 തിരയുക (ഉദാ: Noun, Linking Verb, friendly, after, still)...">
+        <div class="utility-btns">
+          <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+          <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
+          <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -2280,6 +2299,36 @@ document.addEventListener('DOMContentLoaded', function () {
         var h2 = s.querySelector('h2');
         if (h2) h2.setAttribute('aria-expanded', 'false');
       });
+    });
+  }
+
+  // TOOLBAR SHOW / HIDE TOGGLE
+  var toolbarWrap = document.getElementById('toolbarWrap');
+  var toggleToolbarBtn = document.getElementById('toggleToolbarBtn');
+  var toolbarStorageKey = 'keralaToolbarHidden1313POS';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrap || !toggleToolbarBtn) return;
+    toolbarWrap.classList.toggle('toolbar-hidden', isHidden);
+    toggleToolbarBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toggleToolbarBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  if (toolbarWrap && toggleToolbarBtn) {
+    var savedToolbarHidden = false;
+    try {
+      savedToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+    } catch (e) {}
+    applyToolbarState(savedToolbarHidden);
+
+    toggleToolbarBtn.addEventListener('click', function () {
+      var nextHidden = !toolbarWrap.classList.contains('toolbar-hidden');
+      applyToolbarState(nextHidden);
+      try {
+        localStorage.setItem(toolbarStorageKey, nextHidden ? '1' : '0');
+      } catch (e) {}
     });
   }
 
