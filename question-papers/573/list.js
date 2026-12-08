@@ -6,6 +6,18 @@
    ===================================================================== */
 window.MOCK_TESTS_573 = [
   {
+    "id": "kpsc-573-2025-mock-test-4-shuffled",
+    "key": "kpsc-573-2025-mock-test-4-shuffled",
+    "title": "Kerala PSC Cat. 573/2025 — Mock Test No. 4 (100 Q, Offline)",
+    "titleMl": "",
+    "updated": "2026-12-08 13:54:02",
+    "desc": "101 questions",
+    "file": "KPSC_573_2025_Mock_Test_4_Shuffled.html",
+    "qs": 101,
+    "duration": 0,
+    "tag": "573"
+  },
+  {
     "id": "kpsc-102-2026-m-mock-test",
     "key": "kpsc-102-2026-m-mock-test",
     "title": "KPSC Mock Test – 102/2026-M (100 Questions)",
