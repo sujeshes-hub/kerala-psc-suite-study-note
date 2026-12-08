@@ -93,9 +93,175 @@
     .chapter-header .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.85; margin-bottom: 8px; }
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.22);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.3);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #a5d6a7;
     }
     .search-input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; }
     .utility-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -203,6 +369,9 @@
       .toc-nav a { padding: 6px 12px; background: var(--light-bg); border-radius: 20px; border-left: none; font-size: 12px; }
       .toc-nav a.active { background: var(--primary); color: #fff; }
       .quiz-dashboard { position: static; }
+      body.toolbar-is-hidden .quiz-dashboard { top: auto; }
+      .toolbar-wrapper.is-hidden { top: 62px; }
+      .toolbar-progress { margin-left: 0; width: 100%; flex: 1 1 100%; }
     }
     @media (max-width: 600px) {
       body { font-size: 15.2px; }
@@ -214,11 +383,18 @@
       .q-text { font-size: 14.7px; }
       .options { grid-template-columns: 1fr; }
       .options .opt-btn { font-size: 13.5px; }
+      .main-container { padding: 14px; }
+      body { padding: 8px; }
+      .utility-bar { padding: 10px 12px; }
+      .search-input { min-width: 100%; }
+      .util-btn { padding: 6px 9px; font-size: 12px; }
+      .toolbar-toggle-btn { padding: 6px 11px; font-size: 12px; }
+      .filter-btn { padding: 4px 8px; font-size: 11.5px; }
     }
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #1b5e20 !important; color: #fff !important; }
@@ -229,6 +405,30 @@
       .q-controls { display: none; }
       .answer-block { display: block !important; }
     }
+        .viz-box svg {
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 14px;
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f8faf8;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #37474f;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
   </style>
@@ -277,12 +477,36 @@
       <div class="subtitle">Communicable Diseases and Causative Organisms | Kerala PSC Rank File – Complete Verified Notes</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: എലിപ്പനി, ഡെങ്കി, പ്ലാസ്മോഡിയം, Widal)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: എലിപ്പനി, ഡെങ്കി, പ്ലാസ്മോഡിയം, Widal)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -460,6 +684,128 @@
             </ul>
           </li>
         </ol>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ബാക്ടീരിയ രൂപങ്ങളും പ്രധാന രോഗങ്ങളും (Bacterial Shapes &amp; Diseases)">
+            <defs>
+              <linearGradient id="bacBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f9fcf9"/>
+                <stop offset="100%" stop-color="#edf6ee"/>
+              </linearGradient>
+              <linearGradient id="rodG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ff8a80"/>
+                <stop offset="55%" stop-color="#d32f2f"/>
+                <stop offset="100%" stop-color="#8e0000"/>
+              </linearGradient>
+              <linearGradient id="vibG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4fc3f7"/>
+                <stop offset="60%" stop-color="#0288d1"/>
+                <stop offset="100%" stop-color="#01579b"/>
+              </linearGradient>
+              <linearGradient id="salG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#aed581"/>
+                <stop offset="60%" stop-color="#558b2f"/>
+                <stop offset="100%" stop-color="#33691e"/>
+              </linearGradient>
+              <filter id="bacSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#1b3a20" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="312" rx="14" fill="url(#bacBg)" stroke="#c8e6c9" stroke-width="1.5"/>
+            <text x="380" y="30" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">പ്രധാന ബാക്ടീരിയ രൂപങ്ങളും രോഗങ്ങളും (Bacterial Pathogens)</text>
+
+            <!-- CARD 1: TB (Rod / Bacillus) -->
+            <g transform="translate(16, 46)">
+              <rect x="0" y="0" width="174" height="254" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="34" rx="12" fill="#ffebee"/>
+              <text x="87" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#b71c1c">ക്ഷയരോഗം (TB)</text>
+
+              <!-- Microscopic Acid-fast Rods (Mycobacterium tuberculosis) -->
+              <circle cx="87" cy="96" r="46" fill="#fff5f5" stroke="#ef9a9a" stroke-width="1.5"/>
+              <g filter="url(#bacSh)">
+                <rect x="58" y="76" width="42" height="10" rx="5" transform="rotate(-22 79 81)" fill="url(#rodG)"/>
+                <rect x="76" y="94" width="44" height="10" rx="5" transform="rotate(18 98 99)" fill="url(#rodG)"/>
+                <rect x="54" y="106" width="38" height="9" rx="4.5" transform="rotate(8 73 110)" fill="url(#rodG)"/>
+              </g>
+              <text x="87" y="160" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">കോക്സ് ബാസിലസ് (ദണ്ഡ്)</text>
+              <text x="87" y="177" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#4a5f72">ശ്വാസകോശം • വായുവിലൂടെ</text>
+              <rect x="10" y="190" width="154" height="54" rx="8" fill="#e8f5e9" stroke="#43a047"/>
+              <text x="87" y="207" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#1b5e20">വാക്സിൻ: BCG</text>
+              <text x="87" y="222" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#14202b">ടെസ്റ്റ്: മാന്റു • ചികിത്സ: DOTS</text>
+              <text x="87" y="237" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">TB ദിനം: മാർച്ച് 24</text>
+            </g>
+
+            <!-- CARD 2: CHOLERA (Comma-shaped Vibrio) -->
+            <g transform="translate(201, 46)">
+              <rect x="0" y="0" width="174" height="254" rx="12" fill="#ffffff" stroke="#81d4fa" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="34" rx="12" fill="#e1f5fe"/>
+              <text x="87" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#01579b">കോളറ (Cholera)</text>
+
+              <!-- Comma-shaped Vibrio with single flagellum -->
+              <circle cx="87" cy="96" r="46" fill="#f0faff" stroke="#81d4fa" stroke-width="1.5"/>
+              <g filter="url(#bacSh)">
+                <path d="M58 84 C68 68, 94 68, 102 82 C108 92, 98 100, 90 92 C84 84, 72 84, 66 94 C60 100, 52 94, 58 84 Z" fill="url(#vibG)" stroke="#01579b" stroke-width="1.2"/>
+                <path d="M101 84 C112 88, 114 102, 124 104" fill="none" stroke="#0277bd" stroke-width="2" stroke-linecap="round"/>
+                <path d="M62 114 C72 104, 88 108, 92 120 C94 128, 84 130, 80 122 C76 116, 68 118, 62 124 Z" fill="url(#vibG)" stroke="#01579b" stroke-width="1"/>
+                <path d="M92 120 C102 122, 106 130, 114 128" fill="none" stroke="#0277bd" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+              <text x="87" y="160" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">വിബ്രിയോ (കോമ ആകൃതി)</text>
+              <text x="87" y="177" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#4a5f72">മലിനജലം • ആഹാരം</text>
+              <rect x="10" y="190" width="154" height="54" rx="8" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="87" y="207" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#0d47a1">Rice Water Stool</text>
+              <text x="87" y="222" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#14202b">പ്രാഥമിക ചികിത്സ: ORS</text>
+              <text x="87" y="237" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">പ്രതിരോധം: ക്ലോറിനേഷൻ</text>
+            </g>
+
+            <!-- CARD 3: LEPTOSPIROSIS (Spiral Leptospira) -->
+            <g transform="translate(386, 46)">
+              <rect x="0" y="0" width="174" height="254" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="34" rx="12" fill="#f3e5f5"/>
+              <text x="87" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#6a1b9a">എലിപ്പനി (വെയിൽസ്)</text>
+
+              <!-- Spiral Corkscrew with Hooked Ends (Leptospira) -->
+              <circle cx="87" cy="96" r="46" fill="#fbf5fc" stroke="#ce93d8" stroke-width="1.5"/>
+              <g filter="url(#bacSh)" fill="none" stroke="#7b1fa2" stroke-width="3.6" stroke-linecap="round">
+                <path d="M52 106 C46 98, 54 90, 60 96 C66 104, 72 86, 78 96 C84 104, 90 86, 96 96 C102 104, 108 86, 114 96 C120 104, 126 92, 120 84"/>
+                <path d="M58 76 C64 70, 70 82, 76 74 C82 66, 88 80, 94 72 C100 66, 106 78, 112 72" stroke="#ab47bc" stroke-width="2.6"/>
+              </g>
+              <text x="87" y="160" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ലെപ്റ്റോസ്പൈറ (സ്പൈറൽ)</text>
+              <text x="87" y="177" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#4a5f72">എലിമൂത്രം → മുറിവിലൂടെ</text>
+              <rect x="10" y="190" width="154" height="54" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="87" y="207" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#b83b2c">ബാക്ടീരിയ രോഗം!</text>
+              <text x="87" y="222" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#14202b">മരുന്ന്: ഡോക്സിസൈക്ലിൻ</text>
+              <text x="87" y="237" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">കരൾ, വൃക്കയെ ബാധിക്കാം</text>
+            </g>
+
+            <!-- CARD 4: TYPHOID & DPT (Flagellated Salmonella) -->
+            <g transform="translate(571, 46)">
+              <rect x="0" y="0" width="174" height="254" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="34" rx="12" fill="#e8f5e9"/>
+              <text x="87" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">ടൈഫോയ്ഡ് &amp; DPT</text>
+
+              <!-- Flagellated Salmonella typhi -->
+              <circle cx="87" cy="96" r="46" fill="#f4faf4" stroke="#a5d6a7" stroke-width="1.5"/>
+              <g filter="url(#bacSh)">
+                <g stroke="#558b2f" stroke-width="1.6" fill="none" stroke-linecap="round">
+                  <path d="M68 88 C56 80, 48 86, 44 78"/>
+                  <path d="M68 100 C54 102, 50 112, 44 108"/>
+                  <path d="M106 88 C118 82, 124 88, 130 80"/>
+                  <path d="M106 100 C118 106, 124 100, 130 110"/>
+                  <path d="M84 82 C84 70, 92 66, 88 58"/>
+                  <path d="M90 108 C92 120, 82 124, 86 132"/>
+                </g>
+                <rect x="64" y="84" width="46" height="22" rx="11" fill="url(#salG)" stroke="#33691e" stroke-width="1.4"/>
+              </g>
+              <text x="87" y="160" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">സാൽമൊണല്ല ടൈഫി</text>
+              <text x="87" y="177" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#4a5f72">ടെസ്റ്റ്: വിഡാൽ (Widal)</text>
+              <rect x="10" y="190" width="154" height="54" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="87" y="207" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#e65100">DPT (3 ബാക്ടീരിയ)</text>
+              <text x="87" y="222" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.3" fill="#14202b">ഡിഫ്തീരിയ • പെർട്ടുസിസ്</text>
+              <text x="87" y="237" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.3" fill="#14202b">ടെറ്റനസ് (പോളിയോ ഇല്ല!)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.1 – പ്രധാന ബാക്ടീരിയ രോഗകാരികളുടെ രൂപവും (ദണ്ഡ്, കോമ, സ്പൈറൽ, ഫ്ലജല്ല) PSC പ്രധാന വസ്തുതകളും.</div>
+        </div>
       </div>
     </section>
 
@@ -550,6 +896,137 @@
             <span class="trick">💡 <span class="trick-label">Trick:</span> <strong>"കേരളത്തിലെ ആദ്യങ്ങൾ: കോവിഡ് – തൃശൂർ, നിപ – കോഴിക്കോട്, മങ്കിപോക്സ് – കൊല്ലം, വെസ്റ്റ് നൈൽ – മലപ്പുറം, KFD – വയനാട്"</strong>.</span>
           </li>
         </ol>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="പ്രധാന വൈറസുകളുടെ രൂപവും രോഗങ്ങളും (Major Viral Pathogens)">
+            <defs>
+              <linearGradient id="virBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdfbff"/>
+                <stop offset="100%" stop-color="#f2f6fb"/>
+              </linearGradient>
+              <radialGradient id="hivG" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f48fb1"/>
+                <stop offset="65%" stop-color="#c2185b"/>
+                <stop offset="100%" stop-color="#880e4f"/>
+              </radialGradient>
+              <linearGradient id="rabG" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ffab91"/>
+                <stop offset="60%" stop-color="#d84315"/>
+                <stop offset="100%" stop-color="#870000"/>
+              </linearGradient>
+              <radialGradient id="hepLivG" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#c0503e"/>
+                <stop offset="65%" stop-color="#8b2e22"/>
+                <stop offset="100%" stop-color="#5a1911"/>
+              </radialGradient>
+              <filter id="virSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#2c142c" flood-opacity="0.2"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="312" rx="14" fill="url(#virBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="30" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">പ്രധാന വൈറസുകളുടെ ഘടനയും രോഗങ്ങളും (Viral Pathogens)</text>
+
+            <!-- CARD 1: HIV (Retrovirus with gp120 spikes & RNA) -->
+            <g transform="translate(16, 46)">
+              <rect x="0" y="0" width="174" height="254" rx="12" fill="#ffffff" stroke="#f48fb1" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="34" rx="12" fill="#fce4ec"/>
+              <text x="87" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#880e4f">HIV / എയ്ഡ്സ്</text>
+
+              <g transform="translate(87, 98)" filter="url(#virSh)">
+                <!-- Spikes -->
+                <g stroke="#880e4f" stroke-width="2.5">
+                  <line x1="0" y1="-34" x2="0" y2="-43"/><circle cx="0" cy="-45" r="3.5" fill="#e91e63"/>
+                  <line x1="0" y1="34" x2="0" y2="43"/><circle cx="0" cy="45" r="3.5" fill="#e91e63"/>
+                  <line x1="-34" y1="0" x2="-43" y2="0"/><circle cx="-45" cy="0" r="3.5" fill="#e91e63"/>
+                  <line x1="34" y1="0" x2="43" y2="0"/><circle cx="45" cy="0" r="3.5" fill="#e91e63"/>
+                  <line x1="-24" y1="-24" x2="-31" y2="-31"/><circle cx="-32" cy="-32" r="3.5" fill="#e91e63"/>
+                  <line x1="24" y1="-24" x2="31" y2="-31"/><circle cx="32" cy="-32" r="3.5" fill="#e91e63"/>
+                  <line x1="-24" y1="24" x2="-31" y2="31"/><circle cx="-32" cy="32" r="3.5" fill="#e91e63"/>
+                  <line x1="24" y1="24" x2="31" y2="31"/><circle cx="32" cy="32" r="3.5" fill="#e91e63"/>
+                </g>
+                <circle cx="0" cy="0" r="34" fill="url(#hivG)" stroke="#560027" stroke-width="1.6"/>
+                <!-- Conical capsid + twin RNA strands -->
+                <polygon points="-10,-18 10,-18 6,18 -6,18" fill="#fce4ec" stroke="#880e4f" stroke-width="1.2"/>
+                <path d="M-4,-12 C0,-6 -4,0 0,6 C-4,10 0,14 -2,14 M4,-12 C0,-6 4,0 0,6 C4,10 0,14 2,14" stroke="#c2185b" stroke-width="1.6" fill="none"/>
+              </g>
+              <text x="87" y="162" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">റെട്രോവൈറസ് (RNA)</text>
+              <text x="87" y="178" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">CD4 T-ഹെൽപ്പർ കോശം</text>
+              <rect x="10" y="190" width="154" height="54" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="87" y="207" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#880e4f">ELISA + Western Blot</text>
+              <text x="87" y="222" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">കേരളം ആദ്യം: പത്തനംതിട്ട</text>
+              <text x="87" y="237" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">എയ്ഡ്സ് ദിനം: ഡിസംബർ 1</text>
+            </g>
+
+            <!-- CARD 2: RABIES (Bullet-shaped Lyssavirus) -->
+            <g transform="translate(201, 46)">
+              <rect x="0" y="0" width="174" height="254" rx="12" fill="#ffffff" stroke="#ffab91" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="34" rx="12" fill="#fbe9e7"/>
+              <text x="87" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#bf360c">പേവിഷബാധ (Rabies)</text>
+
+              <!-- Bullet-shaped Rhabdovirus (Lyssavirus) -->
+              <circle cx="87" cy="96" r="46" fill="#fff7f5" stroke="#ffab91" stroke-width="1.5"/>
+              <g transform="translate(46, 76)" filter="url(#virSh)">
+                <path d="M8 4 L52 4 C72 4, 78 14, 78 22 C78 30, 72 40, 52 40 L8 40 Z" fill="url(#rabG)" stroke="#870000" stroke-width="1.6"/>
+                <!-- Helical RNA coils inside bullet -->
+                <path d="M18 12 L18 32 M28 12 L28 32 M38 12 L38 32 M48 12 L48 32 M58 14 L58 30" stroke="#ffe0b2" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+              <text x="87" y="162" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ലൈസ വൈറസ് (ബുള്ളറ്റ് രൂപം)</text>
+              <text x="87" y="178" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">ജലഭയം (Hydrophobia)</text>
+              <rect x="10" y="190" width="154" height="54" rx="8" fill="#fff3e0" stroke="#ef6c00"/>
+              <text x="87" y="207" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#bf360c">വാക്സിൻ: ലൂയി പാസ്ചർ</text>
+              <text x="87" y="222" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">തലച്ചോറിൽ നീഗ്രി ബോഡീസ്</text>
+              <text x="87" y="237" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">15 മിനിറ്റ് സോപ്പും വെള്ളവും</text>
+            </g>
+
+            <!-- CARD 3: HEPATITIS (Liver A-E vs B-C-D) -->
+            <g transform="translate(386, 46)">
+              <rect x="0" y="0" width="174" height="254" rx="12" fill="#ffffff" stroke="#ffcc80" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="34" rx="12" fill="#fff8e1"/>
+              <text x="87" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#e65100">ഹെപ്പറ്റൈറ്റിസ് (A–E)</text>
+
+              <!-- Realistic Liver Silhouette -->
+              <g transform="translate(34, 62)" filter="url(#virSh)">
+                <path d="M12 36 C12 12, 52 4, 88 14 C104 18, 110 28, 100 38 C78 52, 48 64, 16 70 C8 66, 10 50, 12 36 Z" fill="url(#hepLivG)" stroke="#4a140e" stroke-width="1.8"/>
+                <path d="M58 12 L52 56" stroke="#f5d0c5" stroke-width="1.5" opacity="0.65"/>
+                <!-- Virus dots on liver -->
+                <circle cx="34" cy="36" r="5" fill="#ffeb3b" stroke="#f57f17" stroke-width="1"/>
+                <circle cx="72" cy="28" r="4.5" fill="#ffeb3b" stroke="#f57f17" stroke-width="1"/>
+              </g>
+              <text x="87" y="162" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ബാധിക്കുന്നത്: കരൾ (Liver)</text>
+              <text x="87" y="178" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">ഹെപ്പറ്റൈറ്റിസ് ദിനം: ജൂലൈ 28</text>
+              <rect x="10" y="190" width="154" height="54" rx="8" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="87" y="207" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#0d47a1">A, E → മലിനജലം</text>
+              <text x="87" y="222" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#c62828">B, C, D → രക്തം/സ്രവം</text>
+              <text x="87" y="237" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">C-ക്ക് വാക്സിൻ ഇല്ല!</text>
+            </g>
+
+            <!-- CARD 4: NIPAH & SMALLPOX (Fruit Bat + Eradication Badge) -->
+            <g transform="translate(571, 46)">
+              <rect x="0" y="0" width="174" height="254" rx="12" fill="#ffffff" stroke="#b39ddb" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="34" rx="12" fill="#ede7f6"/>
+              <text x="87" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#4527a0">നിപ &amp; വസൂരി</text>
+
+              <!-- Realistic Fruit Bat Silhouette (Pteropus) -->
+              <g transform="translate(22, 56)" filter="url(#virSh)">
+                <path d="M65 26 C55 12, 34 8, 6 20 C18 28, 20 44, 14 54 C28 46, 40 48, 48 56 C54 46, 60 44, 65 50 C70 44, 76 46, 82 56 C90 48, 102 46, 116 54 C110 44, 112 28, 124 20 C96 8, 75 12, 65 26 Z"
+                      fill="#4e342e" stroke="#261612" stroke-width="1.3"/>
+                <circle cx="65" cy="24" r="7" fill="#3e2723"/>
+                <polygon points="60,18 62,10 64,18" fill="#3e2723"/>
+                <polygon points="70,18 68,10 66,18" fill="#3e2723"/>
+                <circle cx="62" cy="23" r="1.3" fill="#ffeb3b"/><circle cx="68" cy="23" r="1.3" fill="#ffeb3b"/>
+              </g>
+              <text x="87" y="138" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#4527a0">നിപ: പഴംതീനി വവ്വാൽ</text>
+              <text x="87" y="153" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">കോഴിക്കോട് (2018) • Henipavirus</text>
+
+              <rect x="10" y="168" width="154" height="76" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+              <text x="87" y="186" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#1b5e20">✅ വസൂരി (Smallpox)</text>
+              <text x="87" y="202" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">വാരിയോള വൈറസ്</text>
+              <text x="87" y="217" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">1980-ൽ ലോകത്ത് തുടച്ചുനീക്കി</text>
+              <text x="87" y="233" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.2" font-weight="700" fill="#00695c">ആദ്യ വാക്സിൻ: എഡ്വേർഡ് ജെന്നർ</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 4.1 – പ്രധാന വൈറസുകളും (HIV, പേവിഷബാധ, ഹെപ്പറ്റൈറ്റിസ്, നിപ, വസൂരി) അവയുടെ പ്രത്യേകതകളും.</div>
+        </div>
       </div>
     </section>
 
@@ -606,6 +1083,120 @@
             <span class="trick">💡 <span class="trick-label">Trick:</span> <strong>"സെറ്റ്സെ = സ്ലീപ്പ് (S-S)"</strong>; <strong>"സാൻഡ് = കാലാ (S-K)"</strong>.</span>
           </li>
         </ol>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="പ്രോട്ടോസോവ രോഗങ്ങളും രോഗകാരികളും (Protozoan Pathogens)">
+            <defs>
+              <linearGradient id="prBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafa"/>
+                <stop offset="100%" stop-color="#f2f8f6"/>
+              </linearGradient>
+              <radialGradient id="prRbc" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ef5350"/>
+                <stop offset="65%" stop-color="#c62828"/>
+                <stop offset="100%" stop-color="#7f0000"/>
+              </radialGradient>
+              <radialGradient id="amoebaG" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#b3e5fc"/>
+                <stop offset="65%" stop-color="#4fc3f7"/>
+                <stop offset="100%" stop-color="#0277bd"/>
+              </radialGradient>
+              <filter id="prSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#2c1414" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="302" rx="14" fill="url(#prBg)" stroke="#ef9a9a" stroke-width="1.5"/>
+            <text x="380" y="30" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#b71c1c">പ്രോട്ടോസോവ രോഗകാരികളും വാഹകരും (Protozoan Diseases)</text>
+
+            <!-- CARD 1: MALARIA (Plasmodium ring inside RBC) -->
+            <g transform="translate(16, 46)">
+              <rect x="0" y="0" width="174" height="244" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#ffebee"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#b71c1c">മലമ്പനി (Malaria)</text>
+
+              <!-- RBC with Plasmodium signet ring stage -->
+              <g transform="translate(87, 94)" filter="url(#prSh)">
+                <circle cx="0" cy="0" r="38" fill="url(#prRbc)" stroke="#7f0000" stroke-width="1.8"/>
+                <circle cx="0" cy="0" r="24" fill="#e57373" opacity="0.45"/>
+                <!-- Plasmodium ring trophozoite -->
+                <circle cx="4" cy="2" r="14" fill="none" stroke="#fff59d" stroke-width="3.2"/>
+                <circle cx="14" cy="-8" r="5" fill="#4a148c" stroke="#fff" stroke-width="1"/>
+              </g>
+              <text x="87" y="152" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">പ്ലാസ്മോഡിയം (RBC-യിൽ)</text>
+              <text x="87" y="168" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">വാഹകൻ: പെൺ അനോഫിലിസ്</text>
+              <rect x="10" y="178" width="154" height="56" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="87" y="195" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#b83b2c">മാരകം: P. falciparum</text>
+              <text x="87" y="210" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.3" fill="#14202b">റൊണാൾഡ് റോസ് (1897)</text>
+              <text x="87" y="225" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">മരുന്ന്: ക്വിനൈൻ, ക്ലോറോക്വിൻ</text>
+            </g>
+
+            <!-- CARD 2: PAM (Brain-eating Amoeba - Naegleria fowleri) -->
+            <g transform="translate(201, 46)">
+              <rect x="0" y="0" width="174" height="244" rx="12" fill="#ffffff" stroke="#81d4fa" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#e1f5fe"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#01579b">അമീബിക് മസ്തിഷ്കജ്വരം</text>
+
+              <!-- Amoeba with pseudopodia -->
+              <g transform="translate(87, 94)" filter="url(#prSh)">
+                <path d="M-32 -8 C-38 -24, -14 -38, 2 -28 C14 -38, 36 -26, 30 -8 C42 2, 34 26, 16 24 C8 38, -18 36, -22 20 C-38 20, -40 4, -32 -8 Z"
+                      fill="url(#amoebaG)" stroke="#01579b" stroke-width="1.8"/>
+                <circle cx="4" cy="-2" r="10" fill="#01579b" opacity="0.75"/>
+                <circle cx="4" cy="-2" r="4" fill="#e1f5fe"/>
+                <circle cx="-16" cy="10" r="4.5" fill="#e1f5fe" opacity="0.8"/>
+                <circle cx="18" cy="12" r="3.5" fill="#e1f5fe" opacity="0.8"/>
+              </g>
+              <text x="87" y="152" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">നെയ്‌ഗ്ലേറിയ ഫൗലേരി</text>
+              <text x="87" y="168" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">കെട്ടിക്കിടക്കുന്ന ശുദ്ധജലം</text>
+              <rect x="10" y="178" width="154" height="56" rx="8" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="87" y="195" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#0d47a1">മൂക്കിലൂടെ തലച്ചോറിലേക്ക്</text>
+              <text x="87" y="210" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.3" fill="#c62828">മനുഷ്യർ തമ്മിൽ പകരില്ല!</text>
+              <text x="87" y="225" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">ആദ്യം: ആലപ്പുഴ (2016)</text>
+            </g>
+
+            <!-- CARD 3: KALA-AZAR (Leishmania + Sandfly) -->
+            <g transform="translate(386, 46)">
+              <rect x="0" y="0" width="174" height="244" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#f3e5f5"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#6a1b9a">കാലാ-അസർ (Black Fever)</text>
+
+              <!-- Leishmania Promastigote -->
+              <circle cx="87" cy="94" r="42" fill="#fbf5fc" stroke="#ce93d8" stroke-width="1.5"/>
+              <g filter="url(#prSh)">
+                <path d="M62 94 C72 80, 96 82, 102 94 C96 106, 72 108, 62 94 Z" fill="#8e24aa" stroke="#4a148c" stroke-width="1.4"/>
+                <circle cx="80" cy="94" r="5" fill="#f3e5f5"/>
+                <path d="M102 94 C112 86, 118 102, 126 92" stroke="#6a1b9a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              </g>
+              <text x="87" y="152" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ലെയ്ഷ്മാനിയ ഡോണോവാനി</text>
+              <text x="87" y="168" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">പ്ലീഹ, കരൾ വീക്കം</text>
+              <rect x="10" y="178" width="154" height="56" rx="8" fill="#f3e5f5" stroke="#8e24aa"/>
+              <text x="87" y="196" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#4a148c">വാഹകൻ: മണൽ ഈച്ച</text>
+              <text x="87" y="212" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">(Sandfly – Phlebotomus)</text>
+              <text x="87" y="226" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">🧠 "സാൻഡ് = കാലാ (S-K)"</text>
+            </g>
+
+            <!-- CARD 4: SLEEPING SICKNESS (Trypanosoma + Tsetse fly) -->
+            <g transform="translate(571, 46)">
+              <rect x="0" y="0" width="174" height="244" rx="12" fill="#ffffff" stroke="#80cbc4" stroke-width="1.4"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#e0f2f1"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#00695c">നിദ്രാരോഗം (Sleeping)</text>
+
+              <!-- Wavy Trypanosoma with undulating membrane -->
+              <circle cx="87" cy="94" r="42" fill="#f0faf8" stroke="#80cbc4" stroke-width="1.5"/>
+              <g filter="url(#prSh)">
+                <path d="M54 108 C64 90, 82 104, 94 86 C104 72, 114 82, 120 74" fill="none" stroke="#00695c" stroke-width="7" stroke-linecap="round"/>
+                <path d="M54 108 C62 84, 80 112, 94 80 C104 66, 114 86, 122 72" fill="none" stroke="#80cbc4" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="84" cy="93" r="3.5" fill="#fff59d"/>
+              </g>
+              <text x="87" y="152" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ട്രിപ്പനോസോമ (Trypanosoma)</text>
+              <text x="87" y="168" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">തലച്ചോറിനെ ബാധിക്കുന്നു</text>
+              <rect x="10" y="178" width="154" height="56" rx="8" fill="#e0f2f1" stroke="#00695c"/>
+              <text x="87" y="196" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#00695c">വാഹകൻ: സെറ്റ്‌സെ ഈച്ച</text>
+              <text x="87" y="212" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">(Tsetse fly – Glossina)</text>
+              <text x="87" y="226" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">🧠 "സെറ്റ്സെ = സ്ലീപ്പ് (S-S)"</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – പ്രോട്ടോസോവ രോഗകാരികളും (പ്ലാസ്മോഡിയം, നെയ്‌ഗ്ലേറിയ, ലെയ്ഷ്മാനിയ, ട്രിപ്പനോസോമ) രോഗവാഹകരും.</div>
+        </div>
       </div>
     </section>
 
@@ -644,6 +1235,75 @@
           <ul>
             <li>വസൂരി – 1977; ഗിനി വേം – 2000; പോളിയോ – 2014; യോസ് (Yaws) – 2016 (WHO); ശിശു-മാതൃ ടെറ്റനസ് ഉന്മൂലനം – 2015.</li>
           </ul>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ഫംഗസ് രോഗങ്ങളും വിര രോഗങ്ങളും താരതമ്യം (Fungi vs Worms)">
+            <defs>
+              <linearGradient id="fwBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdfcff"/>
+                <stop offset="100%" stop-color="#f2f8f5"/>
+              </linearGradient>
+              <filter id="fwSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#222233" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#fwBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">ഫംഗസ് രോഗങ്ങൾ vs വിര രോഗങ്ങൾ (PSC ട്രാപ്പ് ഒഴിവാക്കാം)</text>
+
+            <!-- LEFT PANEL: FUNGI (Ringworm Trap!) -->
+            <g transform="translate(20, 44)">
+              <rect x="0" y="0" width="352" height="186" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.5"/>
+              <text x="176" y="24" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#6a1b9a">ഫംഗസ് രോഗങ്ങൾ (ആന്റിഫംഗൽ ചികിത്സ)</text>
+
+              <!-- Ringworm Circular Skin Patch Illustration -->
+              <g transform="translate(20, 44)" filter="url(#fwSh)">
+                <rect x="0" y="0" width="96" height="96" rx="14" fill="#fbe4d5" stroke="#d7a896" stroke-width="1.5"/>
+                <circle cx="48" cy="48" r="30" fill="#f8d4c2" stroke="#c62828" stroke-width="6" stroke-dasharray="6,3"/>
+                <circle cx="48" cy="48" r="22" fill="#fbe4d5" stroke="#e57373" stroke-width="1.5"/>
+                <text x="48" y="52" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#b71c1c">വട്ടച്ചൊറി</text>
+              </g>
+
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+                <text x="130" y="60" font-size="11.5" font-weight="700" fill="#b71c1c">⚠️ പേരിൽ Worm, പക്ഷേ ഫംഗസ്!</text>
+                <text x="130" y="80" font-size="10.2" fill="#14202b">• വട്ടച്ചൊറി (Ringworm): Trichophyton</text>
+                <text x="130" y="98" font-size="10.2" fill="#14202b">• കാൻഡിഡിയാസിസ്: Candida albicans</text>
+                <text x="130" y="116" font-size="10.2" fill="#14202b">• അത്‌ലറ്റ്സ് ഫൂട്ട്: Tinea pedis</text>
+                <text x="130" y="134" font-size="10.2" fill="#14202b">• ബ്ലാക്ക് ഫംഗസ്: Mucormycosis</text>
+                <rect x="130" y="146" width="208" height="28" rx="6" fill="#f3e5f5" stroke="#8e24aa"/>
+                <text x="234" y="164" text-anchor="middle" font-size="9.8" font-weight="700" fill="#4a148c">ആന്റിബയോട്ടിക് ഫലപ്രദമല്ല</text>
+              </g>
+            </g>
+
+            <!-- RIGHT PANEL: HELMINTHS / WORMS (Filariasis Lymphatic Blockage) -->
+            <g transform="translate(388, 44)">
+              <rect x="0" y="0" width="352" height="186" rx="12" fill="#ffffff" stroke="#80cbc4" stroke-width="1.5"/>
+              <text x="176" y="24" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#00695c">വിര രോഗങ്ങൾ – മന്ത് (Filariasis)</text>
+
+              <!-- Lymphatic Vessel Blocked by Filarial Roundworms -->
+              <g transform="translate(20, 44)" filter="url(#fwSh)">
+                <rect x="0" y="0" width="96" height="96" rx="14" fill="#e0f2f1" stroke="#4db6ac" stroke-width="1.5"/>
+                <!-- Swollen lymphatic vessel -->
+                <path d="M18 14 C18 36, 10 42, 10 52 C10 64, 18 68, 18 86 L46 86 C46 68, 56 64, 56 52 C56 42, 46 36, 46 14 Z" fill="#b2dfdb" stroke="#00695c" stroke-width="1.6"/>
+                <!-- Coiled Wuchereria worms inside vessel -->
+                <path d="M22 44 C32 38, 44 48, 30 56 C18 62, 42 66, 44 54" fill="none" stroke="#d84315" stroke-width="3" stroke-linecap="round"/>
+                <path d="M26 52 C36 46, 38 62, 24 64" fill="none" stroke="#ff7043" stroke-width="2.4" stroke-linecap="round"/>
+                <text x="72" y="48" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">ലസീകാ</text>
+                <text x="72" y="61" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">തടസ്സം</text>
+              </g>
+
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+                <text x="130" y="60" font-size="11.5" font-weight="700" fill="#00695c">മന്ത് (Elephantiasis)</text>
+                <text x="130" y="80" font-size="10.2" fill="#14202b">• വിര: വുച്ചറേറിയ ബാൻക്രോഫ്റ്റി</text>
+                <text x="130" y="98" font-size="10.2" fill="#14202b">• വാഹകൻ: പെൺ ക്യൂലക്സ് കൊതുക്</text>
+                <text x="130" y="116" font-size="10.2" fill="#14202b">• ബാധിക്കുന്നത്: ലസീകാ നാളികൾ</text>
+                <text x="130" y="134" font-size="10.2" fill="#14202b">• മരുന്ന്: DEC + ആൽബെൻഡസോൾ</text>
+                <rect x="130" y="146" width="208" height="28" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
+                <text x="234" y="164" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b5e20">ഗിനി വേം: ഇന്ത്യ 2000-ൽ നിർമ്മാർജ്ജനം</text>
+              </g>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 6.1 – വട്ടച്ചൊറി (ഫംഗസ്) vs മന്ത് (ലസീകാ നാളികളെ ബാധിക്കുന്ന ഫൈലേറിയൽ വിര).</div>
         </div>
       </div>
     </section>
@@ -937,29 +1597,118 @@
         </div>
 
         <h3>11.4 കൊതുകുകളും രോഗങ്ങളും</h3>
-        <div class="viz-box">
-          <svg viewBox="0 0 640 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mosquitoes and diseases">
-            <rect x="10" y="10" width="620" height="200" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
-            <text x="320" y="38" text-anchor="middle" font-size="15" font-weight="700" fill="#4a148c">കൊതുകുകളും രോഗങ്ങളും</text>
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="മൂന്ന് പ്രധാന കൊതുകുകളുടെ രൂപവും പരത്തുന്ന രോഗങ്ങളും (Anopheles, Aedes, Culex)">
+            <defs>
+              <linearGradient id="mqBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffdf4"/>
+                <stop offset="100%" stop-color="#f2f7f2"/>
+              </linearGradient>
+              <filter id="mqSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#222222" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="292" rx="14" fill="url(#mqBg)" stroke="#ffd54f" stroke-width="1.6"/>
+            <text x="380" y="30" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">മൂന്ന് പ്രധാന കൊതുകുകളും അവ പരത്തുന്ന രോഗങ്ങളും ("അ-ഈ-ക്യൂ")</text>
 
-            <circle cx="140" cy="110" r="55" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
-            <text x="140" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#00695c">Anopheles</text>
-            <text x="140" y="120" text-anchor="middle" font-size="11" fill="#b83b2c">മലമ്പനി</text>
-            <text x="140" y="135" text-anchor="middle" font-size="9" fill="#4a5f72">Plasmodium</text>
+            <!-- 1. ANOPHELES (Rests at 45 degree angle!) -->
+            <g transform="translate(18, 46)">
+              <rect x="0" y="0" width="232" height="232" rx="12" fill="#ffffff" stroke="#81c784" stroke-width="1.5"/>
+              <rect x="0" y="0" width="232" height="32" rx="12" fill="#e8f5e9"/>
+              <text x="116" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#1b5e20">1. അനോഫിലിസ് (Anopheles)</text>
 
-            <circle cx="320" cy="110" r="55" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
-            <text x="320" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">Aedes</text>
-            <text x="320" y="120" text-anchor="middle" font-size="11" fill="#b83b2c">ഡെങ്കി/ചിക്കൻ</text>
-            <text x="320" y="135" text-anchor="middle" font-size="9" fill="#4a5f72">Flavi/Alpha</text>
+              <!-- Resting at 45° angle on surface line -->
+              <line x1="26" y1="126" x2="206" y2="126" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <g transform="translate(110, 90) rotate(-38)" filter="url(#mqSh)">
+                <!-- Wings (spotted) -->
+                <ellipse cx="14" cy="-14" rx="26" ry="7" transform="rotate(-12 14 -14)" fill="#eceff1" stroke="#546e7a" stroke-width="1.2" opacity="0.85"/>
+                <circle cx="6" cy="-14" r="2" fill="#37474f"/><circle cx="20" cy="-15" r="2" fill="#37474f"/>
+                <!-- Body (Abdomen tilted UP at 45°) -->
+                <ellipse cx="22" cy="0" rx="22" ry="5.5" fill="#6d4c41" stroke="#3e2723" stroke-width="1.2"/>
+                <ellipse cx="-6" cy="0" rx="9" ry="7" fill="#5d4037"/>
+                <circle cx="-18" cy="2" r="5" fill="#3e2723"/>
+                <!-- Proboscis -->
+                <line x1="-22" y1="4" x2="-42" y2="10" stroke="#263238" stroke-width="1.8"/>
+              </g>
+              <!-- Legs touching skin line -->
+              <g stroke="#4e342e" stroke-width="1.6" fill="none">
+                <polyline points="92,102 82,114 70,126"/>
+                <polyline points="104,96 112,112 118,126"/>
+                <polyline points="118,86 142,104 154,126"/>
+              </g>
+              <text x="178" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e7d32">45° ചരിവ്</text>
 
-            <circle cx="500" cy="110" r="55" fill="#fce4ec" stroke="#c62828" stroke-width="2"/>
-            <text x="500" y="100" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2c">Culex</text>
-            <text x="500" y="120" text-anchor="middle" font-size="11" fill="#b83b2c">മന്ത്/ജപ്പാൻ</text>
-            <text x="500" y="135" text-anchor="middle" font-size="9" fill="#4a5f72">Wuchereria/Flavi</text>
+              <text x="116" y="148" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#b83b2c">രോഗം: മലമ്പനി (Malaria)</text>
+              <text x="116" y="167" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" fill="#14202b">രോഗകാരി: പ്ലാസ്മോഡിയം (പ്രോട്ടോസോവ)</text>
+              <rect x="12" y="180" width="208" height="40" rx="8" fill="#e8f5e9" stroke="#43a047"/>
+              <text x="116" y="197" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#1b5e20">രാത്രി കടിക്കുന്നു • ശുദ്ധജലം</text>
+              <text x="116" y="212" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.2" fill="#4a5f72">പെൺ അനോഫിലിസ് = അന്തിമ ആതിഥേയൻ</text>
+            </g>
 
-            <text x="320" y="195" text-anchor="middle" font-size="10" fill="#4a5f72">🧠 "അ-ഈ-ക്യൂ" = Anopheles, Aedes, Culex</text>
+            <!-- 2. AEDES (Black body with crisp white stripes, daytime biter) -->
+            <g transform="translate(264, 46)">
+              <rect x="0" y="0" width="232" height="232" rx="12" fill="#ffffff" stroke="#64b5f6" stroke-width="1.5"/>
+              <rect x="0" y="0" width="232" height="32" rx="12" fill="#e3f2fd"/>
+              <text x="116" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#0d47a1">2. ഈഡിസ് (Aedes)</text>
+
+              <line x1="26" y1="126" x2="206" y2="126" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <g transform="translate(116, 94)" filter="url(#mqSh)">
+                <ellipse cx="14" cy="-14" rx="26" ry="6.5" transform="rotate(-14 14 -14)" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.1" opacity="0.85"/>
+                <!-- Black body with distinct WHITE STRIPES -->
+                <ellipse cx="22" cy="0" rx="22" ry="6" fill="#212121"/>
+                <line x1="8" y1="-5" x2="8" y2="5" stroke="#ffffff" stroke-width="2.2"/>
+                <line x1="18" y1="-5.5" x2="18" y2="5.5" stroke="#ffffff" stroke-width="2.2"/>
+                <line x1="28" y1="-5" x2="28" y2="5" stroke="#ffffff" stroke-width="2.2"/>
+                <ellipse cx="-6" cy="-1" rx="9" ry="7" fill="#212121"/>
+                <line x1="-10" y1="-5" x2="-2" y2="-5" stroke="#ffffff" stroke-width="1.8"/>
+                <circle cx="-18" cy="2" r="5" fill="#111111"/>
+                <line x1="-22" y1="4" x2="-40" y2="14" stroke="#111111" stroke-width="1.8"/>
+              </g>
+              <!-- Black & White Striped Legs -->
+              <g stroke="#212121" stroke-width="2" fill="none" stroke-dasharray="5,3">
+                <polyline points="96,102 82,114 70,126"/>
+                <polyline points="110,102 114,114 120,126"/>
+                <polyline points="132,100 152,110 166,126"/>
+              </g>
+              <text x="178" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#0d47a1">വെള്ള വരകൾ</text>
+
+              <text x="116" y="148" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11.5" font-weight="700" fill="#b83b2c">ഡെങ്കി • ചിക്കൻഗുനിയ • സിക</text>
+              <text x="116" y="167" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#14202b">മഞ്ഞപ്പനി (എല്ലാം വൈറസ്)</text>
+              <rect x="12" y="180" width="208" height="40" rx="8" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="116" y="197" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" font-weight="700" fill="#0d47a1">പകൽ കടിക്കുന്നു • ഉണക്കൽ ദിനം</text>
+              <text x="116" y="212" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">aegypti = Yellow fever | albopictus = Tiger</text>
+            </g>
+
+            <!-- 3. CULEX (Rests parallel / horizontal, dirty stagnant water) -->
+            <g transform="translate(510, 46)">
+              <rect x="0" y="0" width="232" height="232" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.5"/>
+              <rect x="0" y="0" width="232" height="32" rx="12" fill="#fce4ec"/>
+              <text x="116" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#b83b2c">3. ക്യൂലക്സ് (Culex)</text>
+
+              <line x1="26" y1="126" x2="206" y2="126" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4,2"/>
+              <g transform="translate(116, 98)" filter="url(#mqSh)">
+                <ellipse cx="14" cy="-12" rx="25" ry="6" transform="rotate(-10 14 -12)" fill="#f5f5f5" stroke="#78909c" stroke-width="1.1" opacity="0.85"/>
+                <!-- Brown horizontal body parallel to surface -->
+                <ellipse cx="22" cy="2" rx="22" ry="6" fill="#8d6e63" stroke="#4e342e" stroke-width="1.2"/>
+                <ellipse cx="-6" cy="0" rx="9" ry="7" fill="#795548"/>
+                <circle cx="-18" cy="3" r="5" fill="#4e342e"/>
+                <line x1="-22" y1="5" x2="-40" y2="14" stroke="#4e342e" stroke-width="1.8"/>
+              </g>
+              <g stroke="#5d4037" stroke-width="1.6" fill="none">
+                <polyline points="96,104 82,116 70,126"/>
+                <polyline points="112,104 116,116 122,126"/>
+                <polyline points="132,104 152,114 166,126"/>
+              </g>
+              <text x="178" y="70" text-anchor="middle" font-size="10" font-weight="700" fill="#b83b2c">തിരശ്ചീന നില</text>
+
+              <text x="116" y="148" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11.5" font-weight="700" fill="#b83b2c">മന്ത് • ജപ്പാൻ ജ്വരം • വെസ്റ്റ് നൈൽ</text>
+              <text x="116" y="167" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#14202b">മന്ത് = വിര | ജപ്പാൻ/വെസ്റ്റ് നൈൽ = വൈറസ്</text>
+              <rect x="12" y="180" width="208" height="40" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="116" y="197" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#b83b2c">സന്ധ്യ/രാത്രി • മലിനജലം</text>
+              <text x="116" y="212" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.2" fill="#4a5f72">ജപ്പാൻ ജ്വര സംഭരണി: പന്നികൾ</text>
+            </g>
           </svg>
-          <div class="viz-caption">ചിത്രം 11.4 – മൂന്ന് പ്രധാന കൊതുകുകളും രോഗങ്ങളും.</div>
+          <div class="viz-caption">ചിത്രം 11.4 – അനോഫിലിസ്, ഈഡിസ്, ക്യൂലക്സ് കൊതുകുകളുടെ രൂപവ്യത്യാസവും പരത്തുന്ന രോഗങ്ങളും.</div>
         </div>
 
       </div>
@@ -977,6 +1726,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1009,8 +1759,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഫംഗസ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. സ്പോറോസോവ / പ്രോട്ടോസോവ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (D) സ്പോറോസോവ / പ്രോട്ടോസോവ</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (D) സ്പോറോസോവ / പ്രോട്ടോസോവ</div>
             <div class="explanation">പെൺ അനോഫിലിസ് കൊതുകുകൾ പരത്തുന്ന മലമ്പനിയുടെ രോഗകാരി പ്ലാസ്മോഡിയം എന്ന പ്രോട്ടോസോവയാണ്. ഏറ്റവും മാരകമായ ഇനം പ്ലാസ്മോഡിയം ഫാൽസിപ്പാരം.</div>
           </div>
         </div>
@@ -1024,8 +1774,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. വയറിളക്കം, ന്യൂമോണിയ, ക്ഷയം</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഡിഫ്തീരിയ, പ്ലേഗ്, ടൈഫോയ്ഡ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ഡിഫ്തീരിയ, വില്ലൻചുമ, ടെറ്റനസ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ഡിഫ്തീരിയ, വില്ലൻചുമ, ടെറ്റനസ്</div>
             <div class="explanation">ഡിഫ്തീരിയ, പെർട്ടുസിസ് (വില്ലൻചുമ), ടെറ്റനസ് എന്നീ മൂന്ന് ബാക്ടീരിയ രോഗങ്ങൾക്കെതിരെയുള്ള വാക്സിനാണ് DPT. ക്ഷയരോഗത്തിനെതിരെ BCG.</div>
           </div>
         </div>
@@ -1039,8 +1789,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. സെറ്റ്‌സെ ഈച്ച</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഈഡിസ് കൊതുക്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) മണൽ ഈച്ച (Sandfly)</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) മണൽ ഈച്ച (Sandfly)</div>
             <div class="explanation">ലെയ്ഷ്മാനിയ എന്ന പ്രോട്ടോസോവ ഉണ്ടാക്കുന്ന കാലാ-അസർ പരത്തുന്നത് മണൽ ഈച്ചയാണ്. സെറ്റ്‌സെ ഈച്ച പരത്തുന്നത് നിദ്രാരോഗമാണ്.</div>
           </div>
         </div>
@@ -1057,8 +1807,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. 1, 3 എന്നിവ മാത്രം</button>
             <button type="button" class="opt-btn" data-opt="D">D. 1, 2, 3 എന്നിവയെല്ലാം ശരിയാണ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (D) 1, 2, 3 എന്നിവയെല്ലാം ശരിയാണ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (D) 1, 2, 3 എന്നിവയെല്ലാം ശരിയാണ്</div>
             <div class="explanation">മൂന്ന് പ്രസ്താവനകളും ശരിയാണ്. ടൈഫോയ്ഡ് – Widal; HIV – Retrovirus; കേരള ആദ്യ AIDS – പത്തനംതിട്ട (വർഷം ഉറപ്പിച്ച് പഠിക്കുക); ബോട്ടുലിസം – Clostridium botulinum.</div>
           </div>
         </div>
@@ -1072,8 +1822,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ടിക്ക്</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഈഡിസ് കൊതുക്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ചിഗ്ഗർ മൈറ്റ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ചിഗ്ഗർ മൈറ്റ്</div>
             <div class="explanation">🔧 എലിച്ചെള്ള് → പ്ലേഗ്; ടിക്ക് → KFD; ചിഗ്ഗർ മൈറ്റ് → ചെള്ളുപനി.</div>
           </div>
         </div>
@@ -1087,8 +1837,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. റെട്രോ വൈറസ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. ലൈസ വൈറസ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ആൽഫാ വൈറസ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ആൽഫാ വൈറസ്</div>
             <div class="explanation">🔧 ചിക്കൻഗുനിയ = ആൽഫാ വൈറസ് (Togaviridae). ഡെങ്കി/സിക/മഞ്ഞപ്പനി = ഫ്ലാവി; HIV = റെട്രോ; പേവിഷബാധ = ലൈസ.</div>
           </div>
         </div>
@@ -1102,8 +1852,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ചെള്ളുപനി</button>
             <button type="button" class="opt-btn" data-opt="D">D. മന്ത്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (A) എലിപ്പനി</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (A) എലിപ്പനി</div>
             <div class="explanation">ലെപ്റ്റോസ്പൈറ ബാക്ടീരിയ ഉണ്ടാക്കുന്ന എലിപ്പനിയാണ് വെയിൽസ് ഡിസീസ്.</div>
           </div>
         </div>
@@ -1117,8 +1867,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. 2014</button>
             <button type="button" class="opt-btn" data-opt="D">D. 2016</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) 2014 (മാർച്ച് 27)</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) 2014 (മാർച്ച് 27)</div>
             <div class="explanation">അവസാന കേസ് 2011 ജനുവരി (പശ്ചിമ ബംഗാൾ); 2014 മാർച്ച് 27-ന് ഇന്ത്യ പോളിയോ വിമുക്തം.</div>
           </div>
         </div>
@@ -1132,8 +1882,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ലെയ്ഷ്മാനിയ</button>
             <button type="button" class="opt-btn" data-opt="D">D. പ്ലാസ്മോഡിയം</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) നെയ്‌ഗ്ലേറിയ ഫൗലേരി</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) നെയ്‌ഗ്ലേറിയ ഫൗലേരി</div>
             <div class="explanation">മൂക്കിലൂടെ പ്രവേശിച്ച് തലച്ചോറിനെ ബാധിക്കുന്ന അമീബ. മനുഷ്യർ തമ്മിൽ പകരില്ല.</div>
           </div>
         </div>
@@ -1147,8 +1897,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഷിക്ക് ടെസ്റ്റ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. എലിസ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) വിഡാൽ ടെസ്റ്റ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) വിഡാൽ ടെസ്റ്റ്</div>
             <div class="explanation">Mantoux = TB; Schick = Diphtheria; ELISA = AIDS.</div>
           </div>
         </div>
@@ -1162,8 +1912,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ക്യൂലക്സ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. മാൻസോണിയ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) ക്യൂലക്സ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) ക്യൂലക്സ്</div>
             <div class="explanation">മന്ത് പെൺ ക്യൂലക്സ് കൊതുക് പരത്തുന്ന ഫൈലേറിയൽ വിര (Wuchereria bancrofti) ഉണ്ടാക്കുന്ന രോഗം.</div>
           </div>
         </div>
@@ -1177,8 +1927,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. മലേറിയ കൊതുക്</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഫൈലേറിയ കൊതുക്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) യെല്ലോ ഫീവർ കൊതുക്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) യെല്ലോ ഫീവർ കൊതുക്</div>
             <div class="explanation">🔧 Aedes aegypti = Yellow fever mosquito; Aedes albopictus = Tiger mosquito.</div>
           </div>
         </div>
@@ -1192,8 +1942,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ക്ഷയം</button>
             <button type="button" class="opt-btn" data-opt="D">D. പ്ലേഗ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) വസൂരി</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) വസൂരി</div>
             <div class="explanation">1980-ൽ WHO വസൂരി നിർമ്മാർജ്ജനം പ്രഖ്യാപിച്ചു. ജെന്നർ കണ്ടുപിടിച്ച ആദ്യ വാക്സിൻ.</div>
           </div>
         </div>
@@ -1377,18 +2127,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1398,6 +2151,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1420,38 +2189,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHidden161comm';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
 
   try {
     var savedTheme = localStorage.getItem('keralaTheme161comm');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1460,17 +2264,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(nextTheme);
       try { localStorage.setItem('keralaTheme161comm', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1483,36 +2288,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec7', 'sec8', 'sec10', 'sec14', 'sec15', 'sec17', 'sec18'];
+  var quizIds = ['sec12', 'sec13'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec12');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1520,6 +2387,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
@@ -1541,7 +2410,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1550,11 +2419,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -1579,7 +2459,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
   var quizPrefix = 'keralaCommDiseases161Q_';
 
@@ -1601,12 +2481,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -1641,7 +2524,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -1718,7 +2601,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 
