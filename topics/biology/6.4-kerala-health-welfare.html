@@ -93,9 +93,175 @@
     .chapter-header .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.85; margin-bottom: 8px; }
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.22);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.3);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #a5d6a7;
     }
     .search-input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; }
     .utility-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -218,7 +384,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #1b5e20 !important; color: #fff !important; }
@@ -231,6 +397,257 @@
     }
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f8faf8;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #37474f;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -277,12 +694,36 @@
       <div class="subtitle">Health and Welfare Activities in Kerala | Kerala PSC Rank File – Complete Verified Notes</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: താലോലം, KARE, ആശ്വാസകിരൺ, KSSM)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: താലോലം, KARE, ആശ്വാസകിരൺ, KSSM)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -425,6 +866,109 @@
             </ul>
           </li>
         </ol>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 325" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ശിശു-മാതൃ ആരോഗ്യ പദ്ധതികൾ – കേൾവി ത്രിത്വവും പ്രധാന പദ്ധതികളും">
+            <defs>
+              <linearGradient id="cmBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f9fdf9"/>
+                <stop offset="100%" stop-color="#edf6ee"/>
+              </linearGradient>
+              <radialGradient id="earG" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f8d8c0"/>
+                <stop offset="70%" stop-color="#dca37e"/>
+                <stop offset="100%" stop-color="#b57954"/>
+              </radialGradient>
+              <filter id="cmSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.2" flood-color="#1b3a20" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="317" rx="14" fill="url(#cmBg)" stroke="#c8e6c9" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">കേൾവി സംരക്ഷണ ത്രിത്വം &amp; ശിശു-മാതൃ പദ്ധതികൾ (PSC ശ്രദ്ധ)</text>
+
+            <!-- TOP ROW: HEARING CARE TRIO (Kathoram -> Sruthitharangam -> Sruthimadhuram) -->
+            <!-- 1. KATHORAM -->
+            <g transform="translate(18, 44)">
+              <rect x="0" y="0" width="232" height="148" rx="12" fill="#ffffff" stroke="#81d4fa" stroke-width="1.5"/>
+              <rect x="0" y="0" width="232" height="30" rx="12" fill="#e1f5fe"/>
+              <text x="116" y="20" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#01579b">1. കാതോരം (Screening)</text>
+              <!-- Newborn Ear + Sound Check Wave -->
+              <g transform="translate(16, 42)" filter="url(#cmSh)">
+                <path d="M24 10 C10 10, 6 30, 14 48 C18 58, 28 62, 34 54 C38 48, 34 40, 30 38 C28 30, 34 24, 34 18 C34 12, 30 10, 24 10 Z" fill="url(#earG)" stroke="#8d5532" stroke-width="1.5"/>
+                <path d="M44 24 C50 30, 50 40, 44 46 M52 18 C60 28, 60 42, 52 52" fill="none" stroke="#0288d1" stroke-width="2.4" stroke-linecap="round"/>
+              </g>
+              <text x="150" y="60" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#14202b">നവജാത ശിശുക്കൾ</text>
+              <text x="150" y="78" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#4a5f72">ജനനത്തിൽ തന്നെ</text>
+              <text x="150" y="94" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#4a5f72">കേൾവി പരിശോധന</text>
+              <rect x="14" y="110" width="204" height="26" rx="6" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="116" y="127" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#0d47a1">🧠 കാതിന്റെ ഓരം = സ്ക്രീനിംഗ്</text>
+            </g>
+
+            <!-- 2. SRUTHITHARANGAM -->
+            <g transform="translate(264, 44)">
+              <rect x="0" y="0" width="232" height="148" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+              <rect x="0" y="0" width="232" height="30" rx="12" fill="#e8f5e9"/>
+              <text x="116" y="20" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">2. ശ്രുതിതരംഗം (Surgery)</text>
+              <!-- Cochlear Spiral + Implant Coil -->
+              <g transform="translate(14, 42)" filter="url(#cmSh)">
+                <circle cx="32" cy="34" r="24" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+                <path d="M32 34 C32 28, 40 28, 40 34 C40 42, 26 44, 24 34 C22 22, 42 18, 46 32 C48 44, 34 52, 22 48" fill="none" stroke="#1b5e20" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="48" cy="18" r="6" fill="#f9a825" stroke="#e65100" stroke-width="1.2"/>
+              </g>
+              <text x="150" y="60" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#14202b">ബധിരരായ കുട്ടികൾ</text>
+              <text x="150" y="78" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#1b5e20">കോക്ലിയാർ ഇംപ്ലാന്റേഷൻ</text>
+              <text x="150" y="94" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">സൗജന്യ ശസ്ത്രക്രിയ (KSSM)</text>
+              <rect x="14" y="110" width="204" height="26" rx="6" fill="#e8f5e9" stroke="#43a047"/>
+              <text x="116" y="127" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#1b5e20">🧠 തരംഗം = Cochlear ശസ്ത്രക്രിയ</text>
+            </g>
+
+            <!-- 3. SRUTHIMADHURAM -->
+            <g transform="translate(510, 44)">
+              <rect x="0" y="0" width="232" height="148" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.5"/>
+              <rect x="0" y="0" width="232" height="30" rx="12" fill="#f3e5f5"/>
+              <text x="116" y="20" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#6a1b9a">3. ശ്രുതിമധുരം (Hearing Aid)</text>
+              <!-- BTE Hearing Aid Icon -->
+              <g transform="translate(18, 42)" filter="url(#cmSh)">
+                <path d="M30 12 C44 12, 48 34, 38 52 C32 60, 22 58, 22 48 C22 40, 28 32, 30 12 Z" fill="#ab47bc" stroke="#4a148c" stroke-width="1.5"/>
+                <path d="M30 14 C18 12, 12 24, 16 34" fill="none" stroke="#7b1fa2" stroke-width="2.4" stroke-linecap="round"/>
+                <circle cx="16" cy="36" r="5" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.5"/>
+              </g>
+              <text x="150" y="60" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#14202b">BPL വയോജനങ്ങൾ</text>
+              <text x="150" y="78" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#4a5f72">40%+ കേൾവിക്കുറവ്</text>
+              <text x="150" y="94" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#6a1b9a">ശ്രവണ സഹായ ഉപകരണം</text>
+              <rect x="14" y="110" width="204" height="26" rx="6" fill="#f3e5f5" stroke="#8e24aa"/>
+              <text x="116" y="127" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#4a148c">🧠 മധുരം = വൃദ്ധർക്ക് ഉപകരണം</text>
+            </g>
+
+            <!-- BOTTOM STRIP: MATERNAL & CHILD HIGHLIGHTS -->
+            <g transform="translate(18, 206)">
+              <rect x="0" y="0" width="174" height="98" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.4"/>
+              <text x="87" y="24" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#b77900">താലോലം (2010)</text>
+              <text x="87" y="45" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#14202b">18 വയസ്സിന് താഴെ</text>
+              <text x="87" y="62" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">മാരകരോഗ സൗജന്യ ചികിത്സ</text>
+              <text x="87" y="84" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" font-weight="700" fill="#1b5e20">ഹൃദ്യം: ഹൃദയ ശസ്ത്രക്രിയ</text>
+
+              <rect x="188" y="0" width="174" height="98" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="1.4"/>
+              <text x="275" y="24" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#b83b2c">മിഠായി &amp; കാൻസർ സുരക്ഷ</text>
+              <text x="275" y="45" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#14202b">മിഠായി: Type-1 പ്രമേഹം</text>
+              <text x="275" y="62" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">സൗജന്യ ഇൻസുലിൻ (KSSM)</text>
+              <text x="275" y="84" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" font-weight="700" fill="#b83b2c">കാൻസർ സുരക്ഷ: 18- കുട്ടികൾ</text>
+
+              <rect x="376" y="0" width="174" height="98" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+              <text x="463" y="24" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#1b5e20">മാതൃജ്യോതി</text>
+              <text x="463" y="45" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#14202b">കാഴ്ച പരിമിതിയുള്ള അമ്മമാർ</text>
+              <text x="463" y="62" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#00695c">₹2,000 / മാസം (2 വർഷം)</text>
+              <text x="463" y="84" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.3" fill="#4a5f72">സ്നേഹസ്പർശം: അവിവാഹിത അമ്മ</text>
+
+              <rect x="564" y="0" width="160" height="98" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.4"/>
+              <text x="644" y="24" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#0d47a1">മാതൃയാനം &amp; വാട്ടർ ബെൽ</text>
+              <text x="644" y="45" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#14202b">മാതൃയാനം: സൗജന്യ ടാക്സി</text>
+              <text x="644" y="62" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">(പ്രസവശേഷം വീട്ടിലേക്ക്)</text>
+              <text x="644" y="84" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" font-weight="700" fill="#0277bd">വാട്ടർ ബെൽ: നിർജ്ജലീകരണം</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.1 – കേൾവി പദ്ധതികളുടെ വ്യത്യാസവും (കാതോരം, ശ്രുതിതരംഗം, ശ്രുതിമധുരം) ശിശു-മാതൃ ക്ഷേമ പദ്ധതികളും.</div>
+        </div>
       </div>
     </section>
 
@@ -491,6 +1035,98 @@
             </ul>
           </li>
         </ol>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="മാരക-അപൂർവ-ജീവിതശൈലീ രോഗ പദ്ധതികൾ (KARE, Cancer, Dialysis, Lifestyle)">
+            <defs>
+              <linearGradient id="mdBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="100%" stop-color="#f2f7f5"/>
+              </linearGradient>
+              <filter id="mdSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#1a2a2a" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="272" rx="14" fill="url(#mdBg)" stroke="#c8e6c9" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">മാരക-അപൂർവ-ജീവിതശൈലീ രോഗ പദ്ധതികൾ – ഒറ്റനോട്ടത്തിൽ</text>
+
+            <!-- 1. KARE (DNA Helix) -->
+            <g transform="translate(16, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#b39ddb" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#ede7f6"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#4527a0">KARE പദ്ധതി</text>
+              <g transform="translate(61, 44)" filter="url(#mdSh)">
+                <circle cx="26" cy="30" r="28" fill="#f3e5f5" stroke="#7e57c2" stroke-width="1.5"/>
+                <path d="M14 12 C26 22, 26 38, 38 48 M38 12 C26 22, 26 38, 14 48" stroke="#5e35b1" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                <line x1="17" y1="18" x2="35" y2="18" stroke="#ab47bc" stroke-width="2"/>
+                <line x1="17" y1="42" x2="35" y2="42" stroke="#ab47bc" stroke-width="2"/>
+              </g>
+              <text x="87" y="122" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#4527a0">Kerala Against Rare</text>
+              <text x="87" y="137" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#4527a0">Diseases</text>
+              <text x="87" y="158" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">ജനിതക/അപൂർവ രോഗങ്ങൾ</text>
+              <rect x="10" y="170" width="154" height="36" rx="7" fill="#ede7f6" stroke="#7e57c2"/>
+              <text x="87" y="185" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.3" font-weight="700" fill="#4527a0">മരുന്ന് • തെറാപ്പി • ഉപകരണം</text>
+              <text x="87" y="199" text-anchor="middle" font-size="8.8" fill="#4a5f72">ആരോഗ്യ വകുപ്പ്</text>
+            </g>
+
+            <!-- 2. CANCER CARE (Pink Ribbon) -->
+            <g transform="translate(201, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#f48fb1" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#fce4ec"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#ad1457">കാൻസർ പദ്ധതികൾ</text>
+              <!-- Awareness Ribbon -->
+              <g transform="translate(61, 44)" filter="url(#mdSh)">
+                <circle cx="26" cy="30" r="28" fill="#fce4ec" stroke="#ec407a" stroke-width="1.5"/>
+                <path d="M16 48 L32 22 C36 14, 28 8, 26 8 C24 8, 16 14, 20 22 L36 48" fill="none" stroke="#c2185b" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <text x="87" y="122" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#ad1457">ആരോഗ്യം ആനന്ദം</text>
+              <text x="87" y="137" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">അംബാസഡർ: മഞ്ജു വാര്യർ</text>
+              <rect x="10" y="150" width="154" height="56" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="87" y="167" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" font-weight="700" fill="#b83b2c">സുകൃതം: മുതിർന്നവർ (RCC)</text>
+              <text x="87" y="183" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" font-weight="700" fill="#1b5e20">കാൻസർ സുരക്ഷ: കുട്ടികൾ</text>
+              <text x="87" y="198" text-anchor="middle" font-size="8.8" fill="#4a5f72">കാരുണ്യ / KASP (₹5 ലക്ഷം)</text>
+            </g>
+
+            <!-- 3. SAMASWASAM & ASWASAKIRANAM (Kidney vs Bedridden) -->
+            <g transform="translate(386, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#80cbc4" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#e0f2f1"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#00695c">സമാശ്വാസം &amp; കാരുണ്യ</text>
+              <!-- Kidney Icon -->
+              <g transform="translate(61, 44)" filter="url(#mdSh)">
+                <circle cx="26" cy="30" r="28" fill="#e0f2f1" stroke="#26a69a" stroke-width="1.5"/>
+                <path d="M24 12 C12 12, 10 38, 22 46 C32 50, 38 40, 34 32 C32 28, 36 24, 36 18 C36 14, 30 12, 24 12 Z" fill="#c0503e" stroke="#6b2016" stroke-width="1.4"/>
+              </g>
+              <text x="87" y="122" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#00695c">സമാശ്വാസം (KSSM)</text>
+              <text x="87" y="138" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#14202b">BPL ഡയാലിസിസ് രോഗിക്ക്</text>
+              <text x="87" y="153" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#4a5f72">പ്രതിമാസ ധനസഹായം</text>
+              <rect x="10" y="164" width="154" height="42" rx="7" fill="#fce4ec" stroke="#c62828"/>
+              <text x="87" y="180" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" font-weight="700" fill="#b83b2c">⚠️ ആശ്വാസകിരൺ ≠ സമാശ്വാസം</text>
+              <text x="87" y="196" text-anchor="middle" font-size="8.8" fill="#14202b">കിരൺ = കിടപ്പുരോഗി പരിചാരകൻ</text>
+            </g>
+
+            <!-- 4. LIFESTYLE & EYE (Amrutham 30+, Nayanamrutham, Ashwamedham) -->
+            <g transform="translate(571, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#e8f5e9"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">ജീവിതശൈലി &amp; നേത്രം</text>
+              <!-- Eye + 30+ Badge -->
+              <g transform="translate(46, 46)" filter="url(#mdSh)">
+                <path d="M4 26 C20 6, 62 6, 78 26 C62 46, 20 46, 4 26 Z" fill="#ffffff" stroke="#2e7d32" stroke-width="2"/>
+                <circle cx="41" cy="26" r="13" fill="#43a047"/>
+                <circle cx="41" cy="26" r="6" fill="#14202b"/>
+                <circle cx="44" cy="23" r="2.5" fill="#fff"/>
+              </g>
+              <text x="87" y="116" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#1b5e20">അമൃതം - ആരോഗ്യം (30+)</text>
+              <text x="87" y="132" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.4" fill="#14202b">പ്രമേഹം, BP സൗജന്യ പരിശോധന</text>
+              <rect x="10" y="144" width="154" height="62" rx="7" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="87" y="161" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" font-weight="700" fill="#0d47a1">നയനാമൃതം: Diabetic</text>
+              <text x="87" y="175" text-anchor="middle" font-size="9.2" fill="#14202b">Retinopathy (നേത്രപടലം)</text>
+              <text x="87" y="194" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.3" font-weight="700" fill="#e65100">അശ്വമേധം: കുഷ്ഠരോഗം</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 4.1 – അപൂർവ രോഗങ്ങൾ (KARE), കാൻസർ, ഡയാലിസിസ് (സമാശ്വാസം), ജീവിതശൈലീ/നേത്ര പദ്ധതികൾ.</div>
+        </div>
       </div>
     </section>
 
@@ -602,6 +1238,110 @@
             <span class="trick">🧠 <span class="trick-label">ഓർമ്മ:</span> സ്നേഹ<strong>ആരാമം</strong> = <strong>ആരാമം (പൂന്തോട്ടം)</strong> + NSS; ഹരിതകർമ്മസേന = <strong>കുടുംബശ്രീ വനിതകൾ</strong>.</span>
           </li>
         </ol>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="nPROUD, ബാലമുകുളം, സീതാലയം, ആദിവാസി-വനിതാ ക്ഷേമ പദ്ധതികൾ">
+            <defs>
+              <linearGradient id="sdBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fbff"/>
+                <stop offset="100%" stop-color="#eef7f1"/>
+              </linearGradient>
+              <filter id="sdSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#1a2a3a" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="272" rx="14" fill="url(#sdBg)" stroke="#90caf9" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#0d47a1">ശുചിത്വം, ആയുഷ്, ആദിവാസി &amp; വനിതാ ക്ഷേമ പദ്ധതികൾ</text>
+
+            <!-- 1. nPROUD (Medicine Collection Bin - Kozhikode) -->
+            <g transform="translate(16, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#64b5f6" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#e3f2fd"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#0d47a1">nPROUD പദ്ധതി</text>
+              <!-- Capsule + Safe Disposal Bin -->
+              <g transform="translate(52, 46)" filter="url(#sdSh)">
+                <rect x="14" y="26" width="42" height="44" rx="6" fill="#1976d2" stroke="#0d47a1" stroke-width="1.5"/>
+                <rect x="10" y="20" width="50" height="8" rx="3" fill="#0d47a1"/>
+                <text x="35" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Rx</text>
+                <!-- Capsule dropping into bin -->
+                <g transform="translate(24, 2) rotate(-25)">
+                  <rect x="0" y="0" width="10" height="8" rx="4" fill="#ef5350"/>
+                  <rect x="8" y="0" width="10" height="8" rx="4" fill="#fff59d"/>
+                </g>
+              </g>
+              <text x="87" y="136" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ഉപയോഗശൂന്യ മരുന്ന്</text>
+              <text x="87" y="152" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#4a5f72">ശാസ്ത്രീയ ശേഖരണം</text>
+              <rect x="10" y="164" width="154" height="42" rx="7" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="87" y="181" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#0d47a1">ആദ്യ ജില്ല: കോഴിക്കോട്</text>
+              <text x="87" y="197" text-anchor="middle" font-size="8.8" fill="#4a5f72">ഡ്രഗ്സ് കൺട്രോൾ വകുപ്പ്</text>
+            </g>
+
+            <!-- 2. BALAMUKULAM vs SEETHALAYAM (Ayurveda vs Homoeo) -->
+            <g transform="translate(201, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#e8f5e9"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">ബാലമുകുളം vs സീതാലയം</text>
+              <!-- Herbal Leaf (Ayurveda) + Homoeo Globules -->
+              <g transform="translate(22, 48)" filter="url(#sdSh)">
+                <path d="M26 52 C10 46, 8 22, 22 10 C32 4, 40 12, 42 26 C44 42, 36 52, 26 52 Z" fill="#43a047" stroke="#1b5e20" stroke-width="1.5"/>
+                <line x1="26" y1="52" x2="25" y2="14" stroke="#c8e6c9" stroke-width="1.5"/>
+                <circle cx="96" cy="24" r="9" fill="#ffffff" stroke="#8e24aa" stroke-width="1.6"/>
+                <circle cx="114" cy="36" r="9" fill="#ffffff" stroke="#8e24aa" stroke-width="1.6"/>
+                <circle cx="96" cy="46" r="9" fill="#ffffff" stroke="#8e24aa" stroke-width="1.6"/>
+              </g>
+              <rect x="10" y="114" width="154" height="42" rx="7" fill="#e8f5e9" stroke="#2e7d32"/>
+              <text x="87" y="131" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#1b5e20">ബാലമുകുളം (ആയുർവേദം)</text>
+              <text x="87" y="147" text-anchor="middle" font-size="9.2" fill="#14202b">സ്കൂൾ തല ആരോഗ്യ പദ്ധതി</text>
+
+              <rect x="10" y="164" width="154" height="42" rx="7" fill="#f3e5f5" stroke="#8e24aa"/>
+              <text x="87" y="181" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#6a1b9a">സീതാലയം (ഹോമിയോ)</text>
+              <text x="87" y="197" text-anchor="middle" font-size="9.2" fill="#14202b">വനിതാ മാനസിക ആരോഗ്യം</text>
+            </g>
+
+            <!-- 3. TRIBAL CARE: SNEHA HASTHAM vs ANNADAYINI -->
+            <g transform="translate(386, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#ffcc80" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#fff3e0"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#e65100">ആദിവാസി ക്ഷേമ ജോഡി</text>
+              <!-- Medical Cross + Bowl -->
+              <g transform="translate(26, 48)" filter="url(#sdSh)">
+                <rect x="12" y="16" width="32" height="32" rx="6" fill="#ffebee" stroke="#c62828" stroke-width="1.5"/>
+                <rect x="24" y="21" width="8" height="22" rx="1.5" fill="#d32f2f"/>
+                <rect x="17" y="28" width="22" height="8" rx="1.5" fill="#d32f2f"/>
+                <!-- Food Bowl -->
+                <path d="M74 30 L114 30 C112 46, 102 52, 94 52 C86 52, 76 46, 74 30 Z" fill="#ef6c00" stroke="#bf360c" stroke-width="1.4"/>
+                <path d="M78 30 C82 18, 106 18, 110 30 Z" fill="#fff8e1" stroke="#e65100" stroke-width="1.2"/>
+              </g>
+              <rect x="10" y="114" width="154" height="42" rx="7" fill="#fce4ec" stroke="#c62828"/>
+              <text x="87" y="131" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#b83b2c">സ്നേഹ ഹസ്തം</text>
+              <text x="87" y="147" text-anchor="middle" font-size="9.4" fill="#14202b">ആദിവാസി വൈദ്യസഹായം</text>
+
+              <rect x="10" y="164" width="154" height="42" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="87" y="181" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#e65100">അന്നദായിനി (KSSM)</text>
+              <text x="87" y="197" text-anchor="middle" font-size="9.4" fill="#14202b">ആദിവാസി പോഷകാഹാരം</text>
+            </g>
+
+            <!-- 4. WOMEN PROTECTION & GREEN KERALA -->
+            <g transform="translate(571, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#f3e5f5"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#4a148c">വനിതാ സുരക്ഷ &amp; ശുചിത്വം</text>
+              <!-- Protection Shield -->
+              <g transform="translate(65, 44)" filter="url(#sdSh)">
+                <path d="M22 4 L42 12 L42 32 C42 46, 22 56, 22 56 C22 56, 2 46, 2 32 L2 12 Z" fill="#ede7f6" stroke="#6a1b9a" stroke-width="2"/>
+                <path d="M14 29 L20 35 L32 22" fill="none" stroke="#2e7d32" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <rect x="10" y="114" width="154" height="42" rx="7" fill="#f3e5f5" stroke="#8e24aa"/>
+              <text x="87" y="131" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#4a148c">ഭൂമിക &amp; ആശ്വാസനിധി</text>
+              <text x="87" y="147" text-anchor="middle" font-size="9" fill="#14202b">ആശുപത്രി പരിരക്ഷ • ധനസഹായം</text>
+
+              <rect x="10" y="164" width="154" height="42" rx="7" fill="#e8f5e9" stroke="#2e7d32"/>
+              <text x="87" y="181" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#1b5e20">സ്നേഹാരാമം • ഹരിതകർമ്മ</text>
+              <text x="87" y="197" text-anchor="middle" font-size="9" fill="#14202b">NSS പൂന്തോട്ടം • കുടുംബശ്രീ</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 6.1 – nPROUD, ആയുഷ് (ബാലമുകുളം/സീതാലയം), ആദിവാസി (സ്നേഹ ഹസ്തം/അന്നദായിനി), വനിതാ-ശുചിത്വ പദ്ധതികൾ.</div>
+        </div>
       </div>
     </section>
 
@@ -974,6 +1714,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1202,7 +1943,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <table style="width: 100%; margin: 0 auto; text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(B)</td><td>6</td><td>(B)</td><td>11</td><td>(B)</td></tr>
@@ -1360,18 +2101,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1381,6 +2125,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1403,38 +2163,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHidden162health';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
 
   try {
     var savedTheme = localStorage.getItem('keralaTheme162health');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1443,17 +2238,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(nextTheme);
       try { localStorage.setItem('keralaTheme162health', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1466,36 +2262,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec7', 'sec8', 'sec9', 'sec11', 'sec15', 'sec16', 'sec17', 'sec18'];
+  var quizIds = ['sec13', 'sec14'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec13');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1503,6 +2361,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
@@ -1524,7 +2384,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1533,11 +2393,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -1562,7 +2433,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
   var quizPrefix = 'keralaHealthWelfare162Q_';
 
@@ -1584,12 +2455,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -1624,7 +2498,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -1701,7 +2575,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 

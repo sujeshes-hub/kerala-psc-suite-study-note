@@ -93,9 +93,175 @@
     .chapter-header .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.85; margin-bottom: 8px; }
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.22);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.3);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #a5d6a7;
     }
     .search-input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; }
     .utility-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -218,7 +384,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #1b5e20 !important; color: #fff !important; }
@@ -231,6 +397,257 @@
     }
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f8faf8;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #37474f;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -246,24 +663,24 @@
       <li><a href="#sec0">⭐ Star Guide</a></li>
       <li><a href="#sec1">1. അധ്യായ ആമുഖം</a></li>
       <li><a href="#sec2">2. ജീവിതശൈലീ രോഗങ്ങൾ – ആശയം</a></li>
-      <li><a href="#sec3">3. പ്രമേഹം (Diabetes)</a></li>
-      <li><a href="#sec4">4. ഇൻസുലിൻ &amp; ഗ്ലൂക്കഗോൺ</a></li>
-      <li><a href="#sec5">5. ടൈപ്പ് 1 vs ടൈപ്പ് 2</a></li>
-      <li><a href="#sec6">6. രക്തസമ്മർദ്ദം &amp; ഹൃദ്രോഗം</a></li>
-      <li><a href="#sec7">7. പക്ഷാഘാതം (Stroke)</a></li>
-      <li><a href="#sec8">8. പൊണ്ണത്തടിയും BMI യും</a></li>
-      <li><a href="#sec9">9. കാൻസർ</a></li>
-      <li><a href="#sec10">10. ഫാറ്റി ലിവർ &amp; ആർത്രൈറ്റിസ്</a></li>
-      <li><a href="#sec11">11. ശൈലി ആപ്പ്</a></li>
-      <li><a href="#sec12">12. PSC പരീക്ഷാ വിശകലനം</a></li>
-      <li><a href="#sec13">13. ആശയക്കുഴപ്പങ്ങൾ</a></li>
-      <li><a href="#sec14">14. Comparison Tables</a></li>
-      <li><a href="#sec15">15. Mnemonics</a></li>
-      <li><a href="#sec16">16. ഡയഗ്രങ്ങളും ചാർട്ടുകളും</a></li>
-      <li><a href="#sec17">17. പ്രതീക്ഷിത ചോദ്യങ്ങൾ</a></li>
-      <li><a href="#sec18">18. ഉത്തര സൂചിക</a></li>
-      <li><a href="#sec19">19. Quick Revision</a></li>
-      <li><a href="#sec20">20. One-Page Sheet</a></li>
+      <li><a href="#sec3">3. പ്രമേഹവും ഹോർമോണുകളും</a></li>
+      <li><a href="#sec4">4. ടൈപ്പ്-1 vs ടൈപ്പ്-2 &amp; HbA1c</a></li>
+      <li><a href="#sec5">5. രക്തസമ്മർദ്ദവും ഹൃദ്രോഗങ്ങളും</a></li>
+      <li><a href="#sec6">6. പക്ഷാഘാതം (Stroke)</a></li>
+      <li><a href="#sec7">7. പൊണ്ണത്തടിയും BMI യും</a></li>
+      <li><a href="#sec8">8. കാൻസർ (അർബുദം)</a></li>
+      <li><a href="#sec9">9. ഫാറ്റി ലിവർ &amp; ആർത്രൈറ്റിസ്</a></li>
+      <li><a href="#sec10">10. ശൈലി ആപ്പ് &amp; പദ്ധതികൾ</a></li>
+      <li><a href="#sec11">11. PSC പരീക്ഷാ വിശകലനം</a></li>
+      <li><a href="#sec12">12. ആശയക്കുഴപ്പങ്ങൾ</a></li>
+      <li><a href="#sec13">13. Comparison Tables</a></li>
+      <li><a href="#sec14">14. Mnemonics</a></li>
+      <li><a href="#sec15">15. ഡയഗ്രങ്ങളും ചാർട്ടുകളും</a></li>
+      <li><a href="#sec16">16. പ്രതീക്ഷിത ചോദ്യങ്ങൾ</a></li>
+      <li><a href="#sec17">17. ഉത്തര സൂചിക</a></li>
+      <li><a href="#sec18">18. Quick Revision</a></li>
+      <li><a href="#sec19">19. One-Page Sheet</a></li>
+      <li><a href="#sec20">20. കേരള ബന്ധം</a></li>
       <li><a href="#sec21">21. പഠന തന്ത്രം</a></li>
       <li><a href="#sec22">22. ഉപസംഹാരം</a></li>
     </ul>
@@ -281,12 +698,36 @@
       <div class="subtitle">Lifestyle Diseases | Kerala PSC Rank File – Complete Verified Notes</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: പ്രമേഹം, BMI, ഇൻസുലിൻ, കോബാൾട്ട്)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: പ്രമേഹം, BMI, ഇൻസുലിൻ, കോബാൾട്ട്)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -419,6 +860,109 @@
             <span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>ഗ്ലൂക്കഗോൺ = "ഗോ"</strong> (സംഭരണത്തിൽ നിന്ന് ഗ്ലൂക്കോസ് <strong>പുറത്തേക്ക് വിടുന്നു</strong>). <strong>ആൽഫ (α) = A = Adds sugar.</strong></span>
           </li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ആഗ്നേയഗ്രന്ഥിയും ഇൻസുലിൻ-ഗ്ലൂക്കഗോൺ നിയന്ത്രണവും (Pancreas &amp; Blood Glucose Regulation)">
+            <defs>
+              <linearGradient id="pgBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f9fdf9"/>
+                <stop offset="100%" stop-color="#eef7f1"/>
+              </linearGradient>
+              <linearGradient id="pancG" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffe082"/>
+                <stop offset="55%" stop-color="#f9a825"/>
+                <stop offset="100%" stop-color="#d48806"/>
+              </linearGradient>
+              <radialGradient id="livPG" cx="35%" cy="35%" r="68%">
+                <stop offset="0%" stop-color="#c0503e"/>
+                <stop offset="65%" stop-color="#8b2e22"/>
+                <stop offset="100%" stop-color="#5a1911"/>
+              </radialGradient>
+              <filter id="pgSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#2c2010" flood-opacity="0.18"/>
+              </filter>
+              <marker id="arrGrn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L9 5 L0 9 Z" fill="#1b5e20"/>
+              </marker>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0 1 L9 5 L0 9 Z" fill="#c62828"/>
+              </marker>
+            </defs>
+            <rect x="4" y="4" width="752" height="312" rx="14" fill="url(#pgBg)" stroke="#c8e6c9" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">പാൻക്രിയാസും രക്തത്തിലെ ഗ്ലൂക്കോസ് നിയന്ത്രണവും (Islets of Langerhans)</text>
+
+            <!-- LEFT: REALISTIC PANCREAS + ZOOMED ISLET -->
+            <g transform="translate(20, 48)" filter="url(#pgSh)">
+              <rect x="0" y="0" width="236" height="248" rx="12" fill="#ffffff" stroke="#ffe082" stroke-width="1.5"/>
+              <text x="118" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#8d4e00">പാൻക്രിയാസ് (മിശ്രഗ്രന്ഥി)</text>
+
+              <!-- Leaf-shaped lobulated Pancreas -->
+              <path d="M36 96 C26 78, 42 58, 66 64 C96 58, 134 52, 168 48 C194 46, 212 52, 206 64 C194 78, 152 90, 114 96 C88 100, 68 114, 50 112 C40 110, 38 102, 36 96 Z"
+                    fill="url(#pancG)" stroke="#8d4e00" stroke-width="1.6"/>
+              <!-- Pancreatic Duct inside -->
+              <path d="M52 94 C86 84, 136 74, 194 58" fill="none" stroke="#fff8e1" stroke-width="3" stroke-linecap="round"/>
+
+              <!-- Zoomed Islets of Langerhans Circle -->
+              <circle cx="118" cy="176" r="54" fill="#fffdf5" stroke="#ef6c00" stroke-width="1.8" stroke-dasharray="5,3"/>
+              <!-- Beta Cells (Green/Teal) & Alpha Cells (Coral/Red) -->
+              <g>
+                <circle cx="104" cy="166" r="10" fill="#2e7d32" stroke="#1b5e20"/><text x="104" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">β</text>
+                <circle cx="128" cy="164" r="10" fill="#2e7d32" stroke="#1b5e20"/><text x="128" y="168" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">β</text>
+                <circle cx="116" cy="186" r="10" fill="#2e7d32" stroke="#1b5e20"/><text x="116" y="190" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">β</text>
+                <circle cx="88" cy="184" r="9" fill="#d32f2f" stroke="#8e0000"/><text x="88" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">α</text>
+                <circle cx="144" cy="184" r="9" fill="#d32f2f" stroke="#8e0000"/><text x="144" y="188" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">α</text>
+                <circle cx="116" cy="144" r="7.5" fill="#1976d2" stroke="#0d47a1"/><text x="116" y="147" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">δ</text>
+              </g>
+              <text x="118" y="242" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#8d4e00">ഐലറ്റ്സ് ഓഫ് ലാംഗർഹാൻസ് (1869)</text>
+            </g>
+
+            <!-- CENTER: HIGH vs LOW GLUCOSE CYCLE -->
+            <g transform="translate(274, 48)">
+              <!-- Top Track: High Blood Glucose -> Insulin -> Liver Glycogen -->
+              <rect x="0" y="0" width="246" height="114" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+              <text x="123" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#1b5e20">രക്തത്തിൽ ഗ്ലൂക്കോസ് കൂടുമ്പോൾ</text>
+              <text x="123" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#00695c">β കോശം → ഇൻസുലിൻ ("IN")</text>
+              <line x1="26" y1="60" x2="216" y2="60" stroke="#1b5e20" stroke-width="2.4" marker-end="url(#arrGrn)"/>
+              <text x="123" y="80" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.8" font-weight="700" fill="#14202b">ഗ്ലൂക്കോസ് → ഗ്ലൈക്കോജൻ (കരൾ)</text>
+              <text x="123" y="100" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#2e7d32">രക്തത്തിലെ പഞ്ചസാര ↓ (കുറയുന്നു)</text>
+
+              <!-- Bottom Track: Low Blood Glucose -> Glucagon -> Blood Glucose -->
+              <rect x="0" y="134" width="246" height="114" rx="12" fill="#fce4ec" stroke="#c62828" stroke-width="1.6"/>
+              <text x="123" y="156" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#b71c1c">രക്തത്തിൽ ഗ്ലൂക്കോസ് കുറയുമ്പോൾ</text>
+              <text x="123" y="176" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#c62828">α കോശം → ഗ്ലൂക്കഗോൺ ("GO")</text>
+              <line x1="220" y1="194" x2="30" y2="194" stroke="#c62828" stroke-width="2.4" marker-end="url(#arrRed)"/>
+              <text x="123" y="214" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.8" font-weight="700" fill="#14202b">ഗ്ലൈക്കോജൻ → ഗ്ലൂക്കോസ് (രക്തം)</text>
+              <text x="123" y="234" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#b71c1c">രക്തത്തിലെ പഞ്ചസാര ↑ (ഉയരുന്നു)</text>
+            </g>
+
+            <!-- RIGHT: LIVER GLYCOGEN BANK + HbA1c GAUGE -->
+            <g transform="translate(536, 48)">
+              <rect x="0" y="0" width="204" height="248" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.5"/>
+              <text x="102" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#8b2e22">കരൾ (ഗ്ലൈക്കോജൻ ബാങ്ക്)</text>
+              <g transform="translate(46, 36)" filter="url(#pgSh)">
+                <path d="M10 34 C10 12, 48 4, 84 12 C98 16, 104 26, 94 36 C74 48, 46 60, 14 64 C6 60, 8 46, 10 34 Z" fill="url(#livPG)" stroke="#4a140e" stroke-width="1.6"/>
+                <path d="M54 10 L48 52" stroke="#f5d0c5" stroke-width="1.4" opacity="0.6"/>
+              </g>
+
+              <!-- HbA1c 3-Zone Bar -->
+              <text x="102" y="128" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11.5" font-weight="700" fill="#14202b">HbA1c (2–3 മാസ ശരാശരി)</text>
+              <rect x="14" y="138" width="58" height="24" rx="5" fill="#c8e6c9" stroke="#2e7d32"/>
+              <text x="43" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b5e20">≤ 5.6%</text>
+              <rect x="74" y="138" width="58" height="24" rx="5" fill="#fff9c4" stroke="#f9a825"/>
+              <text x="103" y="154" text-anchor="middle" font-size="9" font-weight="700" fill="#8d4e00">5.7–6.4</text>
+              <rect x="134" y="138" width="56" height="24" rx="5" fill="#ffcdd2" stroke="#c62828"/>
+              <text x="162" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b71c1c">≥ 6.5%</text>
+              <text x="43" y="176" text-anchor="middle" font-size="8.8" fill="#1b5e20">സാധാരണം</text>
+              <text x="103" y="176" text-anchor="middle" font-size="8.8" fill="#8d4e00">പ്രീ-ഡയബറ്റിക്</text>
+              <text x="162" y="176" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b71c1c">പ്രമേഹം</text>
+
+              <rect x="12" y="190" width="180" height="46" rx="8" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="102" y="208" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#0d47a1">ബാൻഡിങ് &amp; ബെസ്റ്റ് (1921)</text>
+              <text x="102" y="225" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.2" fill="#14202b">ആദ്യ ജനിതക ഇൻസുലിൻ: ഹ്യൂമുലിൻ</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.1 – പാൻക്രിയാസിലെ ഐലറ്റ്സ് ഓഫ് ലാംഗർഹാൻസ് (β – ഇൻസുലിൻ, α – ഗ്ലൂക്കഗോൺ) &amp; HbA1c നിരക്കുകൾ.</div>
+        </div>
       </div>
     </section>
 
@@ -489,6 +1033,96 @@
           <li><span class="stars">⭐⭐⭐⭐⭐</span> <strong>ചീത്ത കൊളസ്ട്രോൾ (Bad Cholesterol):</strong> <strong>LDL</strong> (Low-Density Lipoprotein) — രക്തക്കുഴലുകളിൽ അടിഞ്ഞുകൂടി ബ്ലോക്ക് ഉണ്ടാക്കുന്നു. <span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>HDL = "H – Healthy (ഹെൽത്തി)"; LDL = "L – Lousy (ചീത്ത)".</strong></span></li>
           <li><span class="stars">⭐⭐⭐</span> കൊളസ്ട്രോൾ നിരക്ക്: ആകെ കൊളസ്ട്രോൾ 200 mg/dL-ൽ താഴെ ആയിരിക്കണം. മുട്ടയുടെ മഞ്ഞ, മാംസം, വെണ്ണ തുടങ്ങിയ മൃഗജന്യ ഭക്ഷണങ്ങളിൽ കൊളസ്ട്രോൾ കൂടുതൽ; ട്രാൻസ് ഫാറ്റ് LDL കൂട്ടുകയും HDL കുറയ്ക്കുകയും ചെയ്യും. രക്തത്തിലെ മറ്റൊരു കൊഴുപ്പ് <strong>ട്രൈഗ്ലിസറൈഡ് (Triglyceride)</strong>.</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="അതിറോസ്ക്ലിറോസിസ്, HDL vs LDL കൊളസ്ട്രോൾ, രക്തസമ്മർദ്ദം (Atherosclerosis &amp; BP)">
+            <defs>
+              <linearGradient id="abBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafa"/>
+                <stop offset="100%" stop-color="#f2f7f5"/>
+              </linearGradient>
+              <linearGradient id="artWall" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e57373"/>
+                <stop offset="50%" stop-color="#b71c1c"/>
+                <stop offset="100%" stop-color="#e57373"/>
+              </linearGradient>
+              <linearGradient id="plaqueG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fff59d"/>
+                <stop offset="65%" stop-color="#fbc02d"/>
+                <stop offset="100%" stop-color="#e65100"/>
+              </linearGradient>
+              <filter id="abSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#2c1414" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="277" rx="14" fill="url(#abBg)" stroke="#ffcdd2" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#b71c1c">അമിത രക്തസമ്മർദ്ദം, കൊളസ്ട്രോൾ &amp; അതിറോസ്ക്ലിറോസിസ്</text>
+
+            <!-- LEFT: HEALTHY vs BLOCKED CORONARY ARTERY -->
+            <g transform="translate(20, 46)">
+              <rect x="0" y="0" width="444" height="218" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.5"/>
+              <text x="222" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#b71c1c">കൊറോണറി ധമനി: സാധാരണ vs കൊഴുപ്പ് അടിയൽ (അതിറോസ്ക്ലിറോസിസ്)</text>
+
+              <!-- 1. Healthy Artery -->
+              <text x="16" y="52" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#1b5e20">✔ ആരോഗ്യമുള്ള ധമനി (HDL സംരക്ഷണം)</text>
+              <g transform="translate(16, 60)" filter="url(#abSh)">
+                <rect x="0" y="0" width="412" height="44" rx="10" fill="url(#artWall)" stroke="#7f0000" stroke-width="1.5"/>
+                <rect x="4" y="9" width="404" height="26" rx="6" fill="#ffebee"/>
+                <!-- Smoothly flowing RBCs -->
+                <ellipse cx="48" cy="22" rx="10" ry="6" fill="#d32f2f"/>
+                <ellipse cx="112" cy="18" rx="10" ry="6" fill="#c62828"/>
+                <ellipse cx="182" cy="25" rx="10" ry="6" fill="#d32f2f"/>
+                <ellipse cx="256" cy="20" rx="10" ry="6" fill="#c62828"/>
+                <ellipse cx="332" cy="23" rx="10" ry="6" fill="#d32f2f"/>
+                <!-- HDL green spheres clearing fat -->
+                <circle cx="82" cy="24" r="6" fill="#2e7d32"/><text x="82" y="27" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">H</text>
+                <circle cx="294" cy="22" r="6" fill="#2e7d32"/><text x="294" y="25" text-anchor="middle" font-size="6.5" font-weight="700" fill="#fff">H</text>
+              </g>
+
+              <!-- 2. Blocked Artery (LDL Plaque -> Heart Attack) -->
+              <text x="16" y="130" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#c62828">❌ LDL കൊഴുപ്പ് അടിഞ്ഞ ധമനി (ബ്ലോക്ക് → ഹൃദയാഘാതം)</text>
+              <g transform="translate(16, 138)" filter="url(#abSh)">
+                <rect x="0" y="0" width="412" height="48" rx="10" fill="url(#artWall)" stroke="#7f0000" stroke-width="1.5"/>
+                <rect x="4" y="9" width="404" height="30" rx="6" fill="#ffebee"/>
+                <!-- Yellow Fatty Plaque narrowing lumen -->
+                <path d="M120 9 C150 24, 240 26, 286 9 Z" fill="url(#plaqueG)" stroke="#e65100" stroke-width="1.2"/>
+                <path d="M134 39 C164 24, 244 24, 274 39 Z" fill="url(#plaqueG)" stroke="#e65100" stroke-width="1.2"/>
+                <!-- Crowded RBCs stuck behind plaque -->
+                <ellipse cx="44" cy="22" rx="10" ry="6" fill="#d32f2f"/>
+                <ellipse cx="80" cy="28" rx="10" ry="6" fill="#b71c1c"/>
+                <ellipse cx="106" cy="20" rx="9" ry="5.5" fill="#d32f2f"/>
+                <ellipse cx="204" cy="24" rx="7" ry="3.5" fill="#c62828"/>
+                <text x="204" y="18" text-anchor="middle" font-size="8" font-weight="700" fill="#5d4037">LDL പ്ലാക്ക്</text>
+              </g>
+              <text x="222" y="206" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#1b5e20">🧠 HDL = Healthy (നല്ലത്) | LDL = Lousy (ചീത്ത) | ചികിത്സ: ആൻജിയോപ്ലാസ്റ്റി / ബൈപാസ്</text>
+            </g>
+
+            <!-- RIGHT: BLOOD PRESSURE DIAL (120/80 mmHg) -->
+            <g transform="translate(480, 46)">
+              <rect x="0" y="0" width="260" height="218" rx="12" fill="#ffffff" stroke="#80cbc4" stroke-width="1.5"/>
+              <text x="130" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#00695c">രക്തസമ്മർദ്ദം (Sphygmomanometer)</text>
+
+              <!-- Analog BP Dial Gauge -->
+              <g transform="translate(130, 88)" filter="url(#abSh)">
+                <circle cx="0" cy="0" r="48" fill="#f5faf8" stroke="#37474f" stroke-width="4"/>
+                <path d="M-36 16 A38 38 0 0 1 -6 -38" fill="none" stroke="#43a047" stroke-width="7" stroke-linecap="round"/>
+                <path d="M-4 -38 A38 38 0 0 1 24 -30" fill="none" stroke="#fbc02d" stroke-width="7"/>
+                <path d="M26 -28 A38 38 0 0 1 36 16" fill="none" stroke="#d32f2f" stroke-width="7" stroke-linecap="round"/>
+                <!-- Needle pointing to Normal 120/80 -->
+                <line x1="0" y1="4" x2="-12" y2="-28" stroke="#14202b" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="0" cy="4" r="5" fill="#14202b"/>
+                <text x="0" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">120/80</text>
+                <text x="0" y="38" text-anchor="middle" font-size="8.5" fill="#4a5f72">mmHg</text>
+              </g>
+
+              <rect x="14" y="146" width="232" height="60" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="130" y="164" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#1b5e20">സാധാരണം: 120 (സിസ്റ്റോളിക്) / 80 (ഡയസ്റ്റോളിക്)</text>
+              <text x="130" y="181" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#b71c1c">ഹൈപ്പർടെൻഷൻ: &gt; 140/90 mmHg</text>
+              <text x="130" y="197" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">⚠️ 'നിശബ്ദനായ കൊലയാളി' (Silent Killer)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – ആരോഗ്യമുള്ള ധമനിയും കൊഴുപ്പ് അടിഞ്ഞ ധമനിയും (HDL vs LDL), രക്തസമ്മർദ്ദ അളവുകോൽ (120/80 mmHg).</div>
+        </div>
       </div>
     </section>
 
@@ -518,6 +1152,93 @@
             <li><strong>ഹൃദയാഘാതം vs പക്ഷാഘാതം:</strong> ഹൃദയാഘാതം = <strong>ഹൃദയപേശിയിലേക്കുള്ള</strong> രക്തപ്രവാഹം തടസ്സപ്പെടുന്നത്; പക്ഷാഘാതം = <strong>മസ്തിഷ്കത്തിലേക്കുള്ള</strong> രക്തപ്രവാഹം തടസ്സപ്പെടുന്നത്. ഹൃദയത്തിന്റെ പ്രവർത്തനം പൂർണ്ണമായി നിലയ്ക്കുന്നത് <strong>കാർഡിയാക് അറസ്റ്റ്</strong>.</li>
             <li><strong>ഉടൻ ശ്രദ്ധിക്കേണ്ട ലക്ഷണങ്ങൾ (FAST):</strong> Face drooping (മുഖം ഒരുവശത്തേക്ക് കോടൽ), Arm weakness (കൈ തളരൽ), Speech difficulty (സംസാരം കുഴയൽ), Time (ഉടൻ ആശുപത്രിയിൽ എത്തിക്കുക).</li>
           </ul>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="പക്ഷാഘാതം – സെറിബ്രൽ ഹെമറേജ് vs ത്രോംബോസിസ് &amp; FAST ലക്ഷണങ്ങൾ">
+            <defs>
+              <linearGradient id="stBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fbff"/>
+                <stop offset="100%" stop-color="#eef4fb"/>
+              </linearGradient>
+              <radialGradient id="stBrG" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f7dcd0"/>
+                <stop offset="65%" stop-color="#e0a994"/>
+                <stop offset="100%" stop-color="#b8765f"/>
+              </radialGradient>
+              <filter id="stSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.2" flood-color="#1a2a3a" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="272" rx="14" fill="url(#stBg)" stroke="#90caf9" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#0d47a1">പക്ഷാഘാതം (Stroke / CVA) – രണ്ട് തരങ്ങളും FAST ലക്ഷണങ്ങളും</text>
+
+            <!-- 1. CEREBRAL HAEMORRHAGE -->
+            <g transform="translate(18, 44)">
+              <rect x="0" y="0" width="232" height="214" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.5"/>
+              <rect x="0" y="0" width="232" height="30" rx="12" fill="#ffebee"/>
+              <text x="116" y="20" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#b71c1c">1. സെറിബ്രൽ ഹെമറേജ്</text>
+              <!-- Brain silhouette with ruptured bleeding vessel -->
+              <g transform="translate(56, 40)" filter="url(#stSh)">
+                <path d="M24 68 C8 62, 6 36, 20 20 C34 4, 72 4, 90 20 C106 34, 102 64, 82 72 C68 78, 56 72, 48 68 C38 72, 30 72, 24 68 Z" fill="url(#stBrG)" stroke="#8c4e3a" stroke-width="1.6"/>
+                <path d="M52 72 L52 44 L72 32" fill="none" stroke="#c62828" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- Blood pool burst -->
+                <circle cx="72" cy="32" r="14" fill="#d32f2f" opacity="0.82"/>
+                <circle cx="64" cy="24" r="6" fill="#b71c1c" opacity="0.85"/>
+                <circle cx="80" cy="40" r="5" fill="#e53935" opacity="0.85"/>
+              </g>
+              <text x="116" y="138" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#b71c1c">രക്തക്കുഴൽ പൊട്ടി രക്തസ്രാവം</text>
+              <text x="116" y="156" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#4a5f72">പ്രധാന കാരണം: ഉയർന്ന BP</text>
+              <rect x="14" y="168" width="204" height="34" rx="7" fill="#fce4ec" stroke="#c62828"/>
+              <text x="116" y="189" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#880e4f">🧠 H = Haemorrhage = "പൊട്ടൽ"</text>
+            </g>
+
+            <!-- 2. CEREBRAL THROMBOSIS -->
+            <g transform="translate(264, 44)">
+              <rect x="0" y="0" width="232" height="214" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+              <rect x="0" y="0" width="232" height="30" rx="12" fill="#e8f5e9"/>
+              <text x="116" y="20" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">2. സെറിബ്രൽ ത്രോംബോസിസ്</text>
+              <!-- Brain silhouette with blood clot blocking artery -->
+              <g transform="translate(56, 40)" filter="url(#stSh)">
+                <path d="M24 68 C8 62, 6 36, 20 20 C34 4, 72 4, 90 20 C106 34, 102 64, 82 72 C68 78, 56 72, 48 68 C38 72, 30 72, 24 68 Z" fill="url(#stBrG)" stroke="#8c4e3a" stroke-width="1.6"/>
+                <path d="M52 72 L52 46 L70 34" fill="none" stroke="#c62828" stroke-width="3.2" stroke-linecap="round"/>
+                <!-- Pale oxygen-starved ischemic zone -->
+                <circle cx="76" cy="28" r="14" fill="#cfd8dc" opacity="0.82"/>
+                <!-- Dark Clot (Thrombus) blocking vessel -->
+                <ellipse cx="62" cy="40" rx="8" ry="5" transform="rotate(-32 62 40)" fill="#4a148c" stroke="#fff" stroke-width="1"/>
+              </g>
+              <text x="116" y="138" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#1b5e20">രക്തം കട്ടപിടിച്ച് തടസ്സം</text>
+              <text x="116" y="156" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#4a5f72">കൂടുതൽ സാധാരണമായ ഇനം</text>
+              <rect x="14" y="168" width="204" height="34" rx="7" fill="#e8f5e9" stroke="#2e7d32"/>
+              <text x="116" y="189" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#1b5e20">🧠 T = Thrombosis = "കട്ട"</text>
+            </g>
+
+            <!-- 3. FAST WARNING SIGNS CARD -->
+            <g transform="translate(510, 44)">
+              <rect x="0" y="0" width="232" height="214" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6"/>
+              <rect x="0" y="0" width="232" height="30" rx="12" fill="#f9a825"/>
+              <text x="116" y="20" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#14202b">⚡ F-A-S-T ലക്ഷണങ്ങൾ</text>
+
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+                <circle cx="28" cy="56" r="13" fill="#c62828"/><text x="28" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">F</text>
+                <text x="48" y="54" font-size="11" font-weight="700" fill="#14202b">Face (മുഖം)</text>
+                <text x="48" y="68" font-size="9.5" fill="#4a5f72">മുഖം ഒരുവശത്തേക്ക് കോടൽ</text>
+
+                <circle cx="28" cy="98" r="13" fill="#ef6c00"/><text x="28" y="103" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">A</text>
+                <text x="48" y="96" font-size="11" font-weight="700" fill="#14202b">Arm (കൈ)</text>
+                <text x="48" y="110" font-size="9.5" fill="#4a5f72">ഒരു കൈ തളരൽ / ഉയർത്താനാവാതെ</text>
+
+                <circle cx="28" cy="140" r="13" fill="#1976d2"/><text x="28" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">S</text>
+                <text x="48" y="138" font-size="11" font-weight="700" fill="#14202b">Speech (സംസാരം)</text>
+                <text x="48" y="152" font-size="9.5" fill="#4a5f72">സംസാരം കുഴയൽ / വ്യക്തതയില്ലായ്മ</text>
+
+                <circle cx="28" cy="182" r="13" fill="#1b5e20"/><text x="28" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">T</text>
+                <text x="48" y="180" font-size="11" font-weight="700" fill="#1b5e20">Time (സമയം)</text>
+                <text x="48" y="194" font-size="9.5" fill="#4a5f72">ഉടൻ ആശുപത്രിയിൽ എത്തിക്കുക</text>
+              </g>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 6.1 – പക്ഷാഘാതത്തിന്റെ രണ്ട് രൂപങ്ങളും (ഹെമറേജ് vs ത്രോംബോസിസ്) FAST അപായ സൂചനകളും.</div>
         </div>
       </div>
     </section>
@@ -613,6 +1334,98 @@
           <li><span class="stars">⭐⭐⭐</span> <strong>ചികിത്സാ മാർഗ്ഗങ്ങൾ:</strong> ശസ്ത്രക്രിയ, <strong>റേഡിയോതെറാപ്പി</strong>, <strong>കീമോതെറാപ്പി</strong> (മരുന്നുകൾ), ഇമ്യൂണോതെറാപ്പി.</li>
           <li><span class="stars">⭐⭐⭐</span> <strong>കേരളത്തിലെ പ്രധാന കാൻസർ ചികിത്സാ കേന്ദ്രങ്ങൾ:</strong> <strong>റീജിയണൽ കാൻസർ സെന്റർ (RCC), തിരുവനന്തപുരം</strong>; <strong>മലബാർ കാൻസർ സെന്റർ (MCC), തലശ്ശേരി</strong>; <strong>കൊച്ചി കാൻസർ റിസർച്ച് സെന്റർ (CCRC), കളമശ്ശേരി</strong>. ദേശീയതലത്തിൽ: ടാറ്റാ മെമ്മോറിയൽ ഹോസ്പിറ്റൽ (മുംബൈ), അഡയാർ കാൻസർ ഇൻസ്റ്റിറ്റ്യൂട്ട് (ചെന്നൈ).</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="കാൻസർ കോശവിഭജനവും തരങ്ങളും കേരളത്തിലെ കേന്ദ്രങ്ങളും (Cancer Biology &amp; Centres)">
+            <defs>
+              <linearGradient id="cnBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafa"/>
+                <stop offset="100%" stop-color="#f5eef8"/>
+              </linearGradient>
+              <radialGradient id="normCell" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#c8e6c9"/>
+                <stop offset="100%" stop-color="#66bb6a"/>
+              </radialGradient>
+              <radialGradient id="cancCell" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f48fb1"/>
+                <stop offset="65%" stop-color="#c2185b"/>
+                <stop offset="100%" stop-color="#6a1b9a"/>
+              </radialGradient>
+              <filter id="cnSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#2c142c" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="272" rx="14" fill="url(#cnBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#6a1b9a">കാൻസർ (അർബുദം) – കോശവിഭജനം, ചികിത്സ &amp; കേരളത്തിലെ കേന്ദ്രങ്ങൾ</text>
+
+            <!-- LEFT: NORMAL vs UNCONTROLLED CANCER CELL DIVISION -->
+            <g transform="translate(18, 44)">
+              <rect x="0" y="0" width="356" height="216" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.5"/>
+              <text x="178" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#6a1b9a">സാധാരണ കോശങ്ങൾ vs മാലിഗ്നന്റ് ട്യൂമർ</text>
+
+              <!-- Normal uniform cells -->
+              <text x="88" y="44" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#1b5e20">സാധാരണ കോശങ്ങൾ (p53 നിയന്ത്രണം)</text>
+              <g transform="translate(22, 54)" filter="url(#cnSh)">
+                <rect x="0" y="0" width="132" height="72" rx="8" fill="#f1f8e9" stroke="#81c784"/>
+                <g fill="url(#normCell)" stroke="#2e7d32" stroke-width="1.1">
+                  <rect x="8" y="8" width="26" height="24" rx="5"/><circle cx="21" cy="20" r="5" fill="#1b5e20"/>
+                  <rect x="38" y="8" width="26" height="24" rx="5"/><circle cx="51" cy="20" r="5" fill="#1b5e20"/>
+                  <rect x="68" y="8" width="26" height="24" rx="5"/><circle cx="81" cy="20" r="5" fill="#1b5e20"/>
+                  <rect x="98" y="8" width="26" height="24" rx="5"/><circle cx="111" cy="20" r="5" fill="#1b5e20"/>
+                  <rect x="8" y="38" width="26" height="24" rx="5"/><circle cx="21" cy="50" r="5" fill="#1b5e20"/>
+                  <rect x="38" y="38" width="26" height="24" rx="5"/><circle cx="51" cy="50" r="5" fill="#1b5e20"/>
+                  <rect x="68" y="38" width="26" height="24" rx="5"/><circle cx="81" cy="50" r="5" fill="#1b5e20"/>
+                  <rect x="98" y="38" width="26" height="24" rx="5"/><circle cx="111" cy="50" r="5" fill="#1b5e20"/>
+                </g>
+              </g>
+
+              <!-- Cancer irregular dividing mass -->
+              <text x="266" y="44" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#ad1457">കാൻസർ (ഓങ്കോജീൻ + മെറ്റാസ്റ്റാസിസ്)</text>
+              <g transform="translate(198, 54)" filter="url(#cnSh)">
+                <rect x="0" y="0" width="136" height="72" rx="8" fill="#fce4ec" stroke="#ec407a"/>
+                <g fill="url(#cancCell)" stroke="#4a148c" stroke-width="1.2">
+                  <path d="M18 32 C10 18, 28 8, 42 18 C54 10, 74 16, 68 32 C82 36, 74 58, 54 54 C46 66, 22 64, 18 46 Z"/>
+                  <circle cx="34" cy="28" r="7" fill="#311b92"/>
+                  <circle cx="56" cy="36" r="8" fill="#311b92"/>
+                  <circle cx="38" cy="48" r="6" fill="#311b92"/>
+                  <circle cx="96" cy="24" r="12"/><circle cx="96" cy="24" r="5" fill="#311b92"/>
+                  <circle cx="114" cy="48" r="14"/><circle cx="114" cy="48" r="6" fill="#311b92"/>
+                </g>
+              </g>
+
+              <rect x="14" y="138" width="328" height="66" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="178" y="156" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#b71c1c">ഹൃദയം: സാധാരണയായി കാൻസർ ബാധിക്കാത്ത അവയവം</text>
+              <text x="178" y="174" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#14202b">പരിശോധന: ബയോപ്സി • മാമോഗ്രഫി • പാപ് സ്മിയർ (HPV)</text>
+              <text x="178" y="192" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#4a148c">ഐസോടോപ്പ്: കോബാൾട്ട്-60 (ഗാമാ) • അയഡിൻ-131 (തൈറോയ്ഡ്)</text>
+            </g>
+
+            <!-- RIGHT: KERALA CANCER CENTRES & TYPES -->
+            <g transform="translate(390, 44)">
+              <rect x="0" y="0" width="352" height="216" rx="12" fill="#ffffff" stroke="#81c784" stroke-width="1.5"/>
+              <text x="176" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">കേരളത്തിലെ 3 പ്രധാന കാൻസർ കേന്ദ്രങ്ങൾ</text>
+
+              <!-- 3 Centre Cards -->
+              <g transform="translate(14, 34)">
+                <rect x="0" y="0" width="324" height="36" rx="8" fill="#e8f5e9" stroke="#43a047"/>
+                <text x="14" y="23" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#1b5e20">1. RCC – റീജിയണൽ കാൻസർ സെന്റർ</text>
+                <text x="312" y="23" text-anchor="end" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#00695c">തിരുവനന്തപുരം</text>
+
+                <rect x="0" y="44" width="324" height="36" rx="8" fill="#e3f2fd" stroke="#1976d2"/>
+                <text x="14" y="67" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#0d47a1">2. MCC – മലബാർ കാൻസർ സെന്റർ</text>
+                <text x="312" y="67" text-anchor="end" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#0d47a1">തലശ്ശേരി</text>
+
+                <rect x="0" y="88" width="324" height="36" rx="8" fill="#f3e5f5" stroke="#8e24aa"/>
+                <text x="14" y="111" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#6a1b9a">3. CCRC – കൊച്ചി കാൻസർ റിസർച്ച്</text>
+                <text x="312" y="111" text-anchor="end" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#6a1b9a">കളമശ്ശേരി</text>
+              </g>
+
+              <rect x="14" y="166" width="324" height="38" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="176" y="182" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#b71c1c">ലോക കാൻസർ ദിനം: ഫെബ്രുവരി 4 | ദേശീയ ദിനം: നവംബർ 7</text>
+              <text x="176" y="197" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.2" fill="#14202b">ആദ്യ ജീൻ തെറാപ്പി: അമേരിക്ക (USA, 1990)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 8.1 – സാധാരണ കോശങ്ങൾ vs കാൻസർ കോശങ്ങൾ, ഐസോടോപ്പുകൾ, കേരളത്തിലെ പ്രധാന കാൻസർ കേന്ദ്രങ്ങൾ.</div>
+        </div>
       </div>
     </section>
 
@@ -996,6 +1809,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1072,8 +1886,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. 25.0 – 29.9</button>
             <button type="button" class="opt-btn" data-opt="D">D. 30.0 – 34.9</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) 18.5 – 24.9</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) 18.5 – 24.9</div>
             <div class="explanation">18.5-ൽ താഴെയാണെങ്കിൽ ഭാരക്കുറവും, 25–29.9 അമിതവണ്ണവും, 30-ന് മുകളിൽ പൊണ്ണത്തടിയുമാണ്.</div>
           </div>
         </div>
@@ -1087,8 +1901,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഗ്ലൈക്കോസൂറിയ</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഹൈപ്പർടെൻഷൻ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ഹൈപ്പോഗ്ലൈസീമിയ</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ഹൈപ്പോഗ്ലൈസീമിയ</div>
             <div class="explanation">ഹൈപ്പോ = കുറവ്. ഹൈപ്പർഗ്ലൈസീമിയ = കൂടുതൽ; ഗ്ലൈക്കോസൂറിയ = മൂത്രത്തിൽ പഞ്ചസാര.</div>
           </div>
         </div>
@@ -1102,8 +1916,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ബെനഡിക്ട്സ് ടെസ്റ്റ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. ECG</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) HbA1c</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) HbA1c</div>
             <div class="explanation">HbA1c 6.5%-ന് മുകളിലാണെങ്കിൽ പ്രമേഹം. ബെനഡിക്ട്സ് ടെസ്റ്റ് = മൂത്രത്തിലെ പഞ്ചസാര; ECG = ഹൃദയപ്രവർത്തനം.</div>
           </div>
         </div>
@@ -1117,8 +1931,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. HbA1c</button>
             <button type="button" class="opt-btn" data-opt="D">D. CBAC</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) p53</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) p53</div>
             <div class="explanation">p53 ഒരു ട്യൂമർ സപ്രസ്സർ ജീനാണ്.</div>
           </div>
         </div>
@@ -1132,8 +1946,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. നവംബർ 14</button>
             <button type="button" class="opt-btn" data-opt="D">D. സെപ്റ്റംബർ 29</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) നവംബർ 14</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) നവംബർ 14</div>
             <div class="explanation">ബാൻഡിങ്ങിന്റെ ജന്മദിനം. ഏപ്രിൽ 7 = ലോക ആരോഗ്യ ദിനം; മെയ് 31 = പുകയില വിരുദ്ധ ദിനം; സെപ്റ്റംബർ 29 = ലോക ഹൃദയ ദിനം.</div>
           </div>
         </div>
@@ -1147,8 +1961,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. മയോകാർഡിയൽ ഇൻഫാർക്ഷൻ</button>
             <button type="button" class="opt-btn" data-opt="D">D. ആൻജൈന</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) സെറിബ്രൽ ഹെമറേജ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) സെറിബ്രൽ ഹെമറേജ്</div>
             <div class="explanation">ത്രോംബോസിസ് = കട്ടപിടിക്കൽ; മയോകാർഡിയൽ ഇൻഫാർക്ഷൻ = ഹൃദയാഘാതം; ആൻജൈന = നെഞ്ചുവേദന.</div>
           </div>
         </div>
@@ -1162,8 +1976,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. പെൺ അനോഫിലിസ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. മാൻസോണിയ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) പെൺ അനോഫിലിസ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) പെൺ അനോഫിലിസ്</div>
             <div class="explanation">മലമ്പനി = പെൺ അനോഫിലിസ് കൊതുക് (Plasmodium പ്രോട്ടോസോവ).</div>
           </div>
         </div>
@@ -1177,8 +1991,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഹൃദയം</button>
             <button type="button" class="opt-btn" data-opt="D">D. വൃക്ക</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) ഹൃദയം</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) ഹൃദയം</div>
             <div class="explanation">ഹൃദയപേശികളിലെ കോശങ്ങൾ വിഭജിക്കാത്തതിനാൽ സാധാരണയായി കാൻസർ ബാധിക്കുന്നില്ല. (ചില ചോദ്യങ്ങളിൽ 'പ്ലീഹ' ഉത്തരമായി വരാറുണ്ട്; ഓപ്ഷനിൽ ഹൃദയം ഇല്ലെങ്കിൽ പ്ലീഹ ശ്രദ്ധിക്കുക.)</div>
           </div>
         </div>
@@ -1192,8 +2006,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഡയബറ്റിസ് ഇൻസിപ്പിഡസ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഗസ്റ്റേഷണൽ ഡയബറ്റിസ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) IDDM</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) IDDM</div>
             <div class="explanation">ടൈപ്പ്-1 = IDDM; ടൈപ്പ്-2 = NIDDM. ഇൻസിപ്പിഡസ് = ADH കുറവ്; ഗസ്റ്റേഷണൽ = ഗർഭകാലത്ത്.</div>
           </div>
         </div>
@@ -1207,8 +2021,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. സ്റ്റെതസ്കോപ്പ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. തെർമോമീറ്റർ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ഗ്ലൂക്കോമീറ്റർ</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ഗ്ലൂക്കോമീറ്റർ</div>
             <div class="explanation">സ്ഫിഗ്മോമാനോമീറ്റർ = രക്തസമ്മർദ്ദം; സ്റ്റെതസ്കോപ്പ് = ഹൃദയമിടിപ്പ് കേൾക്കാൻ; തെർമോമീറ്റർ = ശരീര താപനില.</div>
           </div>
         </div>
@@ -1224,7 +2038,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <table style="width: 100%; margin: 0 auto; text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(B)</td><td>6</td><td>(B)</td><td>11</td><td>(C)</td></tr>
@@ -1387,18 +2201,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1408,6 +2225,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1430,38 +2263,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHidden163lifestyle';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
 
   try {
     var savedTheme = localStorage.getItem('keralaTheme163lifestyle');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1470,17 +2338,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(nextTheme);
       try { localStorage.setItem('keralaTheme163lifestyle', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1493,36 +2362,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec11', 'sec12', 'sec14', 'sec18', 'sec19', 'sec21', 'sec22'];
+  var quizIds = ['sec16', 'sec17'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec16');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1530,6 +2461,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
@@ -1551,7 +2484,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1560,11 +2493,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -1589,7 +2533,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
   var quizPrefix = 'keralaLifestyle163Q_';
 
@@ -1611,12 +2555,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -1651,7 +2598,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -1728,7 +2675,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 

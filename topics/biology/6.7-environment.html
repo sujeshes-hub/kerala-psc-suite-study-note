@@ -93,9 +93,175 @@
     .chapter-header .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.85; margin-bottom: 8px; }
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.22);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.3);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #a5d6a7;
     }
     .search-input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; }
     .utility-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -218,7 +384,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #1b5e20 !important; color: #fff !important; }
@@ -231,6 +397,257 @@
     }
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f8faf8;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #37474f;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -279,12 +696,36 @@
       <div class="subtitle">Environment &amp; Biodiversity | Kerala PSC Rank File – Complete Verified Notes</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: ഇക്കോളജി, ഹോട്ട്സ്പോട്ട്, സൈലന്റ് വാലി, IUCN)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: ഇക്കോളജി, ഹോട്ട്സ്പോട്ട്, സൈലന്റ് വാലി, IUCN)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -410,6 +851,101 @@
           <li><span class="stars">⭐⭐⭐⭐</span> <span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"ലിൻഡെമാൻ = പത്ത് (10) ശതമാനം, 1942"</strong>. ഉദാ: ഉത്പാദകരിൽ 1000 J → സസ്യഭോജിയിൽ 100 J → മാംസഭോജിയിൽ 10 J.</span></li>
           <li><span class="stars">⭐⭐⭐</span> ഭക്ഷ്യശൃംഖലയിൽ പോഷണതലങ്ങൾ സാധാരണ 4–5 എണ്ണത്തിൽ കൂടാത്തതിന് കാരണം ഈ ഊർജ്ജനഷ്ടമാണ്.</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ഭക്ഷ്യശൃംഖല, 10% ഊർജ്ജ നിയമം &amp; ജൈവവർദ്ധനം (Food Chain, 10% Law &amp; Biomagnification)">
+            <defs>
+              <linearGradient id="ecBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7fcf8"/>
+                <stop offset="100%" stop-color="#e8f5ee"/>
+              </linearGradient>
+              <radialGradient id="sunEc" cx="45%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#fff59d"/>
+                <stop offset="65%" stop-color="#fbc02d"/>
+                <stop offset="100%" stop-color="#ef6c00"/>
+              </radialGradient>
+              <filter id="ecSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#1b3a20" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="282" rx="14" fill="url(#ecBg)" stroke="#a5d6a7" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">ഭക്ഷ്യശൃംഖല, 10% ഊർജ്ജ നിയമം &amp; ജൈവവർദ്ധനം (Biomagnification)</text>
+
+            <!-- TOP FLOW: SUN -> PRODUCER -> PRIMARY -> SECONDARY -> TERTIARY -> DECOMPOSER -->
+            <g transform="translate(18, 44)">
+              <rect x="0" y="0" width="724" height="120" rx="12" fill="#ffffff" stroke="#c8e6c9" stroke-width="1.4"/>
+
+              <!-- Sun -->
+              <g transform="translate(14, 24)" filter="url(#ecSh)">
+                <circle cx="30" cy="30" r="20" fill="url(#sunEc)" stroke="#ef6c00" stroke-width="1.2"/>
+                <text x="30" y="68" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" font-weight="700" fill="#e65100">സൂര്യൻ (ഊർജ്ജം)</text>
+              </g>
+              <text x="86" y="60" text-anchor="middle" font-size="16" font-weight="700" fill="#2e7d32">➜</text>
+
+              <!-- 1. Producers (T1) -->
+              <rect x="100" y="14" width="114" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+              <text x="157" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5e20">1. ഉത്പാദകർ</text>
+              <text x="157" y="51" text-anchor="middle" font-size="9.5" fill="#14202b">ഹരിതസസ്യങ്ങൾ</text>
+              <text x="157" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#00695c">10,000 J</text>
+              <text x="157" y="88" text-anchor="middle" font-size="8.8" fill="#4a5f72">ഒന്നാം പോഷണതലം</text>
+
+              <text x="226" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">➜</text>
+              <text x="226" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ef6c00">10%</text>
+
+              <!-- 2. Primary Consumer (T2) -->
+              <rect x="238" y="14" width="114" height="90" rx="8" fill="#f1f8e9" stroke="#558b2f" stroke-width="1.5"/>
+              <text x="295" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#33691e">2. പ്രാഥമിക</text>
+              <text x="295" y="51" text-anchor="middle" font-size="9.5" fill="#14202b">സസ്യഭോജി (മാൻ)</text>
+              <text x="295" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#00695c">1,000 J</text>
+              <text x="295" y="88" text-anchor="middle" font-size="8.8" fill="#4a5f72">രണ്ടാം പോഷണതലം</text>
+
+              <text x="364" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">➜</text>
+              <text x="364" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ef6c00">10%</text>
+
+              <!-- 3. Secondary Consumer (T3) -->
+              <rect x="376" y="14" width="114" height="90" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+              <text x="433" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8d4e00">3. ദ്വിതീയ</text>
+              <text x="433" y="51" text-anchor="middle" font-size="9.5" fill="#14202b">മാംസഭോജി (തവള)</text>
+              <text x="433" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#e65100">100 J</text>
+              <text x="433" y="88" text-anchor="middle" font-size="8.8" fill="#4a5f72">മൂന്നാം പോഷണതലം</text>
+
+              <text x="502" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">➜</text>
+              <text x="502" y="70" text-anchor="middle" font-size="8.5" font-weight="700" fill="#ef6c00">10%</text>
+
+              <!-- 4. Tertiary Consumer (T4) -->
+              <rect x="514" y="14" width="102" height="90" rx="8" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+              <text x="565" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b71c1c">4. തൃതീയ</text>
+              <text x="565" y="51" text-anchor="middle" font-size="9.5" fill="#14202b">കടുവ / പരുന്ത്</text>
+              <text x="565" y="69" text-anchor="middle" font-size="10" font-weight="700" fill="#b71c1c">10 J</text>
+              <text x="565" y="88" text-anchor="middle" font-size="8.8" fill="#4a5f72">നാലാം തലം</text>
+
+              <!-- Decomposers -->
+              <rect x="626" y="14" width="88" height="90" rx="8" fill="#ede7f6" stroke="#7e57c2" stroke-width="1.4"/>
+              <text x="670" y="38" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4527a0">വിഘാടകർ</text>
+              <text x="670" y="57" text-anchor="middle" font-size="9.2" fill="#14202b">ബാക്ടീരിയ</text>
+              <text x="670" y="73" text-anchor="middle" font-size="9.2" fill="#14202b">ഫംഗസ്</text>
+              <text x="670" y="92" text-anchor="middle" font-size="8.5" fill="#4527a0">മണ്ണിൽ ചേർക്കും</text>
+            </g>
+
+            <!-- BOTTOM: BIOMAGNIFICATION vs HABITAT/NICHE -->
+            <g transform="translate(18, 176)">
+              <!-- Biomagnification (DDT / Mercury) -->
+              <rect x="0" y="0" width="384" height="96" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+              <text x="192" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#b71c1c">⚠️ ജൈവവർദ്ധനം (Biomagnification – വിഷം കൂടും!)</text>
+              <text x="192" y="46" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" fill="#14202b">ജലം (0.003 ppb) ➜ പ്ലവകം ➜ ചെറുമത്സ്യം ➜ വലിയ മത്സ്യം ➜ പരുന്ത് (25 ppm)</text>
+              <text x="192" y="67" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#880e4f">ഉദാ: DDT (Silent Spring), മെർക്കുറി (മിനമാതാ), എൻഡോസൾഫാൻ</text>
+              <text x="192" y="85" text-anchor="middle" font-size="9.2" fill="#4a5f72">ഊർജ്ജം മുകളിലേക്ക് ↓ (കുറയുന്നു) | വിഷം മുകളിലേക്ക് ↑ (കൂടുന്നു)</text>
+
+              <!-- Habitat vs Niche + Marine/Mangrove -->
+              <rect x="398" y="0" width="326" height="96" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.5"/>
+              <text x="561" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#0d47a1">Habitat vs Niche &amp; വലിയ ആവാസവ്യവസ്ഥ</text>
+              <text x="561" y="45" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" fill="#14202b"><tspan font-weight="700" fill="#0d47a1">Habitat</tspan> = വിലാസം (Address) | <tspan font-weight="700" fill="#1b5e20">Niche</tspan> = ജോലി (Role)</text>
+              <text x="561" y="66" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#14202b">ഏറ്റവും വലുത്: <tspan font-weight="700" fill="#01579b">സമുദ്രം</tspan> | കരയിൽ: <tspan font-weight="700" fill="#1b5e20">വനം</tspan></text>
+              <text x="561" y="85" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" font-weight="700" fill="#00695c">കണ്ടൽ (കണ്ണൂർ, സുന്ദർബൻസ്) • പവിഴപ്പുറ്റ് (സമുദ്ര മഴക്കാട്)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.1 – ഭക്ഷ്യശൃംഖലയിലെ 10% ഊർജ്ജ കൈമാറ്റവും ജൈവവർദ്ധനവും (ഊർജ്ജം ↓, വിഷം ↑).</div>
+        </div>
       </div>
     </section>
 
@@ -470,6 +1006,65 @@
         <ul>
           <li><span class="stars">⭐⭐⭐⭐</span> <strong>കാവുകൾ (Sacred Groves):</strong> ഇൻ-സിറ്റു സംരക്ഷണ രീതിയാണ്. കേരളത്തിൽ ഏറ്റവും കൂടുതൽ കാവുകൾ കണ്ണൂർ/കാസർഗോഡ് മേഖലയിൽ. ഇന്ത്യയിലെ ജൈവ സംരക്ഷണ നിയമത്തിൽ <strong>കമ്മ്യൂണിറ്റി റിസർവ്</strong> എന്ന വിഭാഗം 2002-ലെ വന്യജീവി നിയമ ഭേദഗതിയിലാണ് വന്നത്. <strong>കടലുണ്ടി-വള്ളിക്കുന്ന് കമ്മ്യൂണിറ്റി റിസർവ്</strong> (കേരളത്തിലെ ആദ്യത്തെ കമ്മ്യൂണിറ്റി റിസർവ്, 2007; കോഴിക്കോട്/മലപ്പുറം).</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ഇൻ-സിറ്റു vs എക്സ്-സിറ്റു സംരക്ഷണവും IUCN റെഡ് ലിസ്റ്റ് വിഭാഗങ്ങളും">
+            <defs>
+              <linearGradient id="ieBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f9fdf9"/>
+                <stop offset="100%" stop-color="#eef5f9"/>
+              </linearGradient>
+              <filter id="ieSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#1a2a2a" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="277" rx="14" fill="url(#ieBg)" stroke="#c8e6c9" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">ജൈവവൈവിധ്യ സംരക്ഷണ രീതികളും IUCN റെഡ് ലിസ്റ്റ് സ്കെയിലും</text>
+
+            <!-- LEFT: IN-SITU CONSERVATION -->
+            <g transform="translate(18, 44)" filter="url(#ieSh)">
+              <rect x="0" y="0" width="354" height="132" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+              <text x="177" y="24" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#1b5e20">🌳 ഇൻ-സിറ്റു (In-situ – സ്വന്തം ആവാസത്തിൽ)</text>
+              <text x="177" y="44" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" fill="#14202b">സ്വാഭാവിക വനത്തിലും ആവാസവ്യവസ്ഥയിലും സംരക്ഷണം</text>
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#1b5e20">
+                <rect x="14" y="56" width="156" height="28" rx="6" fill="#ffffff" stroke="#81c784"/><text x="92" y="74" text-anchor="middle">ദേശീയോദ്യാനങ്ങൾ (NP)</text>
+                <rect x="184" y="56" width="156" height="28" rx="6" fill="#ffffff" stroke="#81c784"/><text x="262" y="74" text-anchor="middle">വന്യജീവി സങ്കേതങ്ങൾ</text>
+                <rect x="14" y="92" width="156" height="28" rx="6" fill="#ffffff" stroke="#81c784"/><text x="92" y="110" text-anchor="middle">ബയോസ്ഫിയർ റിസർവ്</text>
+                <rect x="184" y="92" width="156" height="28" rx="6" fill="#ffffff" stroke="#81c784"/><text x="262" y="110" text-anchor="middle">കാവുകൾ • കമ്മ്യൂണിറ്റി</text>
+              </g>
+            </g>
+
+            <!-- RIGHT: EX-SITU CONSERVATION -->
+            <g transform="translate(388, 44)" filter="url(#ieSh)">
+              <rect x="0" y="0" width="354" height="132" rx="12" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.6"/>
+              <text x="177" y="24" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#0d47a1">🏛️ എക്സ്-സിറ്റു (Ex-situ – പുറത്ത് ഒരുക്കിയത്)</text>
+              <text x="177" y="44" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" fill="#14202b">സ്വാഭാവിക വാസസ്ഥലത്തിന് പുറത്തുള്ള സംരക്ഷണം (Ex = Exit)</text>
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#0d47a1">
+                <rect x="14" y="56" width="156" height="28" rx="6" fill="#ffffff" stroke="#64b5f6"/><text x="92" y="74" text-anchor="middle">ബൊട്ടാണിക്കൽ ഗാർഡൻ</text>
+                <rect x="184" y="56" width="156" height="28" rx="6" fill="#ffffff" stroke="#64b5f6"/><text x="262" y="74" text-anchor="middle">മൃഗശാലകൾ (Zoo)</text>
+                <rect x="14" y="92" width="156" height="28" rx="6" fill="#ffffff" stroke="#64b5f6"/><text x="92" y="110" text-anchor="middle">ജീൻ / വിത്ത് ബാങ്കുകൾ</text>
+                <rect x="184" y="92" width="156" height="28" rx="6" fill="#ffffff" stroke="#64b5f6"/><text x="262" y="110" text-anchor="middle">ക്രയോപ്രിസർവേഷൻ</text>
+              </g>
+            </g>
+
+            <!-- BOTTOM: IUCN RED LIST RISK SPECTRUM -->
+            <g transform="translate(18, 190)">
+              <rect x="0" y="0" width="724" height="80" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.5"/>
+              <text x="362" y="20" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#b71c1c">IUCN റെഡ് ലിസ്റ്റ് വിഭാഗങ്ങൾ (ഉയർന്ന ഭീഷണി ➜ കുറഞ്ഞ ഭീഷണി)</text>
+
+              <g transform="translate(14, 30)" font-size="10.5" font-weight="700">
+                <rect x="0" y="0" width="94" height="36" rx="6" fill="#212121"/><text x="47" y="16" text-anchor="middle" fill="#fff">EX</text><text x="47" y="30" text-anchor="middle" font-size="8.2" fill="#e0e0e0">Extinct</text>
+                <rect x="100" y="0" width="94" height="36" rx="6" fill="#4a148c"/><text x="147" y="16" text-anchor="middle" fill="#fff">EW</text><text x="147" y="30" text-anchor="middle" font-size="8.2" fill="#e1bee7">Extinct Wild</text>
+                <rect x="200" y="0" width="94" height="36" rx="6" fill="#c62828"/><text x="247" y="16" text-anchor="middle" fill="#fff">CR</text><text x="247" y="30" text-anchor="middle" font-size="8.2" fill="#ffcdd2">Crit. Endang.</text>
+                <rect x="300" y="0" width="94" height="36" rx="6" fill="#ef6c00"/><text x="347" y="16" text-anchor="middle" fill="#fff">EN</text><text x="347" y="30" text-anchor="middle" font-size="8.2" fill="#ffe0b2">Endangered</text>
+                <rect x="400" y="0" width="94" height="36" rx="6" fill="#fbc02d"/><text x="447" y="16" text-anchor="middle" fill="#14202b">VU</text><text x="447" y="30" text-anchor="middle" font-size="8.2" fill="#4e342e">Vulnerable</text>
+                <rect x="500" y="0" width="94" height="36" rx="6" fill="#8bc34a"/><text x="547" y="16" text-anchor="middle" fill="#14202b">NT</text><text x="547" y="30" text-anchor="middle" font-size="8.2" fill="#1b5e20">Near Threat.</text>
+                <rect x="600" y="0" width="96" height="36" rx="6" fill="#2e7d32"/><text x="648" y="16" text-anchor="middle" fill="#fff">LC</text><text x="648" y="30" text-anchor="middle" font-size="8.2" fill="#c8e6c9">Least Concern</text>
+              </g>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 4.1 – ഇൻ-സിറ്റു vs എക്സ്-സിറ്റു ജൈവവൈവിധ്യ സംരക്ഷണവും IUCN റെഡ് ലിസ്റ്റ് വിഭാഗങ്ങളും.</div>
+        </div>
       </div>
     </section>
 
@@ -579,6 +1174,93 @@
           </li>
           <li><span class="stars">⭐⭐⭐</span> <strong>മറ്റ് സങ്കേതങ്ങൾ:</strong> പറമ്പിക്കുളം (പാലക്കാട്), ചിന്നാർ (ഇടുക്കി - ഭീമൻ അണ്ണാൻ / Grizzled giant squirrel), വയനാട് (മുത്തങ്ങ), പീച്ചി-വാഴാനി (തൃശൂർ), ആറളം (കണ്ണൂർ), ഇടുക്കി, പെപ്പാറ (തിരുവനന്തപുരം), മലബാർ (കോഴിക്കോട്), കൊട്ടിയൂർ, തിരുവനന്തപുരം ചെന്തുരുണി. കേരളത്തിൽ ആകെ <strong>17</strong> വന്യജീവി സങ്കേതങ്ങൾ.</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="കേരളത്തിലെ സംരക്ഷിത പ്രദേശങ്ങൾ – ബയോസ്ഫിയർ, റാംസർ, ടൈഗർ റിസർവ്, പക്ഷി സങ്കേതങ്ങൾ">
+            <defs>
+              <linearGradient id="kbBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7fcf7"/>
+                <stop offset="100%" stop-color="#e8f5ee"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="272" rx="14" fill="url(#kbBg)" stroke="#81c784" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">കേരളത്തിലെ ജൈവവൈവിധ്യ കേന്ദ്രങ്ങൾ – ഒറ്റനോട്ടത്തിൽ</text>
+
+            <!-- 4 STRUCTURED CATEGORY CARDS -->
+            <!-- 1. BIOSPHERE & TIGER RESERVES -->
+            <g transform="translate(16, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#81c784" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#e8f5e9"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#1b5e20">ബയോസ്ഫിയർ &amp; കടുവ</text>
+              <text x="87" y="54" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#00695c">2 ബയോസ്ഫിയർ റിസർവ്</text>
+              <text x="87" y="72" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#14202b">1. നീലഗിരി (1986 – ആദ്യം)</text>
+              <text x="87" y="88" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#14202b">2. അഗസ്ത്യമല (2001)</text>
+              <rect x="10" y="106" width="154" height="98" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="87" y="124" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#b77900">🐅 2 ടൈഗർ റിസർവ്</text>
+              <text x="87" y="142" text-anchor="middle" font-size="9.6" fill="#14202b">• പെരിയാർ (1978)</text>
+              <text x="87" y="158" text-anchor="middle" font-size="9.6" fill="#14202b">• പറമ്പിക്കുളം (2010)</text>
+              <text x="87" y="178" text-anchor="middle" font-size="9" font-weight="700" fill="#e65100">🐘 4 ആന സംരക്ഷണ കേന്ദ്രം</text>
+              <text x="87" y="193" text-anchor="middle" font-size="8.6" fill="#4a5f72">വയനാട്•നിലമ്പൂർ•ആനമുടി•പെരിയാർ</text>
+            </g>
+
+            <!-- 2. RAMSAR & COMMUNITY RESERVE -->
+            <g transform="translate(201, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#64b5f6" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#e3f2fd"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#0d47a1">റാംസർ &amp; കമ്മ്യൂണിറ്റി</text>
+              <text x="87" y="54" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#0277bd">💧 3 റാംസർ സൈറ്റുകൾ</text>
+              <text x="87" y="72" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#14202b">1. അഷ്ടമുടി കായൽ</text>
+              <text x="87" y="88" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#14202b">2. ശാസ്താംകോട്ട കായൽ</text>
+              <text x="87" y="104" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#14202b">3. വേമ്പനാട്–കോൾ</text>
+              <text x="87" y="121" text-anchor="middle" font-size="9" font-weight="700" fill="#1b5e20">🧠 Trick: "അ-ശാ-വേ"</text>
+              <rect x="10" y="132" width="154" height="72" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+              <text x="87" y="150" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5e20">ആദ്യ കമ്മ്യൂണിറ്റി റിസർവ്</text>
+              <text x="87" y="167" text-anchor="middle" font-size="9.5" fill="#14202b">കടലുണ്ടി–വള്ളിക്കുന്ന് (2007)</text>
+              <text x="87" y="184" text-anchor="middle" font-size="9" font-weight="700" fill="#00695c">ആദ്യ PBR: എടവക (വയനാട്)</text>
+              <text x="87" y="198" text-anchor="middle" font-size="8.6" fill="#4a5f72">കൂടുതൽ കണ്ടൽ: കണ്ണൂർ</text>
+            </g>
+
+            <!-- 3. BIRD SANCTUARIES & TRAP PAIR -->
+            <g transform="translate(386, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#f3e5f5"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#6a1b9a">പക്ഷി സങ്കേതങ്ങൾ</text>
+              <text x="87" y="54" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#1b5e20">ആദ്യം: തട്ടേക്കാട്</text>
+              <text x="87" y="70" text-anchor="middle" font-size="9.4" fill="#4a5f72">എറണാകുളം (ഡോ. സാലിം അലി)</text>
+              <text x="87" y="88" text-anchor="middle" font-size="9.6" fill="#14202b">• മംഗളവനം (ചെറുത്, EKM)</text>
+              <text x="87" y="104" text-anchor="middle" font-size="9.6" fill="#14202b">• കുമരകം (കോട്ടയം)</text>
+              <text x="87" y="120" text-anchor="middle" font-size="9.6" fill="#14202b">• ചൂലന്നൂർ (മയിൽ, പാലക്കാട്)</text>
+              <rect x="10" y="132" width="154" height="72" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="87" y="150" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b71c1c">⚠️ PSC ട്രാപ്പ് ജോഡി</text>
+              <text x="87" y="168" text-anchor="middle" font-size="9.4" fill="#14202b">പതിരാമണൽ = ആലപ്പുഴ (ദ്വീപ്)</text>
+              <text x="87" y="185" text-anchor="middle" font-size="9.4" fill="#14202b">പക്ഷിപാതാളം = വയനാട് (മല)</text>
+              <text x="87" y="199" text-anchor="middle" font-size="8.6" fill="#4a5f72">തിരുനെല്ലി – ബ്രഹ്മഗിരി</text>
+            </g>
+
+            <!-- 4. UNIQUE SANCTUARIES -->
+            <g transform="translate(571, 44)">
+              <rect x="0" y="0" width="174" height="216" rx="12" fill="#ffffff" stroke="#ffcc80" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#fff3e0"/>
+              <text x="87" y="21" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12" font-weight="700" fill="#e65100">പ്രത്യേക സങ്കേതങ്ങൾ</text>
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#14202b">
+                <text x="87" y="54" text-anchor="middle" font-weight="700" fill="#1b5e20">ഇരവികുളം (1978 – ആദ്യ NP)</text>
+                <text x="87" y="69" text-anchor="middle" font-size="9" fill="#4a5f72">വരയാട് • ആനമുടി (2695m)</text>
+
+                <text x="87" y="92" text-anchor="middle" font-weight="700" fill="#0d47a1">സൈലന്റ് വാലി (ശ്വാസകോശം)</text>
+                <text x="87" y="107" text-anchor="middle" font-size="9" fill="#4a5f72">സിംഹവാലൻ • കുന്തിപ്പുഴ</text>
+
+                <text x="87" y="130" text-anchor="middle" font-weight="700" fill="#b71c1c">ശെന്തുരുണി (കൊല്ലം)</text>
+                <text x="87" y="145" text-anchor="middle" font-size="9" fill="#4a5f72">ചെങ്കുറിഞ്ഞി മരത്തിന്റെ പേര്</text>
+
+                <text x="87" y="168" text-anchor="middle" font-weight="700" fill="#6a1b9a">നെയ്യാർ (തെക്കേയറ്റം)</text>
+                <text x="87" y="183" text-anchor="middle" font-size="9" fill="#4a5f72">ലയൺ സഫാരി (TVM)</text>
+
+                <text x="87" y="203" text-anchor="middle" font-size="9.2" font-weight="700" fill="#e65100">ചിന്നാർ: ഭീമൻ അണ്ണാൻ (ഇടുക്കി)</text>
+              </g>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 6.1 – കേരളത്തിലെ ബയോസ്ഫിയർ റിസർവുകൾ, റാംസർ സൈറ്റുകൾ, പക്ഷി സങ്കേതങ്ങൾ, പ്രത്യേക വന്യജീവി സങ്കേതങ്ങൾ.</div>
+        </div>
       </div>
     </section>
 
@@ -701,6 +1383,71 @@
               <tr><td><strong>ഒക്ടോബർ 1–7</strong></td><td>വന്യജീവി വാരം</td></tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 275" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="അന്താരാഷ്ട്ര പരിസ്ഥിതി സംഘടനകളും ഇന്ത്യയിലെ പ്രധാന പരിസ്ഥിതി നിയമങ്ങളും">
+            <defs>
+              <linearGradient id="olBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fbff"/>
+                <stop offset="100%" stop-color="#edf6f2"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="267" rx="14" fill="url(#olBg)" stroke="#90caf9" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#0d47a1">പരിസ്ഥിതി സംഘടനകൾ (ആസ്ഥാനം) &amp; ഇന്ത്യൻ നിയമങ്ങളുടെ കാലക്രമം</text>
+
+            <!-- TOP: 5 ORGANIZATIONS HEADQUARTERS CARDS -->
+            <g transform="translate(16, 44)">
+              <rect x="0" y="0" width="138" height="92" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="1.4"/>
+              <text x="69" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b71c1c">IUCN (1948)</text>
+              <text x="69" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ഗ്ലാൻഡ്</text>
+              <text x="69" y="57" text-anchor="middle" font-size="9" fill="#4a5f72">സ്വിറ്റ്സർലൻഡ്</text>
+              <text x="69" y="78" text-anchor="middle" font-size="9.2" font-weight="700" fill="#c62828">റെഡ് ഡാറ്റാ ബുക്ക്</text>
+
+              <rect x="148" y="0" width="138" height="92" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.4"/>
+              <text x="217" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#8d4e00">WWF (1961)</text>
+              <text x="217" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ഗ്ലാൻഡ്</text>
+              <text x="217" y="57" text-anchor="middle" font-size="9" fill="#4a5f72">സ്വിറ്റ്സർലൻഡ്</text>
+              <text x="217" y="78" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4e342e">🐼 ഭീമൻ പാണ്ട</text>
+
+              <rect x="296" y="0" width="138" height="92" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+              <text x="365" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1b5e20">UNEP (1972)</text>
+              <text x="365" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">നെയ്റോബി</text>
+              <text x="365" y="57" text-anchor="middle" font-size="9" fill="#4a5f72">കെനിയ</text>
+              <text x="365" y="78" text-anchor="middle" font-size="9.2" font-weight="700" fill="#1b5e20">ജൂൺ 5: പരിസ്ഥിതി</text>
+
+              <rect x="444" y="0" width="138" height="92" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.4"/>
+              <text x="513" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">ഗ്രീൻപീസ്</text>
+              <text x="513" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ആംസ്റ്റർഡാം</text>
+              <text x="513" y="57" text-anchor="middle" font-size="9" fill="#4a5f72">നെതർലാൻഡ്സ്</text>
+              <text x="513" y="78" text-anchor="middle" font-size="9" font-weight="700" fill="#0d47a1">റെയിൻബോ വാരിയർ</text>
+
+              <rect x="592" y="0" width="136" height="92" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.4"/>
+              <text x="660" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="#6a1b9a">FSI / NGT</text>
+              <text x="660" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#14202b">FSI: ഡെറാഡൂൺ</text>
+              <text x="660" y="58" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#14202b">NGT: ന്യൂഡൽഹി</text>
+              <text x="660" y="78" text-anchor="middle" font-size="9" fill="#6a1b9a">KFRI: പീച്ചി (തൃശൂർ)</text>
+            </g>
+
+            <!-- BOTTOM: INDIA ENVIRONMENTAL ACTS TIMELINE (1972 -> 2010) -->
+            <g transform="translate(16, 150)">
+              <rect x="0" y="0" width="728" height="108" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+              <text x="364" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">ഇന്ത്യയിലെ പ്രധാന പരിസ്ഥിതി നിയമങ്ങൾ (1972 – 2010)</text>
+              <line x1="36" y1="58" x2="692" y2="58" stroke="#2e7d32" stroke-width="3.5" stroke-linecap="round"/>
+
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" text-anchor="middle">
+                <circle cx="54" cy="58" r="7" fill="#c62828"/><text x="54" y="44" font-size="10" font-weight="700" fill="#b71c1c">1972</text><text x="54" y="80" font-size="9" fill="#14202b">വന്യജീവി</text>
+                <circle cx="156" cy="58" r="7" fill="#0277bd"/><text x="156" y="44" font-size="10" font-weight="700" fill="#01579b">1974</text><text x="156" y="80" font-size="9" fill="#14202b">ജല നിയമം</text>
+                <circle cx="258" cy="58" r="7" fill="#2e7d32"/><text x="258" y="44" font-size="10" font-weight="700" fill="#1b5e20">1980</text><text x="258" y="80" font-size="9" fill="#14202b">വന സംരക്ഷണം</text>
+                <circle cx="360" cy="58" r="7" fill="#00897b"/><text x="360" y="44" font-size="10" font-weight="700" fill="#00695c">1981</text><text x="360" y="80" font-size="9" fill="#14202b">വായു നിയമം</text>
+                <circle cx="464" cy="58" r="8" fill="#ef6c00"/><text x="464" y="44" font-size="10.5" font-weight="700" fill="#e65100">1986</text><text x="464" y="80" font-size="9" font-weight="700" fill="#e65100">പരിസ്ഥിതി (കുട)</text>
+                <circle cx="570" cy="58" r="7" fill="#6a1b9a"/><text x="570" y="44" font-size="10" font-weight="700" fill="#4a148c">2002</text><text x="570" y="80" font-size="9" fill="#14202b">ജൈവവൈവിധ്യം</text>
+                <circle cx="672" cy="58" r="7" fill="#1b5e20"/><text x="672" y="44" font-size="10" font-weight="700" fill="#1b5e20">2010</text><text x="672" y="80" font-size="9" font-weight="700" fill="#1b5e20">NGT</text>
+              </g>
+              <text x="364" y="100" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.2" fill="#4a5f72">ഭരണഘടന (42-ാം ഭേദഗതി 1976): Art 48A (സർക്കാർ) • Art 51A(g) (പൗരൻ)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 8.1 – അന്താരാഷ്ട്ര പരിസ്ഥിതി സംഘടനകളുടെ ആസ്ഥാനങ്ങളും ഇന്ത്യയിലെ പ്രധാന പരിസ്ഥിതി നിയമങ്ങളും.</div>
         </div>
       </div>
     </section>
@@ -1046,6 +1793,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1152,8 +1900,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഗംഗാസമതലം</button>
             <button type="button" class="opt-btn" data-opt="D">D. സുൻഡാലാൻഡ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) ഗംഗാസമതലം</div>
-          <div class="explanation">ഹിമാലയം, പശ്ചിമഘട്ടം, ഇൻഡോ-ബർമ്മ, സുൻഡാലാൻഡ് (നിക്കോബാർ) എന്നിവയാണ് ഇന്ത്യയിലെ 4 ഹോട്ട്സ്പോട്ടുകൾ.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) ഗംഗാസമതലം</div>
+            <div class="explanation">ഹിമാലയം, പശ്ചിമഘട്ടം, ഇൻഡോ-ബർമ്മ, സുൻഡാലാൻഡ് (നിക്കോബാർ) എന്നിവയാണ് ഇന്ത്യയിലെ 4 ഹോട്ട്സ്പോട്ടുകൾ.</div>
           </div>
         </div>
 
@@ -1166,8 +1915,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. ജൂൺ 5</button>
             <button type="button" class="opt-btn" data-opt="D">D. സെപ്റ്റംബർ 16</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) ജൂൺ 5</div>
-          <div class="explanation">1972-ലെ സ്റ്റോക്ക്ഹോം സമ്മേളനത്തിന്റെ സ്മരണയ്ക്കായി (ജൂൺ 5 തുടക്ക ദിനം). മാർച്ച് 22 = ജലദിനം, ഏപ്രിൽ 22 = ഭൗമദിനം, സെപ്റ്റംബർ 16 = ഓസോൺ ദിനം.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) ജൂൺ 5</div>
+            <div class="explanation">1972-ലെ സ്റ്റോക്ക്ഹോം സമ്മേളനത്തിന്റെ സ്മരണയ്ക്കായി (ജൂൺ 5 തുടക്ക ദിനം). മാർച്ച് 22 = ജലദിനം, ഏപ്രിൽ 22 = ഭൗമദിനം, സെപ്റ്റംബർ 16 = ഓസോൺ ദിനം.</div>
           </div>
         </div>
 
@@ -1180,8 +1930,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. തട്ടേക്കാട്</button>
             <button type="button" class="opt-btn" data-opt="D">D. കുമരകം</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) പക്ഷിപാതാളം</div>
-          <div class="explanation">പതിരാമണൽ ആലപ്പുഴയിലെ വേമ്പനാട്ടുകായലിലെ ദ്വീപാണ്; തട്ടേക്കാട് എറണാകുളത്തും കുമരകം കോട്ടയത്തും.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) പക്ഷിപാതാളം</div>
+            <div class="explanation">പതിരാമണൽ ആലപ്പുഴയിലെ വേമ്പനാട്ടുകായലിലെ ദ്വീപാണ്; തട്ടേക്കാട് എറണാകുളത്തും കുമരകം കോട്ടയത്തും.</div>
           </div>
         </div>
 
@@ -1194,8 +1945,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. യൂജിൻ പി. ഓഡം</button>
             <button type="button" class="opt-btn" data-opt="D">D. റേച്ചൽ കഴ്സൺ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ഏണസ്റ്റ് ഹെയ്ക്കൽ</div>
-          <div class="explanation">1866-ൽ ജർമ്മൻ ശാസ്ത്രജ്ഞനായ ഏണസ്റ്റ് ഹെയ്ക്കൽ ആണ് 'ഇക്കോളജി' എന്ന പദം ആദ്യമായി ഉപയോഗിച്ചത്. ടാൻസ്‌ലി = ഇക്കോസിസ്റ്റം (1935); ഓഡം = ആധുനിക ഇക്കോളജിയുടെ പിതാവ്; കഴ്സൺ = സൈലന്റ് സ്പ്രിംഗ്.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ഏണസ്റ്റ് ഹെയ്ക്കൽ</div>
+            <div class="explanation">1866-ൽ ജർമ്മൻ ശാസ്ത്രജ്ഞനായ ഏണസ്റ്റ് ഹെയ്ക്കൽ ആണ് 'ഇക്കോളജി' എന്ന പദം ആദ്യമായി ഉപയോഗിച്ചത്. ടാൻസ്‌ലി = ഇക്കോസിസ്റ്റം (1935); ഓഡം = ആധുനിക ഇക്കോളജിയുടെ പിതാവ്; കഴ്സൺ = സൈലന്റ് സ്പ്രിംഗ്.</div>
           </div>
         </div>
 
@@ -1208,8 +1960,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. നോർമൻ മയേഴ്സ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. രാംദേവ് മിശ്ര</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ഇ.ഒ. വിൽസൺ</div>
-          <div class="explanation">'ജൈവവൈവിധ്യം' എന്ന പദം ആദ്യം ഉപയോഗിച്ചത് വാൾട്ടർ ജി. റോസൻ (1985); എന്നാൽ ജൈവവൈവിധ്യത്തിന്റെ പിതാവ് ഇ.ഒ. വിൽസൺ ആണ്. നോർമൻ മയേഴ്സ് = ഹോട്ട്സ്പോട്ട് ആശയം; രാംദേവ് മിശ്ര = ഇന്ത്യൻ ഇക്കോളജിയുടെ പിതാവ്.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ഇ.ഒ. വിൽസൺ</div>
+            <div class="explanation">'ജൈവവൈവിധ്യം' എന്ന പദം ആദ്യം ഉപയോഗിച്ചത് വാൾട്ടർ ജി. റോസൻ (1985); എന്നാൽ ജൈവവൈവിധ്യത്തിന്റെ പിതാവ് ഇ.ഒ. വിൽസൺ ആണ്. നോർമൻ മയേഴ്സ് = ഹോട്ട്സ്പോട്ട് ആശയം; രാംദേവ് മിശ്ര = ഇന്ത്യൻ ഇക്കോളജിയുടെ പിതാവ്.</div>
           </div>
         </div>
 
@@ -1222,8 +1975,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. പെരിയാർ</button>
             <button type="button" class="opt-btn" data-opt="D">D. കരിമ്പുഴ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) സൈലന്റ് വാലി</div>
-          <div class="explanation">പാലക്കാട് ജില്ലയിലെ സൈലന്റ് വാലി ദേശീയോദ്യാനം 'കേരളത്തിന്റെ ശ്വാസകോശം' എന്നറിയപ്പെടുന്നു. ഇവിടെയാണ് സിംഹവാലൻ കുരങ്ങുകളെ കാണുന്നത്; കുന്തിപ്പുഴ ഇതിലൂടെ ഒഴുകുന്നു.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) സൈലന്റ് വാലി</div>
+            <div class="explanation">പാലക്കാട് ജില്ലയിലെ സൈലന്റ് വാലി ദേശീയോദ്യാനം 'കേരളത്തിന്റെ ശ്വാസകോശം' എന്നറിയപ്പെടുന്നു. ഇവിടെയാണ് സിംഹവാലൻ കുരങ്ങുകളെ കാണുന്നത്; കുന്തിപ്പുഴ ഇതിലൂടെ ഒഴുകുന്നു.</div>
           </div>
         </div>
 
@@ -1236,8 +1990,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. നർമ്മദാ ബച്ചാവോ ആന്ദോളൻ</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഗ്രീൻ ബെൽറ്റ് മൂവ്മെന്റ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ചിപ്കോ പ്രസ്ഥാനം</div>
-          <div class="explanation">1973-ലെ ചിപ്കോ പ്രസ്ഥാനത്തിന്റെ (സുന്ദർലാൽ ബഹുഗുണ) മുദ്രാവാക്യമാണിത്.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ചിപ്കോ പ്രസ്ഥാനം</div>
+            <div class="explanation">1973-ലെ ചിപ്കോ പ്രസ്ഥാനത്തിന്റെ (സുന്ദർലാൽ ബഹുഗുണ) മുദ്രാവാക്യമാണിത്.</div>
           </div>
         </div>
 
@@ -1250,8 +2005,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. കാസിരംഗ</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഗിർ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ജിം കോർബറ്റ്</div>
-          <div class="explanation">1936-ൽ ഹെയ്‌ലി നാഷണൽ പാർക്ക് എന്ന പേരിൽ സ്ഥാപിതമായ ജിം കോർബറ്റ് നാഷണൽ പാർക്ക് (ഉത്തരാഖണ്ഡ്) ആണ് ഇന്ത്യയിലെ ആദ്യ ദേശീയോദ്യാനം. ഇരവികുളം കേരളത്തിലെ ആദ്യത്തേതാണ് (1978).</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ജിം കോർബറ്റ്</div>
+            <div class="explanation">1936-ൽ ഹെയ്‌ലി നാഷണൽ പാർക്ക് എന്ന പേരിൽ സ്ഥാപിതമായ ജിം കോർബറ്റ് നാഷണൽ പാർക്ക് (ഉത്തരാഖണ്ഡ്) ആണ് ഇന്ത്യയിലെ ആദ്യ ദേശീയോദ്യാനം. ഇരവികുളം കേരളത്തിലെ ആദ്യത്തേതാണ് (1978).</div>
           </div>
         </div>
 
@@ -1266,7 +2022,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <table style="width: 100%; margin: 0 auto; text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(C)</td><td>6</td><td>(B)</td><td>11</td><td>(B)</td></tr>
@@ -1427,18 +2183,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1448,6 +2207,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1470,38 +2245,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHidden165env';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
 
   try {
     var savedTheme = localStorage.getItem('keralaTheme165env');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1510,17 +2320,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(nextTheme);
       try { localStorage.setItem('keralaTheme165env', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1533,36 +2344,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec9', 'sec10', 'sec12', 'sec16', 'sec17', 'sec19', 'sec20'];
+  var quizIds = ['sec14', 'sec15'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec14');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1570,6 +2443,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
@@ -1591,7 +2466,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1600,11 +2475,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -1629,7 +2515,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
   var quizPrefix = 'keralaEnvBiodiv165Q_';
 
@@ -1651,12 +2537,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -1691,7 +2580,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -1768,7 +2657,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 

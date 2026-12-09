@@ -93,9 +93,175 @@
     .chapter-header .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.85; margin-bottom: 8px; }
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.22);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.3);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #a5d6a7;
     }
     .search-input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; }
     .utility-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -218,7 +384,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #1b5e20 !important; color: #fff !important; }
@@ -231,6 +397,257 @@
     }
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f8faf8;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #37474f;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -281,12 +698,36 @@
       <div class="subtitle">Basic Health Knowledge | Kerala PSC Rank File – Complete Verified Notes</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: WHO, ഇമ്മ്യൂണിറ്റി, രക്തഗ്രൂപ്പ്, വാക്സിൻ)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: WHO, ഇമ്മ്യൂണിറ്റി, രക്തഗ്രൂപ്പ്, വാക്സിൻ)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -395,6 +836,115 @@
           <span class="box-label">🧠 <strong>Trick – GAMED ക്രമം:</strong></span>
           <p><strong>IgA → "അമ്മ"യുടെ പാൽ | IgG → "ഗർഭ"ത്തിലൂടെ (മറുപിള്ള) | IgM → "മു"ൻപൻ + "മെ"ഗാ (ആദ്യം, വലുത്) | IgE → "എ"ലർജി | IgD → "ഡ"ൽ (last)</strong>. ക്രമം: <strong>G-A-M-E-D</strong>.</p>
         </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ആന്റിബോഡി ഘടനയും GAMED ആന്റിബോഡികളും (Antibody Structure &amp; GAMED)">
+            <defs>
+              <linearGradient id="imBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f9fdf9"/>
+                <stop offset="100%" stop-color="#edf6f2"/>
+              </linearGradient>
+              <linearGradient id="hcGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2e7d32"/>
+                <stop offset="100%" stop-color="#1b5e20"/>
+              </linearGradient>
+              <linearGradient id="lcGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#81c784"/>
+                <stop offset="100%" stop-color="#388e3c"/>
+              </linearGradient>
+              <filter id="imSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.2" flood-color="#1b3a20" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="277" rx="14" fill="url(#imBg)" stroke="#c8e6c9" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">ആന്റിബോഡി ഘടന (Immunoglobulin) &amp; GAMED വിഭാഗങ്ങൾ</text>
+
+            <!-- LEFT: REALISTIC Y-SHAPED ANTIBODY BINDING ANTIGEN -->
+            <g transform="translate(18, 44)">
+              <rect x="0" y="0" width="276" height="220" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+              <text x="138" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">ആന്റിജൻ – ആന്റിബോഡി ബന്ധനം</text>
+
+              <g transform="translate(138, 128)" filter="url(#imSh)">
+                <!-- Heavy Chains (Y-stem & inner arms) -->
+                <path d="M-10 66 L-10 4 L-44 -34 L-32 -44 L-2 -10 L-2 66 Z" fill="url(#hcGrad)" stroke="#0d3b12" stroke-width="1.2"/>
+                <path d="M10 66 L10 4 L44 -34 L32 -44 L2 -10 L2 66 Z" fill="url(#hcGrad)" stroke="#0d3b12" stroke-width="1.2"/>
+                <!-- Disulfide bridges -->
+                <line x1="-2" y1="12" x2="2" y2="12" stroke="#f9a825" stroke-width="2.5"/>
+                <line x1="-2" y1="22" x2="2" y2="22" stroke="#f9a825" stroke-width="2.5"/>
+                <!-- Light Chains (outer Y arms) -->
+                <path d="M-56 -24 L-24 12 L-16 4 L-48 -32 Z" fill="url(#lcGrad)" stroke="#1b5e20" stroke-width="1.1"/>
+                <path d="M56 -24 L24 12 L16 4 L48 -32 Z" fill="url(#lcGrad)" stroke="#1b5e20" stroke-width="1.1"/>
+                <!-- Antigens locking into tips -->
+                <polygon points="-58,-48 -42,-58 -36,-40 -52,-32" fill="#e53935" stroke="#8e0000" stroke-width="1.2"/>
+                <polygon points="58,-48 42,-58 36,-40 52,-32" fill="#e53935" stroke="#8e0000" stroke-width="1.2"/>
+              </g>
+              <text x="58" y="64" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#c62828">ആന്റിജൻ</text>
+              <text x="218" y="64" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#c62828">ആന്റിജൻ</text>
+              <text x="138" y="210" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#00695c">B-ലിംഫോസൈറ്റ് ഉത്പാദിപ്പിക്കുന്നു (Y-രൂപം)</text>
+            </g>
+
+            <!-- RIGHT: GAMED VISUAL STRUCTURAL CARDS -->
+            <g transform="translate(308, 44)">
+              <rect x="0" y="0" width="434" height="220" rx="12" fill="#ffffff" stroke="#c8e6c9" stroke-width="1.5"/>
+              <text x="217" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#4a148c">5 ആന്റിബോഡികൾ – GAMED രൂപവും ധർമ്മവും</text>
+
+              <!-- IgG (Monomer) -->
+              <g transform="translate(12, 36)">
+                <rect x="0" y="0" width="132" height="82" rx="8" fill="#e8f5e9" stroke="#43a047"/>
+                <path d="M22 50 L22 34 L12 22 M22 34 L32 22" fill="none" stroke="#1b5e20" stroke-width="3.5" stroke-linecap="round"/>
+                <text x="86" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#1b5e20">IgG</text>
+                <text x="86" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">മറുപിള്ള കടക്കും</text>
+                <text x="86" y="57" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">രക്തത്തിൽ കൂടുതൽ</text>
+                <text x="86" y="73" text-anchor="middle" font-size="8.8" font-weight="700" fill="#00695c">G = ഗർഭം</text>
+              </g>
+
+              <!-- IgA (Dimer - Milk/Saliva) -->
+              <g transform="translate(151, 36)">
+                <rect x="0" y="0" width="132" height="82" rx="8" fill="#e3f2fd" stroke="#1976d2"/>
+                <g stroke="#0d47a1" stroke-width="2.6" stroke-linecap="round" fill="none">
+                  <path d="M18 38 L26 38 M18 38 L10 28 M18 38 L10 48"/>
+                  <path d="M26 38 L34 28 M26 38 L34 48"/>
+                </g>
+                <text x="88" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#0d47a1">IgA</text>
+                <text x="88" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">മുലപ്പാൽ (കൊളസ്ട്രം)</text>
+                <text x="88" y="57" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">ഉമിനീർ, കണ്ണുനീർ</text>
+                <text x="88" y="73" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0d47a1">A = അമ്മയുടെ പാൽ</text>
+              </g>
+
+              <!-- IgM (Pentamer - 5-star largest) -->
+              <g transform="translate(290, 36)">
+                <rect x="0" y="0" width="132" height="82" rx="8" fill="#fce4ec" stroke="#c62828"/>
+                <g transform="translate(24, 42)" stroke="#b71c1c" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="0" cy="0" r="4" fill="#c62828"/>
+                  <line x1="0" y1="-4" x2="0" y2="-15"/><line x1="4" y1="-1" x2="14" y2="-5"/>
+                  <line x1="2" y1="3" x2="9" y2="13"/><line x1="-2" y1="3" x2="-9" y2="13"/>
+                  <line x1="-4" y1="-1" x2="-14" y2="-5"/>
+                </g>
+                <text x="88" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="#b71c1c">IgM</text>
+                <text x="88" y="42" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">ആദ്യം ഉണ്ടാകുന്നത്</text>
+                <text x="88" y="57" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9" fill="#4a5f72">ഏറ്റവും വലുത് (5x)</text>
+                <text x="88" y="73" text-anchor="middle" font-size="8.8" font-weight="700" fill="#b71c1c">M = മുൻപൻ/മെഗാ</text>
+              </g>
+
+              <!-- IgE (Allergy) -->
+              <g transform="translate(12, 128)">
+                <rect x="0" y="0" width="202" height="78" rx="8" fill="#f3e5f5" stroke="#8e24aa"/>
+                <text x="101" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#6a1b9a">IgE – അലർജി &amp; പരാദം</text>
+                <text x="101" y="44" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#14202b">അലർജി പ്രതികരണങ്ങളിലും പരാദ</text>
+                <text x="101" y="60" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" fill="#4a5f72">അണുബാധകളിലും ഉയരുന്നു</text>
+              </g>
+
+              <!-- IgD + Interferon -->
+              <g transform="translate(220, 128)">
+                <rect x="0" y="0" width="202" height="78" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+                <text x="101" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#b77900">IgD &amp; ഇന്റർഫെറോൺ</text>
+                <text x="101" y="44" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" fill="#14202b">IgD: B-കോശ ഉപരിതലം (ഏറ്റവും കുറവ്)</text>
+                <text x="101" y="60" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" font-weight="700" fill="#00695c">ഇന്റർഫെറോൺ: വൈറസ് പ്രതിരോധ പ്രോട്ടീൻ</text>
+              </g>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.1 – Y-രൂപത്തിലുള്ള ആന്റിബോഡി ഘടനയും 5 പ്രധാന ആന്റിബോഡികളും (GAMED).</div>
+        </div>
       </div>
     </section>
 
@@ -435,6 +985,101 @@
           <li><span class="stars">⭐⭐⭐⭐</span> <strong>ഏറ്റവും അപൂർവ്വ പ്രധാന ഗ്രൂപ്പ്: AB-ve.</strong> അത്യപൂർവ്വം: <strong>ബോംബെ ഗ്രൂപ്പ് (Oh)</strong> — 1952, <strong>ഡോ. വൈ.എം. ഭെൻഡെ</strong>, മുംബൈ. ഏറ്റവും അപൂർവ്വ രക്തം <strong>Rh-null ("ഗോൾഡൻ ബ്ലഡ്")</strong>.</li>
           <li><span class="stars">⭐⭐⭐⭐</span> <strong>എറിത്രോബ്ലാസ്റ്റോസിസ് ഫീറ്റാലിസ്:</strong> Rh- അമ്മയ്ക്ക് Rh+ കുഞ്ഞ് → ആദ്യ പ്രസവസമയത്ത് അമ്മയിൽ ആന്റിബോഡി ഉണ്ടാകുന്നു, <strong>രണ്ടാമത്തെ Rh+ കുഞ്ഞിനെ</strong> ബാധിക്കുന്നു. പ്രതിരോധം: ആദ്യ പ്രസവശേഷം <strong>72 മണിക്കൂറിനുള്ളിൽ Anti-D (RhoGAM)</strong> കുത്തിവെപ്പ്. <span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"ആദ്യ കുഞ്ഞ് സുരക്ഷിതം, രണ്ടാമൻ അപകടത്തിൽ; ആന്റി-ഡി = ഡിഫൻസ്"</strong>.</span></li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ABO രക്തഗ്രൂപ്പ് ആന്റിജനുകളും Rh എറിത്രോബ്ലാസ്റ്റോസിസ് ഫീറ്റാലിസും (ABO Blood Groups &amp; Rh Factor)">
+            <defs>
+              <linearGradient id="bgCard" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafa"/>
+                <stop offset="100%" stop-color="#f7f2f4"/>
+              </linearGradient>
+              <radialGradient id="rbcCell" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#ef5350"/>
+                <stop offset="65%" stop-color="#c62828"/>
+                <stop offset="100%" stop-color="#7f0000"/>
+              </radialGradient>
+              <filter id="bgSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.2" flood-color="#2c1010" flood-opacity="0.18"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="302" rx="14" fill="url(#bgCard)" stroke="#ef9a9a" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#b71c1c">ABO രക്തഗ്രൂപ്പുകൾ (RBC ആന്റിജൻ) &amp; Rh ഘടകം</text>
+
+            <!-- TOP: 4 RBCs WITH SURFACE ANTIGENS (A, B, AB, O) -->
+            <g transform="translate(18, 44)">
+              <!-- Group A -->
+              <rect x="0" y="0" width="174" height="128" rx="10" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.4"/>
+              <g transform="translate(87, 50)" filter="url(#bgSh)">
+                <circle cx="0" cy="0" r="24" fill="url(#rbcCell)"/>
+                <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">A</text>
+                <!-- A-antigens (blue triangles) -->
+                <polygon points="0,-33 -5,-24 5,-24" fill="#1976d2"/><polygon points="0,33 -5,24 5,24" fill="#1976d2"/>
+                <polygon points="-33,0 -24,-5 -24,5" fill="#1976d2"/><polygon points="33,0 24,-5 24,5" fill="#1976d2"/>
+              </g>
+              <text x="87" y="96" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ആന്റിജൻ: A</text>
+              <text x="87" y="114" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">പ്ലാസ്മ: Anti-B</text>
+
+              <!-- Group B -->
+              <rect x="186" y="0" width="174" height="128" rx="10" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.4"/>
+              <g transform="translate(273, 50)" filter="url(#bgSh)">
+                <circle cx="0" cy="0" r="24" fill="url(#rbcCell)"/>
+                <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">B</text>
+                <!-- B-antigens (green circles) -->
+                <circle cx="0" cy="-29" r="5" fill="#2e7d32"/><circle cx="0" cy="29" r="5" fill="#2e7d32"/>
+                <circle cx="-29" cy="0" r="5" fill="#2e7d32"/><circle cx="29" cy="0" r="5" fill="#2e7d32"/>
+              </g>
+              <text x="273" y="96" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#14202b">ആന്റിജൻ: B (ഇന്ത്യ: B+)</text>
+              <text x="273" y="114" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#4a5f72">പ്ലാസ്മ: Anti-A</text>
+
+              <!-- Group AB+ (Universal Recipient) -->
+              <rect x="372" y="0" width="174" height="128" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.6"/>
+              <g transform="translate(459, 50)" filter="url(#bgSh)">
+                <circle cx="0" cy="0" r="24" fill="url(#rbcCell)"/>
+                <text x="0" y="5" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">AB+</text>
+                <polygon points="0,-33 -5,-24 5,-24" fill="#1976d2"/><polygon points="0,33 -5,24 5,24" fill="#1976d2"/>
+                <circle cx="-29" cy="0" r="5" fill="#2e7d32"/><circle cx="29" cy="0" r="5" fill="#2e7d32"/>
+                <rect x="16" y="-24" width="7" height="7" fill="#f9a825"/>
+              </g>
+              <text x="459" y="96" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#0d47a1">സാർവത്രിക സ്വീകർത്താവ്</text>
+              <text x="459" y="114" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.2" fill="#14202b">ആന്റിബോഡി ഇല്ല • AB പ്ലാസ്മ എല്ലാവർക്കും</text>
+
+              <!-- Group O- (Universal Donor) -->
+              <rect x="558" y="0" width="166" height="128" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+              <g transform="translate(641, 50)" filter="url(#bgSh)">
+                <circle cx="0" cy="0" r="24" fill="url(#rbcCell)"/>
+                <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">O−</text>
+              </g>
+              <text x="641" y="96" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#1b5e20">സാർവത്രിക ദാതാവ്</text>
+              <text x="641" y="114" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.2" fill="#14202b">RBC-യിൽ ആന്റിജൻ ഇല്ല!</text>
+            </g>
+
+            <!-- BOTTOM: ERYTHROBLASTOSIS FETALIS (Rh- Mother + Rh+ Baby) -->
+            <g transform="translate(18, 184)">
+              <rect x="0" y="0" width="724" height="106" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+              <text x="362" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="13" font-weight="700" fill="#b71c1c">എറിത്രോബ്ലാസ്റ്റോസിസ് ഫീറ്റാലിസ് (Rh അമ്മ – കുഞ്ഞ് പ്രതിസന്ധി)</text>
+
+              <rect x="14" y="34" width="212" height="58" rx="8" fill="#ffffff" stroke="#43a047"/>
+              <text x="120" y="54" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#1b5e20">1. ആദ്യ പ്രസവം (സുരക്ഷിതം)</text>
+              <text x="120" y="72" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">Rh− അമ്മ + Rh+ കുഞ്ഞ്</text>
+              <text x="120" y="85" text-anchor="middle" font-size="8.8" fill="#4a5f72">പ്രസവസമയത്ത് Anti-Rh രൂപം കൊള്ളും</text>
+
+              <text x="242" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#ef6c00">➜</text>
+
+              <rect x="256" y="34" width="212" height="58" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="362" y="54" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#b71c1c">2. രണ്ടാമത്തെ Rh+ കുഞ്ഞ്</text>
+              <text x="362" y="72" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.5" fill="#14202b">അമ്മയുടെ IgG മറുപിള്ള കടന്ന്</text>
+              <text x="362" y="85" text-anchor="middle" font-size="8.8" fill="#b71c1c">കുഞ്ഞിന്റെ RBC നശിപ്പിക്കുന്നു!</text>
+
+              <text x="484" y="68" text-anchor="middle" font-size="18" font-weight="700" fill="#1b5e20">➜</text>
+
+              <rect x="498" y="34" width="212" height="58" rx="8" fill="#e8f5e9" stroke="#1b5e20" stroke-width="1.5"/>
+              <text x="604" y="54" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.5" font-weight="700" fill="#1b5e20">🛡️ പ്രതിരോധം: Anti-D</text>
+              <text x="604" y="72" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#00695c">(RhoGAM കുത്തിവെപ്പ്)</text>
+              <text x="604" y="85" text-anchor="middle" font-size="8.8" fill="#14202b">ആദ്യ പ്രസവശേഷം 72 മണിക്കൂറിനകം</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – ABO രക്തഗ്രൂപ്പുകളിലെ RBC ആന്റിജനുകളും Rh ഘടക പ്രതിസന്ധിയുടെ (Anti-D) പ്രതിരോധവും.</div>
+        </div>
       </div>
     </section>
 
@@ -449,6 +1094,69 @@
           <li><span class="stars">⭐⭐⭐⭐</span> <strong>രക്തബാങ്ക്:</strong> ഉപജ്ഞാതാവ് <strong>ചാൾസ് റിച്ചാർഡ് ഡ്രൂ</strong>. <strong>ശരീരത്തിൽ:</strong> ഹെപ്പാരിൻ; <strong>ബാങ്കിൽ:</strong> സോഡിയം സിട്രേറ്റ് (CPD-A), <strong>4°C</strong>. രക്തം (CPDA-1) ഏകദേശം <strong>35 ദിവസം</strong> സൂക്ഷിക്കാം. പ്ലേറ്റ്‌ലെറ്റുകൾ സാധാരണ താപനിലയിൽ (20–24°C) സൂക്ഷിക്കുന്നു. <span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>Body-ൽ Heparin, Bank-ൽ Citrate (B-H, B-C)</strong>.</span></li>
           <li><span class="stars">⭐⭐⭐⭐⭐</span> <strong>രക്തദാന മാനദണ്ഡങ്ങൾ:</strong> പ്രായം <strong>18 മുതൽ 60/65</strong>, ഭാരം <strong>45–50 kg</strong>, ഹീമോഗ്ലോബിൻ <strong>12.5 g/dL</strong>, അളവ് <strong>350–450 ml</strong>, പുരുഷൻ <strong>3 മാസം</strong>, സ്ത്രീ <strong>4 മാസം</strong> ഇടവേള. ദേശീയ മാനദണ്ഡം (NBTC) പ്രകാരം ഉയർന്ന പ്രായപരിധി <strong>65</strong>; മിനിമം ഭാരം <strong>45 kg</strong>. ഇന്ത്യയിൽ <strong>ദേശീയ സ്വമേധയാ രക്തദാന ദിനം: ഒക്ടോബർ 1</strong>. <span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"പുരുഷൻ 3, സ്ത്രീ 4"</strong> → ആണിന് മൂന്ന് (കൂടുതൽ ഹീമോഗ്ലോബിൻ), പെണ്ണിന് നാല്.</span></li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="രക്തദാന മാനദണ്ഡങ്ങളും രക്തബാങ്ക് സംരക്ഷണവും (Blood Donation &amp; Blood Bank)">
+            <defs>
+              <linearGradient id="bbBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafa"/>
+                <stop offset="100%" stop-color="#f2f8f5"/>
+              </linearGradient>
+              <linearGradient id="bagGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ef5350"/>
+                <stop offset="65%" stop-color="#c62828"/>
+                <stop offset="100%" stop-color="#8e0000"/>
+              </linearGradient>
+              <filter id="bbSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-color="#2c1010" flood-opacity="0.2"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="237" rx="14" fill="url(#bbBg)" stroke="#ef9a9a" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#b71c1c">രക്തദാന മാനദണ്ഡങ്ങളും രക്തബാങ്കും (Blood Bank – ചാൾസ് ഡ്രൂ)</text>
+
+            <!-- LEFT: Realistic Blood Bag Graphic -->
+            <g transform="translate(36, 48)" filter="url(#bbSh)">
+              <path d="M54 0 L54 18" stroke="#c62828" stroke-width="5"/>
+              <rect x="14" y="18" width="80" height="124" rx="14" fill="#ffffff" stroke="#90a4ae" stroke-width="2"/>
+              <path d="M18 52 L90 52 L90 128 C90 135, 84 138, 78 138 L30 138 C24 138, 18 135, 18 128 Z" fill="url(#bagGrad)"/>
+              <rect x="26" y="64" width="56" height="44" rx="5" fill="#ffffff" opacity="0.92"/>
+              <text x="54" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#b71c1c">350–450 ml</text>
+              <text x="54" y="99" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0d47a1">CPD-A • 4°C</text>
+              <text x="54" y="164" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#b71c1c">35 ദിവസം സൂക്ഷിക്കാം</text>
+            </g>
+
+            <!-- CENTER: ELIGIBILITY CARDS -->
+            <g transform="translate(174, 48)">
+              <rect x="0" y="0" width="276" height="174" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+              <text x="138" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">രക്തദാതാവിനുള്ള മാനദണ്ഡങ്ങൾ</text>
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.8" fill="#14202b">
+                <text x="16" y="48">✔ <tspan font-weight="700" fill="#1b5e20">പ്രായം:</tspan> 18 മുതൽ 60/65 വയസ്സ് വരെ</text>
+                <text x="16" y="72">✔ <tspan font-weight="700" fill="#1b5e20">ഭാരം:</tspan> 45–50 kg (NBTC മിനിമം 45 kg)</text>
+                <text x="16" y="96">✔ <tspan font-weight="700" fill="#1b5e20">ഹീമോഗ്ലോബിൻ:</tspan> ≥ 12.5 g/dL</text>
+                <text x="16" y="120">✔ <tspan font-weight="700" fill="#b71c1c">ഇടവേള:</tspan> പുരുഷൻ 3 മാസം | സ്ത്രീ 4 മാസം</text>
+              </g>
+              <rect x="14" y="134" width="248" height="28" rx="6" fill="#e8f5e9" stroke="#43a047"/>
+              <text x="138" y="152" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.8" font-weight="700" fill="#1b5e20">🧠 Trick: "പുരുഷൻ 3, സ്ത്രീ 4"</text>
+            </g>
+
+            <!-- RIGHT: ANTICOAGULANTS & DAYS -->
+            <g transform="translate(466, 48)">
+              <rect x="0" y="0" width="274" height="174" rx="12" fill="#ffffff" stroke="#90caf9" stroke-width="1.5"/>
+              <text x="137" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#0d47a1">കട്ടപിടിക്കാതിരിക്കാൻ &amp; ദിനങ്ങൾ</text>
+
+              <rect x="14" y="34" width="246" height="44" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="137" y="52" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#8d4e00">ശരീരത്തിൽ: ഹെപ്പാരിൻ (Body–Heparin)</text>
+              <text x="137" y="68" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#0d47a1">ബാങ്കിൽ: സോഡിയം സിട്രേറ്റ് (Bank–Citrate)</text>
+
+              <rect x="14" y="88" width="246" height="74" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="137" y="106" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#b71c1c">ലോക രക്തദാന ദിനം: ജൂൺ 14</text>
+              <text x="137" y="122" text-anchor="middle" font-size="9.2" fill="#4a5f72">(ലാൻഡ്‌സ്റ്റൈനർ ജന്മദിനം)</text>
+              <text x="137" y="140" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#1b5e20">ദേശീയ രക്തദാന ദിനം: ഒക്ടോബർ 1</text>
+              <text x="137" y="155" text-anchor="middle" font-size="9" fill="#4a5f72">പ്ലേറ്റ്‌ലെറ്റ് സൂക്ഷിപ്പ്: 20–24°C</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 6.1 – രക്തദാന മാനദണ്ഡങ്ങളും രക്തബാങ്ക് സംരക്ഷണ രീതികളും (ചാൾസ് റിച്ചാർഡ് ഡ്രൂ).</div>
+        </div>
       </div>
     </section>
 
@@ -548,6 +1256,88 @@
           <li><span class="stars">⭐⭐⭐⭐</span> <strong>ആന്റിബയോട്ടിക് പ്രവർത്തനം:</strong> ബാക്ടീരിയ രോഗങ്ങൾക്ക് മാത്രം ഫലപ്രദം; വൈറസ് രോഗങ്ങൾക്ക് (ജലദോഷം, ഫ്ലൂ, ഡെങ്കി, കോവിഡ്) ഫലപ്രദമല്ല.</li>
           <li><span class="stars">⭐⭐⭐</span> <strong>ആന്റിബയോട്ടിക് പ്രതിരോധം (Antibiotic Resistance):</strong> അമിതമായ ഉപയോഗം മൂലം ബാക്ടീരിയകൾ മരുന്നിനെ അതിജീവിക്കുന്നു — ആഗോള ആരോഗ്യ വെല്ലുവിളി.</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="പ്രഥമശുശ്രൂഷയും ആന്റിബയോട്ടിക്കും (First Aid ABCD/CPR &amp; Penicillin)">
+            <defs>
+              <linearGradient id="faBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f9fdf9"/>
+                <stop offset="100%" stop-color="#eef6f5"/>
+              </linearGradient>
+              <filter id="faSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#1a2a2a" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#faBg)" stroke="#b2dfdb" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#00695c">പ്രഥമശുശ്രൂഷ (First Aid) &amp; ആന്റിബയോട്ടിക് (Penicillin)</text>
+
+            <!-- LEFT: FIRST AID ABCD + CPR + EMERGENCIES -->
+            <g transform="translate(18, 44)">
+              <rect x="0" y="0" width="388" height="186" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.5"/>
+              <text x="194" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#c62828">പ്രഥമശുശ്രൂഷ – ABCD &amp; CPR (30:2)</text>
+
+              <!-- 4 ABCD Pills -->
+              <g transform="translate(14, 34)">
+                <rect x="0" y="0" width="84" height="46" rx="8" fill="#e3f2fd" stroke="#1976d2"/>
+                <text x="42" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">A</text>
+                <text x="42" y="36" text-anchor="middle" font-size="9.2" fill="#14202b">Airway</text>
+
+                <rect x="92" y="0" width="84" height="46" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+                <text x="134" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">B</text>
+                <text x="134" y="36" text-anchor="middle" font-size="9.2" fill="#14202b">Breathing</text>
+
+                <rect x="184" y="0" width="84" height="46" rx="8" fill="#fce4ec" stroke="#c62828"/>
+                <text x="226" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#b71c1c">C</text>
+                <text x="226" y="36" text-anchor="middle" font-size="9.2" fill="#14202b">Circulation</text>
+
+                <rect x="276" y="0" width="84" height="46" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+                <text x="318" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#b77900">D</text>
+                <text x="318" y="36" text-anchor="middle" font-size="9.2" fill="#14202b">Defibrillation</text>
+              </g>
+
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" fill="#14202b">
+                <text x="16" y="104">❤️ <tspan font-weight="700" fill="#b71c1c">CPR:</tspan> 30 നെഞ്ചമർത്തൽ + 2 ശ്വാസം (30:2)</text>
+                <text x="16" y="126">🔥 <tspan font-weight="700" fill="#e65100">തീപ്പൊള്ളൽ:</tspan> 10–20 മിനിറ്റ് തണുത്ത വെള്ളം (ഐസ് ✗)</text>
+                <text x="16" y="148">🐍 <tspan font-weight="700" fill="#1b5e20">പാമ്പുകടി:</tspan> മുറിവ് താഴ്ത്തിവയ്ക്കുക (ടൂർണിക്കേറ്റ് ✗, വലിച്ചെടുക്കൽ ✗)</text>
+                <text x="16" y="170">🐕 <tspan font-weight="700" fill="#0d47a1">നായ്ക്കടി:</tspan> 15 മിനിറ്റ് സോപ്പും വെള്ളവും ഉപയോഗിച്ച് കഴുകുക</text>
+              </g>
+            </g>
+
+            <!-- RIGHT: PENICILLIN & ANTIBIOTIC RULE -->
+            <g transform="translate(420, 44)">
+              <rect x="0" y="0" width="322" height="186" rx="12" fill="#ffffff" stroke="#81c784" stroke-width="1.5"/>
+              <text x="161" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">ആദ്യ ആന്റിബയോട്ടിക്: പെനിസിലിൻ (1928)</text>
+
+              <!-- Petri Dish showing Penicillium inhibition zone -->
+              <g transform="translate(18, 36)" filter="url(#faSh)">
+                <circle cx="46" cy="46" r="42" fill="#f1f8e9" stroke="#78909c" stroke-width="2.2"/>
+                <!-- Bacterial colonies around edge -->
+                <g fill="#ef9a9a" opacity="0.85">
+                  <circle cx="24" cy="24" r="4"/><circle cx="68" cy="22" r="4"/><circle cx="76" cy="46" r="4"/>
+                  <circle cx="68" cy="68" r="4"/><circle cx="46" cy="78" r="4"/><circle cx="22" cy="66" r="4"/>
+                  <circle cx="16" cy="46" r="4"/>
+                </g>
+                <!-- Clear inhibition halo -->
+                <circle cx="46" cy="46" r="22" fill="#ffffff" stroke="#66bb6a" stroke-width="1.2" stroke-dasharray="3,2"/>
+                <!-- Penicillium mold center -->
+                <circle cx="46" cy="46" r="10" fill="#2e7d32"/>
+                <text x="46" y="102" text-anchor="middle" font-size="8.8" font-weight="700" fill="#1b5e20">Penicillium notatum</text>
+              </g>
+
+              <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+                <text x="122" y="54" font-size="11" font-weight="700" fill="#1b5e20">അലക്സാണ്ടർ ഫ്ലെമിംഗ്</text>
+                <text x="122" y="72" font-size="10" fill="#4a5f72">ഫംഗസിൽ നിന്ന് കണ്ടെത്തി</text>
+                <rect x="122" y="84" width="186" height="34" rx="7" fill="#e8f5e9" stroke="#43a047"/>
+                <text x="215" y="105" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">✔ ബാക്ടീരിയ രോഗങ്ങൾക്ക് മാത്രം</text>
+
+                <rect x="122" y="126" width="186" height="44" rx="7" fill="#fce4ec" stroke="#c62828"/>
+                <text x="215" y="144" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">✗ വൈറസിന് ഫലപ്രദമല്ല</text>
+                <text x="215" y="160" text-anchor="middle" font-size="9" fill="#14202b">(ജലദോഷം, ഡെങ്കി, ഫ്ലൂ, കോവിഡ്)</text>
+              </g>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 9.1 – പ്രഥമശുശ്രൂഷാ നിയമങ്ങളും (ABCD, CPR 30:2) പെനിസിലിൻ ആന്റിബയോട്ടിക് തത്വവും.</div>
+        </div>
       </div>
     </section>
 
@@ -892,6 +1682,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -920,8 +1711,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. ജന്മസിദ്ധ പ്രതിരോധം</button>
             <button type="button" class="opt-btn" data-opt="D">D. പാസീവ് ഇമ്മ്യൂണിറ്റി</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) സജീവ പ്രതിരോധം</div>
-          <div class="explanation">Active immunity = ശരീരം സ്വയം ആന്റിബോഡി ഉണ്ടാക്കുന്നു (വാക്സിൻ, രോഗം). Passive = ആന്റിബോഡി തയ്യാറായി ലഭിക്കുന്നു (മുലപ്പാൽ, ആന്റിസീറം).</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) സജീവ പ്രതിരോധം</div>
+            <div class="explanation">Active immunity = ശരീരം സ്വയം ആന്റിബോഡി ഉണ്ടാക്കുന്നു (വാക്സിൻ, രോഗം). Passive = ആന്റിബോഡി തയ്യാറായി ലഭിക്കുന്നു (മുലപ്പാൽ, ആന്റിസീറം).</div>
           </div>
         </div>
 
@@ -934,8 +1726,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. IgA</button>
             <button type="button" class="opt-btn" data-opt="D">D. IgE</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) IgA</div>
-          <div class="explanation">IgA = മുലപ്പാൽ (കൊളസ്ട്രം), ഉമിനീർ, കണ്ണുനീർ. IgG = മറുപിള്ള കടക്കുന്ന ഏക ആന്റിബോഡി.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) IgA</div>
+            <div class="explanation">IgA = മുലപ്പാൽ (കൊളസ്ട്രം), ഉമിനീർ, കണ്ണുനീർ. IgG = മറുപിള്ള കടക്കുന്ന ഏക ആന്റിബോഡി.</div>
           </div>
         </div>
 
@@ -948,8 +1741,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. റോബർട്ട് കോച്ച്</button>
             <button type="button" class="opt-btn" data-opt="D">D. അലക്സാണ്ടർ ഫ്ലെമിംഗ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) എഡ്വേർഡ് ജെന്നർ</div>
-          <div class="explanation">1796-ൽ വസൂരി വാക്സിൻ (പശുവസൂരി ഉപയോഗിച്ച്). പാസ്ചർ = പേവിഷബാധ വാക്സിൻ (1885).</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) എഡ്വേർഡ് ജെന്നർ</div>
+            <div class="explanation">1796-ൽ വസൂരി വാക്സിൻ (പശുവസൂരി ഉപയോഗിച്ച്). പാസ്ചർ = പേവിഷബാധ വാക്സിൻ (1885).</div>
           </div>
         </div>
 
@@ -962,8 +1756,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. ലൂയി പാസ്ചർ</button>
             <button type="button" class="opt-btn" data-opt="D">D. എഡ്വേർഡ് ജെന്നർ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ആൽബർട്ട് സാബിൻ</div>
-          <div class="explanation">Salk = IPV (കുത്തിവെപ്പ്); Sabin = OPV (തുള്ളിമരുന്ന്). 🧠 Salk = Syringe, Sabin = Sip.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ആൽബർട്ട് സാബിൻ</div>
+            <div class="explanation">Salk = IPV (കുത്തിവെപ്പ്); Sabin = OPV (തുള്ളിമരുന്ന്). 🧠 Salk = Syringe, Sabin = Sip.</div>
           </div>
         </div>
 
@@ -976,8 +1771,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. A+ve</button>
             <button type="button" class="opt-btn" data-opt="D">D. B+ve</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) O-ve</div>
-          <div class="explanation">O-ve RBC-യിൽ ആന്റിജൻ ഇല്ല → എല്ലാ ഗ്രൂപ്പുകൾക്കും നൽകാം. AB+ve = സാർവത്രിക സ്വീകർത്താവ്.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) O-ve</div>
+            <div class="explanation">O-ve RBC-യിൽ ആന്റിജൻ ഇല്ല → എല്ലാ ഗ്രൂപ്പുകൾക്കും നൽകാം. AB+ve = സാർവത്രിക സ്വീകർത്താവ്.</div>
           </div>
         </div>
 
@@ -990,8 +1786,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. A-ve</button>
             <button type="button" class="opt-btn" data-opt="D">D. B-ve</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) AB+ve</div>
-          <div class="explanation">AB+ve പ്ലാസ്മയിൽ ആന്റിബോഡി ഇല്ല → എല്ലാ ഗ്രൂപ്പുകളിൽ നിന്നും സ്വീകരിക്കാം.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) AB+ve</div>
+            <div class="explanation">AB+ve പ്ലാസ്മയിൽ ആന്റിബോഡി ഇല്ല → എല്ലാ ഗ്രൂപ്പുകളിൽ നിന്നും സ്വീകരിക്കാം.</div>
           </div>
         </div>
 
@@ -1004,8 +1801,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. ലൂയി പാസ്ചർ</button>
             <button type="button" class="opt-btn" data-opt="D">D. അലക്സാണ്ടർ ഫ്ലെമിംഗ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (A) കാൾ ലാൻഡ്‌സ്റ്റൈനർ</div>
-          <div class="explanation">1900-ൽ A, B, O ഗ്രൂപ്പുകൾ; 1930-ൽ നൊബേൽ. AB ഗ്രൂപ്പ് = സ്റ്റർലി (1902).</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (A) കാൾ ലാൻഡ്‌സ്റ്റൈനർ</div>
+            <div class="explanation">1900-ൽ A, B, O ഗ്രൂപ്പുകൾ; 1930-ൽ നൊബേൽ. AB ഗ്രൂപ്പ് = സ്റ്റർലി (1902).</div>
           </div>
         </div>
 
@@ -1018,8 +1816,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. സാൽക്ക് &amp; സാബിൻ</button>
             <button type="button" class="opt-btn" data-opt="D">D. കോച്ച് &amp; ഫ്ലെമിംഗ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (A) ലാൻഡ്‌സ്റ്റൈനർ &amp; വീനർ</div>
-          <div class="explanation">1940-ൽ റീസസ് കുരങ്ങിൽ കണ്ടെത്തി. Rh ആന്റിജൻ ഉണ്ടെങ്കിൽ Rh+, ഇല്ലെങ്കിൽ Rh-.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (A) ലാൻഡ്‌സ്റ്റൈനർ &amp; വീനർ</div>
+            <div class="explanation">1940-ൽ റീസസ് കുരങ്ങിൽ കണ്ടെത്തി. Rh ആന്റിജൻ ഉണ്ടെങ്കിൽ Rh+, ഇല്ലെങ്കിൽ Rh-.</div>
           </div>
         </div>
 
@@ -1032,8 +1831,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. DPT</button>
             <button type="button" class="opt-btn" data-opt="D">D. MMR</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) Anti-D (RhoGAM)</div>
-          <div class="explanation">Rh- അമ്മയ്ക്ക് ആദ്യ പ്രസവശേഷം 72 മണിക്കൂറിനുള്ളിൽ Anti-D നൽകുന്നു; രണ്ടാമത്തെ Rh+ കുഞ്ഞിനെ സംരക്ഷിക്കാൻ.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) Anti-D (RhoGAM)</div>
+            <div class="explanation">Rh- അമ്മയ്ക്ക് ആദ്യ പ്രസവശേഷം 72 മണിക്കൂറിനുള്ളിൽ Anti-D നൽകുന്നു; രണ്ടാമത്തെ Rh+ കുഞ്ഞിനെ സംരക്ഷിക്കാൻ.</div>
           </div>
         </div>
 
@@ -1046,8 +1846,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. പൊട്ടാസ്യം</button>
             <button type="button" class="opt-btn" data-opt="D">D. കാൽസ്യം</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) സോഡിയം സിട്രേറ്റ്</div>
-          <div class="explanation">ബാങ്കിൽ സോഡിയം സിട്രേറ്റ് (CPD-A), 4°C. ശരീരത്തിൽ ഹെപ്പാരിൻ. 🧠 Body-ൽ Heparin, Bank-ൽ Citrate.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) സോഡിയം സിട്രേറ്റ്</div>
+            <div class="explanation">ബാങ്കിൽ സോഡിയം സിട്രേറ്റ് (CPD-A), 4°C. ശരീരത്തിൽ ഹെപ്പാരിൻ. 🧠 Body-ൽ Heparin, Bank-ൽ Citrate.</div>
           </div>
         </div>
 
@@ -1060,8 +1861,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. 4 / 5 മാസം</button>
             <button type="button" class="opt-btn" data-opt="D">D. 1 / 2 മാസം</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) 3 / 4 മാസം</div>
-          <div class="explanation">പുരുഷൻ 3 മാസം, സ്ത്രീ 4 മാസം. 🧠 "പുരുഷൻ 3, സ്ത്രീ 4".</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) 3 / 4 മാസം</div>
+            <div class="explanation">പുരുഷൻ 3 മാസം, സ്ത്രീ 4 മാസം. 🧠 "പുരുഷൻ 3, സ്ത്രീ 4".</div>
           </div>
         </div>
 
@@ -1074,8 +1876,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഷിക്ക് ടെസ്റ്റ്</button>
             <button type="button" class="opt-btn" data-opt="D">D. എലിസ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) വിഡാൽ ടെസ്റ്റ്</div>
-          <div class="explanation">Mantoux = TB; Schick = Diphtheria; ELISA = HIV.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) വിഡാൽ ടെസ്റ്റ്</div>
+            <div class="explanation">Mantoux = TB; Schick = Diphtheria; ELISA = HIV.</div>
           </div>
         </div>
 
@@ -1088,8 +1891,9 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഏപ്രിൽ 7</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഡിസംബർ 1</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ജൂൺ 14</div>
-          <div class="explanation">ലാൻഡ്‌സ്റ്റൈനർ ജന്മദിനം. ഒക്ടോബർ 1 = ദേശീയ സ്വമേധയാ രക്തദാന ദിനം; ഏപ്രിൽ 7 = ലോകാരോഗ്യ ദിനം; ഡിസംബർ 1 = ലോക എയ്ഡ്സ് ദിനം.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ജൂൺ 14</div>
+            <div class="explanation">ലാൻഡ്‌സ്റ്റൈനർ ജന്മദിനം. ഒക്ടോബർ 1 = ദേശീയ സ്വമേധയാ രക്തദാന ദിനം; ഏപ്രിൽ 7 = ലോകാരോഗ്യ ദിനം; ഡിസംബർ 1 = ലോക എയ്ഡ്സ് ദിനം.</div>
           </div>
         </div>
 
@@ -1104,7 +1908,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <table style="width: 100%; margin: 0 auto; text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(B)</td><td>6</td><td>(B)</td><td>11</td><td>(B)</td></tr>
@@ -1271,18 +2075,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1292,6 +2099,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1314,38 +2137,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHidden164health';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
 
   try {
     var savedTheme = localStorage.getItem('keralaTheme164health');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1354,17 +2212,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(nextTheme);
       try { localStorage.setItem('keralaTheme164health', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1377,36 +2236,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec11', 'sec12', 'sec14', 'sec18', 'sec19', 'sec21', 'sec22'];
+  var quizIds = ['sec16', 'sec17'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec16');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1414,6 +2335,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
@@ -1435,7 +2358,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1444,11 +2367,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -1473,7 +2407,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
   var quizPrefix = 'keralaBasicHealth164Q_';
 
@@ -1495,12 +2429,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -1535,7 +2472,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -1612,7 +2549,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 
