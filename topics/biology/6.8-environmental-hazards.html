@@ -93,9 +93,175 @@
     .chapter-header .label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; opacity: 0.85; margin-bottom: 8px; }
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.22);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.3);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px; border-radius: 10px; margin-bottom: 20px; border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
+      border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #a5d6a7;
     }
     .search-input { flex: 1; min-width: 200px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: var(--text); font-family: inherit; font-size: 14px; }
     .utility-btns { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -218,7 +384,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute { -webkit-print-color-adjust: exact; print-color-adjust: exact; background: #1b5e20 !important; color: #fff !important; }
@@ -231,6 +397,257 @@
     }
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f8faf8;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #37474f;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -282,12 +699,36 @@
       <div class="subtitle">Environmental Hazards &amp; Disasters | Kerala PSC Rank File – Complete Verified Notes</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: മിനമാത, ഭോപ്പാൽ, എൻഡോസൾഫാൻ, ഫ്ലൂറോസിസ്)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: മിനമാത, ഭോപ്പാൽ, എൻഡോസൾഫാൻ, ഫ്ലൂറോസിസ്)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -423,6 +864,91 @@
           <li><strong>വിപരീത അവസ്ഥ:</strong> <strong>മെങ്കെസ് രോഗം</strong> (ചെമ്പിന്റെ കുറവ്).</li>
           <li><span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>Wilson → "W" = Copper-ന്റെ നിറം... വിൽസൺ = ചെമ്പ് (Cu) + കെയ്സർ റിംഗ്.</strong></span></li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ഘനലോഹ മലിനീകരണവും മനുഷ്യ ശരീരത്തിലെ ലക്ഷ്യ അവയവങ്ങളും (Heavy Metals &amp; Target Organs)">
+            <defs>
+              <linearGradient id="hmBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafa"/>
+                <stop offset="100%" stop-color="#f3f8f5"/>
+              </linearGradient>
+              <linearGradient id="hmBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#efe3d8"/>
+                <stop offset="100%" stop-color="#dfc9b8"/>
+              </linearGradient>
+              <filter id="hmSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2.2" flood-color="#2c1414" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="312" rx="14" fill="url(#hmBg)" stroke="#ef9a9a" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#b71c1c">ഘനലോഹ രോഗങ്ങൾ – ശരീരത്തിൽ ബാധിക്കുന്ന ഭാഗങ്ങൾ (Target Organs)</text>
+
+            <!-- Central Human Silhouette -->
+            <g transform="translate(305, 42)" filter="url(#hmSh)">
+              <circle cx="75" cy="24" r="20" fill="url(#hmBody)" stroke="#bcaaa4" stroke-width="1.6"/>
+              <path d="M58 46 L92 46 C112 52, 122 68, 124 94 L126 154 L110 156 L106 104 L104 164 L112 248 L90 250 L79 178 L71 178 L60 250 L38 248 L46 164 L44 104 L40 156 L24 154 L26 94 C28 68, 38 52, 58 46 Z"
+                    fill="url(#hmBody)" stroke="#bcaaa4" stroke-width="1.6"/>
+              <!-- Organ Markers -->
+              <circle cx="75" cy="18" r="8" fill="#8e24aa" opacity="0.88"/> <!-- Brain (Hg) -->
+              <circle cx="75" cy="34" r="4.5" fill="#fbc02d"/> <!-- Teeth (F) -->
+              <circle cx="67" cy="94" r="9" fill="#1976d2" opacity="0.88"/> <!-- Blood/Heart (Nitrate/Pb) -->
+              <ellipse cx="84" cy="116" rx="11" ry="7" fill="#8b2e22" opacity="0.85"/> <!-- Liver (Cu) -->
+              <ellipse cx="64" cy="136" rx="6" ry="9" fill="#ef6c00" opacity="0.88"/> <!-- Kidney/Bone (Cd) -->
+              <circle cx="52" cy="242" r="7" fill="#212121"/> <!-- Foot (As) -->
+            </g>
+
+            <!-- LEFT SIDE CALLOUTS -->
+            <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Hg: Minamata -->
+              <polyline points="372,60 288,68 274,68" fill="none" stroke="#8e24aa" stroke-width="1.6"/>
+              <rect x="16" y="44" width="258" height="52" rx="8" fill="#f3e5f5" stroke="#8e24aa" stroke-width="1.4"/>
+              <text x="145" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6a1b9a">Hg (മെർക്കുറി) → മിനമാത (1956)</text>
+              <text x="145" y="81" text-anchor="middle" font-size="9.5" fill="#14202b">കേന്ദ്ര നാഡീവ്യവസ്ഥ • ജപ്പാൻ (ചിസോ)</text>
+
+              <!-- Nitrate + Pb -->
+              <polyline points="364,136 288,136 274,136" fill="none" stroke="#1976d2" stroke-width="1.6"/>
+              <rect x="16" y="106" width="258" height="62" rx="8" fill="#e3f2fd" stroke="#1976d2" stroke-width="1.4"/>
+              <text x="145" y="125" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0d47a1">നൈട്രേറ്റ് → ബ്ലൂ ബേബി (രക്തം Hb)</text>
+              <text x="145" y="142" text-anchor="middle" font-size="9.3" fill="#14202b">മെത്ഹീമോഗ്ലോബിൻ • &lt;6 മാസം • 45 mg/L</text>
+              <text x="145" y="158" text-anchor="middle" font-size="9.3" font-weight="700" fill="#37474f">Pb (ലെഡ്) → പ്ലംബിസം (വിളർച്ച, Lead line)</text>
+
+              <!-- Cd: Itai-Itai -->
+              <polyline points="363,178 288,206 274,206" fill="none" stroke="#ef6c00" stroke-width="1.6"/>
+              <rect x="16" y="178" width="258" height="52" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.4"/>
+              <text x="145" y="197" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e65100">Cd (കാഡ്മിയം) → ഇതായി-ഇതായി</text>
+              <text x="145" y="215" text-anchor="middle" font-size="9.5" fill="#14202b">അസ്ഥി ദ്രവിക്കൽ &amp; വൃക്ക • ജപ്പാൻ (ജിൻസു)</text>
+
+              <!-- As: Black Foot -->
+              <polyline points="350,284 288,272 274,272" fill="none" stroke="#212121" stroke-width="1.6"/>
+              <rect x="16" y="242" width="258" height="54" rx="8" fill="#eceff1" stroke="#455a64" stroke-width="1.4"/>
+              <text x="145" y="261" text-anchor="middle" font-size="11.5" font-weight="700" fill="#212121">As (ആഴ്സനിക്) → ബ്ലാക്ക് ഫൂട്ട്</text>
+              <text x="145" y="279" text-anchor="middle" font-size="9.5" fill="#14202b">ത്വക്ക്, കാൽ • തായ്‌വാൻ, പശ്ചിമ ബംഗാൾ</text>
+
+              <!-- RIGHT SIDE CALLOUTS -->
+              <!-- F: Fluorosis -->
+              <polyline points="384,76 472,76 486,76" fill="none" stroke="#f9a825" stroke-width="1.6"/>
+              <rect x="486" y="44" width="258" height="64" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+              <text x="615" y="63" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b77900">F (ഫ്ലൂറൈഡ്) → ഫ്ലൂറോസിസ്</text>
+              <text x="615" y="80" text-anchor="middle" font-size="9.5" fill="#14202b">പല്ലിൽ കറ • Knock-knee • &gt;1.5 ppm</text>
+              <text x="615" y="96" text-anchor="middle" font-size="9.3" font-weight="700" fill="#1b5e20">കേരളം: പാലക്കാട്, ആലപ്പുഴ • നൽഗൊണ്ട</text>
+
+              <!-- Cu: Wilson's -->
+              <polyline points="399,158 472,158 486,158" fill="none" stroke="#c62828" stroke-width="1.6"/>
+              <rect x="486" y="124" width="258" height="66" rx="8" fill="#fce4ec" stroke="#c62828" stroke-width="1.4"/>
+              <text x="615" y="143" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b71c1c">Cu (ചെമ്പ്) → വിൽസൺസ് (ജനിതകം)</text>
+              <text x="615" y="160" text-anchor="middle" font-size="9.5" fill="#14202b">കരൾ &amp; കണ്ണ് (കെയ്സർ-ഫ്ലീഷർ റിംഗ്)</text>
+              <text x="615" y="177" text-anchor="middle" font-size="9.3" fill="#4a5f72">വിപരീതം: മെങ്കെസ് രോഗം (Cu കുറവ്)</text>
+
+              <!-- Quick Summary Pill -->
+              <rect x="486" y="206" width="258" height="90" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.4"/>
+              <text x="615" y="226" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1b5e20">📌 PSC ഓർമ്മക്കുറിപ്പ്</text>
+              <text x="615" y="246" text-anchor="middle" font-size="9.6" fill="#14202b">• ലെഡ് പെട്രോൾ ഒഴിവാക്കി: 2000</text>
+              <text x="615" y="264" text-anchor="middle" font-size="9.6" fill="#14202b">• കൊടൈക്കനാൽ Hg ഫാക്ടറി: 2001</text>
+              <text x="615" y="282" text-anchor="middle" font-size="9.6" fill="#14202b">• BIS ഫ്ലൂറൈഡ് പരിധി: 1.0–1.5 ppm</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 4.1 – ഘനലോഹ മലിനീകരണ രോഗങ്ങളും അവ ബാധിക്കുന്ന മനുഷ്യ ശരീരഭാഗങ്ങളും.</div>
+        </div>
       </div>
     </section>
 
@@ -442,6 +968,64 @@
           <li><span class="stars">⭐⭐⭐</span> <strong>ഫാർമേഴ്സ് ലങ്:</strong> പൂപ്പൽ പിടിച്ച വൈക്കോൽ/ധാന്യം.</li>
           <li><span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"സിലി-ക്വാറി, ആസ്ബ-ഷീറ്റ്, ബിസി-ബട്ടൺ (cotton), ബഗാ-ബഗ്ഗി (കരിമ്പ്)".</strong></span></li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="തൊഴിൽജന്യ ശ്വാസകോശ രോഗങ്ങൾ (Occupational Lung Diseases)">
+            <defs>
+              <linearGradient id="olungBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f9fcfb"/>
+                <stop offset="100%" stop-color="#edf4f7"/>
+              </linearGradient>
+              <radialGradient id="ocLungG" cx="45%" cy="40%" r="65%">
+                <stop offset="0%" stop-color="#f8c8d0"/>
+                <stop offset="70%" stop-color="#d98896"/>
+                <stop offset="100%" stop-color="#a85060"/>
+              </radialGradient>
+              <filter id="ocSh" x="-8%" y="-8%" width="118%" height="120%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#2c1414" flood-opacity="0.16"/>
+              </filter>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#olungBg)" stroke="#b2dfdb" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#00695c">തൊഴിൽജന്യ ശ്വാസകോശ രോഗങ്ങൾ (Pneumoconiosis)</text>
+
+            <!-- Central Stylized Lungs -->
+            <g transform="translate(302, 54)" filter="url(#ocSh)">
+              <rect x="69" y="0" width="18" height="48" rx="6" fill="#e8eef2" stroke="#607d8b" stroke-width="1.5"/>
+              <path d="M68 42 C52 30, 26 46, 18 82 C10 116, 16 142, 30 146 C46 150, 62 140, 70 128 Z" fill="url(#ocLungG)" stroke="#8e3b4c" stroke-width="1.8"/>
+              <path d="M88 42 C104 30, 130 46, 138 82 C146 116, 140 142, 126 146 C110 150, 94 140, 86 128 Z" fill="url(#ocLungG)" stroke="#8e3b4c" stroke-width="1.8"/>
+              <path d="M78 46 L48 76 M48 76 L34 102 M78 46 L108 76 M108 76 L122 102" stroke="#fff5f7" stroke-width="2.4" stroke-linecap="round"/>
+            </g>
+
+            <!-- 3 LEFT CARDS -->
+            <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <rect x="18" y="46" width="268" height="54" rx="8" fill="#ffffff" stroke="#ef6c00" stroke-width="1.4"/>
+              <text x="152" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e65100">സിലിക്കോസിസ് ← സിലിക്ക (SiO₂)</text>
+              <text x="152" y="84" text-anchor="middle" font-size="9.5" fill="#4a5f72">ക്വാറി • ഖനി • ഗ്ലാസ് • സെറാമിക്</text>
+
+              <rect x="18" y="108" width="268" height="54" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="152" y="127" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b71c1c">ആസ്ബസ്റ്റോസിസ് ← ആസ്ബസ്റ്റോസ്</text>
+              <text x="152" y="146" text-anchor="middle" font-size="9.5" fill="#4a5f72">കാൻസർ: മെസോതെലിയോമ (പ്ലൂറ)</text>
+
+              <rect x="18" y="170" width="268" height="54" rx="8" fill="#ffffff" stroke="#455a64" stroke-width="1.4"/>
+              <text x="152" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#263238">ബ്ലാക്ക് ലങ് ← കൽക്കരി പൊടി</text>
+              <text x="152" y="208" text-anchor="middle" font-size="9.5" fill="#4a5f72">ശാസ്ത്രീയ നാമം: ആന്ത്രക്കോസിസ്</text>
+
+              <!-- 3 RIGHT CARDS -->
+              <rect x="474" y="46" width="268" height="54" rx="8" fill="#ffffff" stroke="#8d6e63" stroke-width="1.4"/>
+              <text x="608" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5d4037">ബിസിനോസിസ് ← പരുത്തി പൊടി</text>
+              <text x="608" y="84" text-anchor="middle" font-size="9.5" fill="#4a5f72">Brown Lung • തുണിമിൽ തൊഴിലാളികൾ</text>
+
+              <rect x="474" y="108" width="268" height="54" rx="8" fill="#ffffff" stroke="#2e7d32" stroke-width="1.4"/>
+              <text x="608" y="127" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">ബഗാസ്സോസിസ് ← കരിമ്പ് ചണ്ടി</text>
+              <text x="608" y="146" text-anchor="middle" font-size="9.5" fill="#4a5f72">പഞ്ചസാര/പേപ്പർ ഫാക്ടറികൾ</text>
+
+              <rect x="474" y="170" width="268" height="54" rx="8" fill="#ffffff" stroke="#f9a825" stroke-width="1.4"/>
+              <text x="608" y="189" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b77900">ഫാർമേഴ്സ് ലങ് ← പൂപ്പൽ വൈക്കോൽ</text>
+              <text x="608" y="208" text-anchor="middle" font-size="9.5" fill="#4a5f72">പൂപ്പൽ പിടിച്ച വൈക്കോൽ/ധാന്യം</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – തൊഴിൽജന്യ ശ്വാസകോശ രോഗങ്ങളും കാരണമാകുന്ന പൊടികളും.</div>
+        </div>
       </div>
     </section>
 
@@ -523,6 +1107,70 @@
           <li><strong>മലിനജലത്തിന്റെ ജൈവ സൂചകം:</strong> <strong>കോളിഫോം ബാക്ടീരിയ (E. coli)</strong>; ജൈവമാലിന്യം കൂടുതലുള്ള ജലത്തിൽ <strong>ട്യൂബിഫെക്സ് വിര</strong> കാണാം.</li>
           <li><span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>BOD = "Bad"</strong> — BOD കൂടിയാൽ ജലം Bad. BOD↑ → DO↓ (വിപരീതം).</span></li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="യൂട്രോഫിക്കേഷനും BOD vs DO ബന്ധവും (Eutrophication &amp; BOD vs DO)">
+            <defs>
+              <linearGradient id="euBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f7fbff"/>
+                <stop offset="100%" stop-color="#eef7f2"/>
+              </linearGradient>
+              <linearGradient id="cleanWater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#81d4fa"/>
+                <stop offset="100%" stop-color="#0288d1"/>
+              </linearGradient>
+              <linearGradient id="pollWater" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9ccc65"/>
+                <stop offset="45%" stop-color="#689f38"/>
+                <stop offset="100%" stop-color="#4e342e"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="262" rx="14" fill="url(#euBg)" stroke="#81d4fa" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#01579b">യൂട്രോഫിക്കേഷൻ (Eutrophication) &amp; BOD vs DO ബന്ധം</text>
+
+            <!-- LEFT: HEALTHY CLEAN LAKE -->
+            <g transform="translate(18, 44)">
+              <rect x="0" y="0" width="336" height="206" rx="12" fill="#ffffff" stroke="#4fc3f7" stroke-width="1.5"/>
+              <text x="168" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#0277bd">✔ ശുദ്ധജല തടാകം (ആരോഗ്യകരം)</text>
+              <rect x="14" y="34" width="308" height="96" rx="10" fill="url(#cleanWater)"/>
+              <!-- Sunlight beams penetrating -->
+              <polygon points="48,34 84,34 114,130 68,130" fill="#fff59d" opacity="0.28"/>
+              <polygon points="168,34 204,34 234,130 188,130" fill="#fff59d" opacity="0.28"/>
+              <!-- Happy fish silhouettes -->
+              <g fill="#fff8e1">
+                <ellipse cx="105" cy="82" rx="16" ry="7"/><polygon points="88,82 78,75 78,89"/>
+                <ellipse cx="220" cy="96" rx="15" ry="6.5"/><polygon points="204,96 195,90 195,102"/>
+              </g>
+              <text x="168" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">O₂ (DO) കൂടുതൽ • സൂര്യപ്രകാശം ഉള്ളിലെത്തും</text>
+
+              <rect x="14" y="142" width="308" height="52" rx="8" fill="#e8f5e9" stroke="#2e7d32"/>
+              <text x="168" y="161" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#1b5e20">BOD കുറവ് (&lt; 5 ppm) | DO കൂടുതൽ (&gt; 5 mg/L)</text>
+              <text x="168" y="181" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#14202b">ജലജീവികൾക്ക് സമൃദ്ധമായ ഓക്സിജൻ</text>
+            </g>
+
+            <!-- ARROW -->
+            <text x="380" y="132" text-anchor="middle" font-size="22" font-weight="700" fill="#c62828">➜</text>
+            <text x="380" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#b71c1c">നൈട്രേറ്റ്</text>
+            <text x="380" y="165" text-anchor="middle" font-size="9" font-weight="700" fill="#b71c1c">ഫോസ്ഫേറ്റ്</text>
+
+            <!-- RIGHT: EUTROPHIC ALGAL BLOOM LAKE -->
+            <g transform="translate(406, 44)">
+              <rect x="0" y="0" width="336" height="206" rx="12" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+              <text x="168" y="22" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="12.5" font-weight="700" fill="#b71c1c">❌ യൂട്രോഫിക്കേഷൻ (Algal Bloom)</text>
+              <rect x="14" y="34" width="308" height="96" rx="10" fill="url(#pollWater)"/>
+              <!-- Thick green algal mat blocking sunlight -->
+              <rect x="14" y="34" width="308" height="22" rx="6" fill="#33691e"/>
+              <text x="168" y="49" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10" font-weight="700" fill="#dcedc8">ആൽഗൽ ബ്ലൂം (സൂര്യപ്രകാശം തടയുന്നു)</text>
+              <text x="168" y="84" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="10.2" font-weight="700" fill="#fff">ബാക്ടീരിയ വിഘടനം → O₂ തീരുന്നു → മത്സ്യനാശം</text>
+              <text x="168" y="114" text-anchor="middle" font-size="9.5" fill="#ffe0b2">സൂചകങ്ങൾ: കോളിഫോം (E. coli) • ട്യൂബിഫെക്സ് വിര</text>
+
+              <rect x="14" y="142" width="308" height="52" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="168" y="161" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="11" font-weight="700" fill="#b71c1c">BOD ഉയരും ↑ (Bad!) ➜ DO താഴും ↓</text>
+              <text x="168" y="181" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="9.6" fill="#14202b">BOD അളവ്: 20°C-ൽ 5 ദിവസം (mg/L / ppm)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 9.1 – ശുദ്ധജല തടാകവും യൂട്രോഫിക്കേഷൻ സംഭവിച്ച തടാകവും (BOD↑ ➜ DO↓ വിപരീത ബന്ധം).</div>
+        </div>
       </div>
     </section>
 
@@ -570,6 +1218,73 @@
           <li><strong>ആസിഡ് മഴ:</strong> pH 5.6-ൽ താഴെ (SO₂, NOx); താജ്മഹൽ മാർബിളിനെ ബാധിക്കുന്നു ("മാർബിൾ കാൻസർ").</li>
           <li><strong>ലൈക്കനുകൾ = SO₂ സൂചകം.</strong> <span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>Lichen → "ലൈ-ക്കൻ" → SO₂ കൂടിയാൽ ലൈക്കൻ കാണില്ല.</strong></span></li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="വായു മലിനീകരണം – CO, ലണ്ടൻ vs ലോസ് ആഞ്ചലസ് സ്മോഗ്, ആസിഡ് മഴ, ലൈക്കൺ">
+            <defs>
+              <linearGradient id="apBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="100%" stop-color="#f2f4f7"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="237" rx="14" fill="url(#apBg)" stroke="#cfd8dc" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#37474f">വായു മലിനീകരണം – 4 പ്രധാന PSC ആശയങ്ങൾ</text>
+
+            <g transform="translate(16, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- 1. CO Silent Killer -->
+              <rect x="0" y="0" width="174" height="182" rx="12" fill="#ffffff" stroke="#ef9a9a" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="32" rx="12" fill="#ffebee"/>
+              <text x="87" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#b71c1c">1. കാർബൺ മോണോക്സൈഡ്</text>
+              <circle cx="87" cy="70" r="24" fill="#d32f2f"/>
+              <text x="87" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">CO</text>
+              <text x="87" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#b71c1c">Hb അടുപ്പം: 200–250x</text>
+              <text x="87" y="131" text-anchor="middle" font-size="9.4" fill="#14202b">കാർബോക്സി ഹീമോഗ്ലോബിൻ</text>
+              <text x="87" y="150" text-anchor="middle" font-size="9.8" font-weight="700" fill="#4a148c">'Silent Killer'</text>
+              <text x="87" y="168" text-anchor="middle" font-size="9" fill="#4a5f72">PVC കത്തിച്ചാൽ: ഡയോക്സിൻ</text>
+
+              <!-- 2. Classical vs Photochemical Smog -->
+              <rect x="185" y="0" width="174" height="182" rx="12" fill="#ffffff" stroke="#ffb74d" stroke-width="1.5"/>
+              <rect x="185" y="0" width="174" height="32" rx="12" fill="#fff3e0"/>
+              <text x="272" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#e65100">2. രണ്ടുതരം സ്മോഗ്</text>
+              <rect x="195" y="42" width="154" height="58" rx="7" fill="#eceff1" stroke="#607d8b"/>
+              <text x="272" y="60" text-anchor="middle" font-size="10" font-weight="700" fill="#263238">ക്ലാസിക്കൽ (ലണ്ടൻ)</text>
+              <text x="272" y="76" text-anchor="middle" font-size="9.5" fill="#14202b">SO₂ + പുക (തണുപ്പ്)</text>
+              <text x="272" y="92" text-anchor="middle" font-size="8.8" fill="#4a5f72">സൾഫർ സ്മോഗ്</text>
+
+              <rect x="195" y="108" width="154" height="64" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="272" y="126" text-anchor="middle" font-size="10" font-weight="700" fill="#e65100">ഫോട്ടോകെമിക്കൽ</text>
+              <text x="272" y="142" text-anchor="middle" font-size="9.3" fill="#14202b">(ലോസ് ആഞ്ചലസ്)</text>
+              <text x="272" y="159" text-anchor="middle" font-size="9" font-weight="700" fill="#b71c1c">NOx + HC + സൂര്യൻ → O₃, PAN</text>
+
+              <!-- 3. Acid Rain & Marble Cancer -->
+              <rect x="370" y="0" width="174" height="182" rx="12" fill="#ffffff" stroke="#81d4fa" stroke-width="1.5"/>
+              <rect x="370" y="0" width="174" height="32" rx="12" fill="#e1f5fe"/>
+              <text x="457" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#01579b">3. ആസിഡ് മഴ (pH &lt; 5.6)</text>
+              <!-- Cloud + Acid drops -->
+              <path d="M430 68 C422 68, 420 56, 430 54 C434 44, 454 42, 464 50 C476 48, 486 58, 480 68 Z" fill="#90a4ae"/>
+              <g stroke="#ef6c00" stroke-width="2" stroke-linecap="round">
+                <line x1="438" y1="74" x2="434" y2="86"/><line x1="454" y1="74" x2="450" y2="86"/><line x1="470" y1="74" x2="466" y2="86"/>
+              </g>
+              <text x="457" y="108" text-anchor="middle" font-size="10.2" font-weight="700" fill="#01579b">വാതകങ്ങൾ: SO₂, NOx</text>
+              <text x="457" y="126" text-anchor="middle" font-size="9.4" fill="#14202b">H₂SO₄, HNO₃ രൂപപ്പെടുന്നു</text>
+              <rect x="380" y="138" width="154" height="34" rx="7" fill="#fce4ec" stroke="#c62828"/>
+              <text x="457" y="159" text-anchor="middle" font-size="9.6" font-weight="700" fill="#b71c1c">താജ്മഹൽ: 'മാർബിൾ കാൻസർ'</text>
+
+              <!-- 4. Lichen SO2 Bio-indicator -->
+              <rect x="555" y="0" width="173" height="182" rx="12" fill="#ffffff" stroke="#81c784" stroke-width="1.5"/>
+              <rect x="555" y="0" width="173" height="32" rx="12" fill="#e8f5e9"/>
+              <text x="641" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">4. ലൈക്കൺ (SO₂ സൂചകം)</text>
+              <!-- Lichen crust on bark -->
+              <rect x="595" y="46" width="92" height="44" rx="8" fill="#8d6e63"/>
+              <path d="M608 62 C616 52, 634 54, 638 64 C648 54, 668 58, 672 70 C662 82, 620 82, 608 62 Z" fill="#a5d6a7" stroke="#2e7d32" stroke-width="1.4"/>
+              <text x="641" y="110" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">ആൽഗ + ഫംഗസ് (സഹജീവനം)</text>
+              <text x="641" y="128" text-anchor="middle" font-size="9.4" fill="#14202b">ശുദ്ധവായുവിൽ മാത്രം വളരും</text>
+              <rect x="565" y="138" width="153" height="34" rx="7" fill="#e8f5e9" stroke="#2e7d32"/>
+              <text x="641" y="159" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b5e20">SO₂ കൂടിയാൽ ലൈക്കൺ ഇല്ല!</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 11.1 – കാർബൺ മോണോക്സൈഡ്, ലണ്ടൻ vs ലോസ് ആഞ്ചലസ് സ്മോഗ്, ആസിഡ് മഴ, ലൈക്കൺ ജൈവസൂചകം.</div>
+        </div>
       </div>
     </section>
 
@@ -981,6 +1696,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1159,8 +1875,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. കൽക്കരി</button>
             <button type="button" class="opt-btn" data-opt="D">D. ആസ്ബസ്റ്റോസ്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) പരുത്തി</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) പരുത്തി</div>
             <div class="explanation">ബിസിനോസിസ് = പരുത്തി പൊടി (Brown Lung). സിലിക്കോസിസ് = സിലിക്ക; ബ്ലാക്ക് ലങ് = കൽക്കരി; ആസ്ബസ്റ്റോസിസ് = ആസ്ബസ്റ്റോസ്.</div>
           </div>
         </div>
@@ -1189,8 +1905,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. വയനാട്</button>
             <button type="button" class="opt-btn" data-opt="D">D. പാലക്കാട്</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) വയനാട്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) വയനാട്</div>
             <div class="explanation">2024 ജൂലൈ 30-ന് വയനാട് ജില്ലയിലെ മേപ്പാടി ഭാഗത്ത് മുണ്ടക്കൈ-ചൂരൽമല ഉരുൾപൊട്ടൽ ഉണ്ടായി.</div>
           </div>
         </div>
@@ -1206,7 +1922,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 600px; margin: 0 auto; text-align: center;">
+          <table style="width: 100%; margin: 0 auto; text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(B)</td><td>6</td><td>(B)</td><td>11</td><td>(B)</td></tr>
@@ -1291,18 +2007,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1312,6 +2031,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1334,38 +2069,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHidden166envhaz';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
 
   try {
     var savedTheme = localStorage.getItem('keralaTheme166envhaz');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1374,17 +2144,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(nextTheme);
       try { localStorage.setItem('keralaTheme166envhaz', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1397,36 +2168,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec15', 'sec16', 'sec18', 'sec22', 'sec23'];
+  var quizIds = ['sec20', 'sec21'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec20');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1434,6 +2267,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
@@ -1455,7 +2290,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1464,11 +2299,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -1493,7 +2339,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
   var quizPrefix = 'keralaEnvHazards166Q_';
 
@@ -1515,12 +2361,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -1555,7 +2404,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -1632,7 +2481,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 

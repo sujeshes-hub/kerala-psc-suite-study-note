@@ -151,12 +151,175 @@
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
 
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(74, 20, 140, 0.24);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(74, 20, 140, 0.34);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px;
-      border-radius: 10px; margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
       border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #cba6f7;
     }
     .search-input {
       flex: 1; min-width: 200px; padding: 8px 12px;
@@ -354,7 +517,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute {
@@ -371,6 +534,257 @@
 
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #faf8fc;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #37474f;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -421,12 +835,36 @@
       <div class="subtitle">Kerala PSC Complete Verified Notes | -ത്തം/ത്വം · വൃ/വർ · സന്ധി · അക്ഷരമാലാ ലിസ്റ്റ് · Smart Tricks · Interactive MCQs</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: മഹത്ത്വം, ഉദ്ഘാടനം, വൃത്തി)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: മഹത്ത്വം, ഉദ്ഘാടനം, വൃത്തി)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -579,12 +1017,12 @@
               <rect x="450" y="120" width="200" height="42" rx="21" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
               <text x="550" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#e65100">മൂലത്തിൽ 'ത്' ഉണ്ടോ?</text>
 
-              <line x1="550" y1="162" x2="550" y2="195" stroke="#6a1b9a" stroke-width="2"/>
-              <line x1="550" y1="195" x2="390" y2="195" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arr2)"/>
-              <text x="555" y="185" font-size="10" font-weight="700" fill="#2e7d32">ഉണ്ട്</text>
-
-              <line x1="550" y1="195" x2="710" y2="195" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arr2)"/>
-              <text x="630" y="185" font-size="10" font-weight="700" fill="#b83b2c">ഇല്ല</text>
+              <line x1="550" y1="162" x2="550" y2="188" stroke="#6a1b9a" stroke-width="2"/>
+              <line x1="350" y1="188" x2="560" y2="188" stroke="#6a1b9a" stroke-width="2"/>
+              <line x1="350" y1="188" x2="350" y2="211" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arr2)"/>
+              <line x1="560" y1="188" x2="560" y2="211" stroke="#6a1b9a" stroke-width="2" marker-end="url(#arr2)"/>
+              <text x="410" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#2e7d32">ഉണ്ട് ('ത്')</text>
+              <text x="598" y="182" text-anchor="middle" font-size="10" font-weight="700" fill="#b83b2c">ഇല്ല</text>
 
               <rect x="250" y="215" width="200" height="55" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
               <text x="350" y="240" text-anchor="middle" font-size="16" font-weight="700" fill="#4a148c">-ത്ത്വം</text>
@@ -720,6 +1158,54 @@
         <div class="memory">
           <span class="box-label">🧠 കാരണം</span>
           <p>'ആസ്വാദ്യം' = ആസ്വദിക്കത്തക്കത്. അതിൽ തന്നെ അർത്ഥം പൂർണ്ണമാണ്, അതിനാൽ '-കരം' അധികമാണ്.</p>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ഇരട്ട പ്രത്യയ നിരോധന നിയമം – -്യം vs -ത, -പരം, -കരം">
+            <defs>
+              <linearGradient id="dsBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdfaff"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="222" rx="14" fill="url(#dsBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">നിയമം 3: പുനരുക്തി (ഇരട്ട പ്രത്യയം) ഒഴിവാക്കാം</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Card 1: -yam + -ta -->
+              <rect x="0" y="0" width="234" height="166" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.5"/>
+              <rect x="0" y="0" width="234" height="32" rx="12" fill="#f3e5f5"/>
+              <text x="117" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#4a148c">1. '-്യം' + '-ത' ✗</text>
+              <text x="117" y="54" text-anchor="middle" font-size="10.5" fill="#2e7d32" font-weight="700">✓ ഐക്യം · ദൈന്യം · ജാള്യം</text>
+              <text x="117" y="74" text-anchor="middle" font-size="10.5" fill="#2e7d32" font-weight="700">✓ കാപട്യം · ഔദാര്യം · ഔന്നത്യം</text>
+              <text x="117" y="94" text-anchor="middle" font-size="10.5" fill="#2e7d32" font-weight="700">✓ ചാപല്യം · വൈവിധ്യം</text>
+              <rect x="14" y="108" width="206" height="46" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="117" y="126" text-anchor="middle" font-size="10" fill="#b71c1c" text-decoration="line-through">ഐക്യത · ദൈന്യത · ഔദാര്യത</text>
+              <text x="117" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#4a148c">🧠 '-്യ' ഉണ്ടോ? '-ത' വേണ്ട!</text>
+
+              <!-- Card 2: Sauharddam -->
+              <rect x="246" y="0" width="234" height="166" rx="12" fill="#ffffff" stroke="#a5d6a7" stroke-width="1.5"/>
+              <rect x="246" y="0" width="234" height="32" rx="12" fill="#e8f5e9"/>
+              <text x="363" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#1b5e20">2. സൗഹാർദ്ദം / സൗഹൃദം</text>
+              <text x="363" y="60" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e7d32">✓ സൗഹാർദ്ദം · സൗഹൃദം</text>
+              <text x="363" y="86" text-anchor="middle" font-size="11" fill="#c62828" text-decoration="line-through">✗ സൗഹാർദത · സൗഹൃദത</text>
+              <rect x="260" y="108" width="206" height="46" rx="8" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="363" y="127" text-anchor="middle" font-size="9.6" font-weight="700" fill="#8d4e00">ശ്രദ്ധ: 'ദീനത' (ദീനം + ത)</text>
+              <text x="363" y="144" text-anchor="middle" font-size="9.2" fill="#14202b">വേറെ വാക്കാണ് ('-്യ' ഇല്ല)</text>
+
+              <!-- Card 3: -param / -karam -->
+              <rect x="492" y="0" width="232" height="166" rx="12" fill="#ffffff" stroke="#90caf9" stroke-width="1.5"/>
+              <rect x="492" y="0" width="232" height="32" rx="12" fill="#e3f2fd"/>
+              <text x="608" y="21" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">3. '-പരം', '-കരം' ✗</text>
+              <text x="608" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e7d32">✓ സാമുദായികം</text>
+              <text x="608" y="72" text-anchor="middle" font-size="9.8" fill="#c62828" text-decoration="line-through">✗ സാമുദായികപരം</text>
+              <text x="608" y="94" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e7d32">✓ സാൻമാർഗികം · ആസ്വാദ്യം</text>
+              <rect x="506" y="108" width="204" height="46" rx="8" fill="#fce4ec" stroke="#c62828"/>
+              <text x="608" y="126" text-anchor="middle" font-size="9.8" fill="#b71c1c" text-decoration="line-through">✗ സാൻമാർഗികപരം · ആസ്വാദ്യകരം</text>
+              <text x="608" y="144" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0d47a1">മൂലത്തിൽ തന്നെ അർത്ഥം പൂർണ്ണം</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 4.1 – ഇരട്ട പ്രത്യയങ്ങൾ ഒഴിവാക്കേണ്ട PSC പ്രധാന വാക്കുകൾ.</div>
         </div>
       </div>
     </section>
@@ -965,6 +1451,57 @@
           <span class="box-label">⚠️ ആധ്യാത്മികം vs ആദ്ധ്യാത്മികം</span>
           <p>'ആധ്യാത്മികം' എന്നൊരു രൂപവും ചില പുസ്തകങ്ങളിലുണ്ട്. PSC ചോദ്യങ്ങളിൽ <strong>'ആദ്ധ്യാത്മികം'</strong> ആണ് സാധാരണ ശരിയുത്തരമായി കാണുന്നത്.</p>
         </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 215" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ആദിവൃദ്ധി തദ്ധിത രൂപങ്ങളും -ികം നിയമവും">
+            <defs>
+              <linearGradient id="avBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdfaff"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="207" rx="14" fill="url(#avBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">ആദിവൃദ്ധി (ആദ്യസ്വരം ദീർഘം) &amp; '-ികം' നിയമം</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- 5 Transformation Pills -->
+              <rect x="0" y="0" width="138" height="106" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="1.4"/>
+              <text x="69" y="24" text-anchor="middle" font-size="10.5" fill="#4a5f72">വ്യാകരണം</text>
+              <text x="69" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#6a1b9a">⬇</text>
+              <text x="69" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e7d32">വൈയാകരണൻ</text>
+              <text x="69" y="92" text-anchor="middle" font-size="9.5" fill="#c62828" text-decoration="line-through">വ്യാകരണൻ</text>
+
+              <rect x="147" y="0" width="138" height="106" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="1.4"/>
+              <text x="216" y="24" text-anchor="middle" font-size="10.5" fill="#4a5f72">ഏകകണ്ഠം</text>
+              <text x="216" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#6a1b9a">⬇</text>
+              <text x="216" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32">ഐകകണ്ഠ്യേന</text>
+              <text x="216" y="92" text-anchor="middle" font-size="9.5" fill="#c62828" text-decoration="line-through">ഏകകണ്ഠ്യേന</text>
+
+              <rect x="294" y="0" width="138" height="106" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="1.4"/>
+              <text x="363" y="24" text-anchor="middle" font-size="10.5" fill="#4a5f72">ഇഹ (ഇവിടെ)</text>
+              <text x="363" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#6a1b9a">⬇</text>
+              <text x="363" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e7d32">ഐഹികം</text>
+              <text x="363" y="92" text-anchor="middle" font-size="9.5" fill="#c62828" text-decoration="line-through">ഐഹീകം</text>
+
+              <rect x="441" y="0" width="138" height="106" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="1.4"/>
+              <text x="510" y="24" text-anchor="middle" font-size="10.5" fill="#4a5f72">വർഷം</text>
+              <text x="510" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#6a1b9a">⬇</text>
+              <text x="510" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e7d32">വാർഷികം</text>
+              <text x="510" y="92" text-anchor="middle" font-size="9.5" fill="#c62828" text-decoration="line-through">വാർഷീകം</text>
+
+              <rect x="588" y="0" width="136" height="106" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="1.4"/>
+              <text x="656" y="24" text-anchor="middle" font-size="10.5" fill="#4a5f72">അദ്ധ്യാത്മം</text>
+              <text x="656" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#6a1b9a">⬇</text>
+              <text x="656" y="70" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32">ആദ്ധ്യാത്മികം</text>
+              <text x="656" y="92" text-anchor="middle" font-size="9.5" fill="#c62828" text-decoration="line-through">ആദ്ധ്യാത്മീകം</text>
+
+              <!-- Golden Rule Strip -->
+              <rect x="0" y="118" width="724" height="36" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="1.4"/>
+              <text x="362" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a148c">⭐ സുവർണ്ണ നിയമം: ആദ്യസ്വരം ദീർഘം (അ→ആ, ഇ→ഐ), അവസാനം ഹ്രസ്വ '-ികം' (✗ -ീകം)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 7.1 – ആദിവൃദ്ധി തദ്ധിത രൂപങ്ങളും '-ികം' (ഹ്രസ്വം) നിയമവും.</div>
+        </div>
       </div>
     </section>
 
@@ -1045,6 +1582,54 @@
         <div class="memory">
           <span class="box-label">🧠 അർത്ഥ ജോഡി ഓർമ്മ</span>
           <p><strong>ധ = മുഖ്യം (ധ്യാനം)</strong> | <strong>ദ = നൽകൽ (ദാനം)</strong>. ഒരു അക്ഷരം മാറിയാൽ അർത്ഥം മാറും.</p>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ഒറ്റ അക്ഷരത്തിൽ അർത്ഥം മാറുന്ന പദജോഡികൾ">
+            <defs>
+              <linearGradient id="mpPbg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdfaff"/>
+                <stop offset="100%" stop-color="#f3eef8"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#mpPbg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">ഒറ്റ അക്ഷരം മാറിയാൽ അർത്ഥം മാറുന്ന ജോഡികൾ (PSC ട്രാപ്പ്)</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Row 1 -->
+              <rect x="0" y="0" width="234" height="86" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="1.4"/>
+              <text x="117" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#4a148c">പ്രധാനം vs പ്രദാനം</text>
+              <text x="117" y="48" text-anchor="middle" font-size="10.5" fill="#1b5e20" font-weight="700">ധ → മുഖ്യം (പ്രധാനം)</text>
+              <text x="117" y="70" text-anchor="middle" font-size="10.5" fill="#0d47a1" font-weight="700">ദ → നൽകൽ (ദാനം)</text>
+
+              <rect x="246" y="0" width="234" height="86" rx="10" fill="#ffffff" stroke="#00695c" stroke-width="1.4"/>
+              <text x="363" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#00695c">വാരിദം vs വാരിധി</text>
+              <text x="363" y="48" text-anchor="middle" font-size="10.5" fill="#0277bd" font-weight="700">-ദം → മേഘം (ജലം നൽകുന്നത്)</text>
+              <text x="363" y="70" text-anchor="middle" font-size="10.5" fill="#1b5e20" font-weight="700">-ധി → സമുദ്രം (ജലം ധരിക്കുന്നത്)</text>
+
+              <rect x="492" y="0" width="232" height="86" rx="10" fill="#ffffff" stroke="#ef6c00" stroke-width="1.4"/>
+              <text x="608" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#e65100">ഉദ്ദേശ്യം vs ഉദ്ദേശം</text>
+              <text x="608" y="48" text-anchor="middle" font-size="10.5" fill="#4a148c" font-weight="700">ഉദ്ദേശ്യം → ലക്ഷ്യം</text>
+              <text x="608" y="70" text-anchor="middle" font-size="10.5" fill="#e65100" font-weight="700">ഉദ്ദേശം → ഏകദേശം</text>
+
+              <!-- Row 2 -->
+              <rect x="0" y="98" width="234" height="86" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="117" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#b71c1c">ഘാതകൻ vs ഖാദകൻ</text>
+              <text x="117" y="146" text-anchor="middle" font-size="10.5" fill="#b71c1c" font-weight="700">ഘാതകൻ → കൊല്ലുന്നവൻ</text>
+              <text x="117" y="168" text-anchor="middle" font-size="10.5" fill="#2e7d32" font-weight="700">ഖാദകൻ → തിന്നുന്നവൻ</text>
+
+              <rect x="246" y="98" width="234" height="86" rx="10" fill="#ffffff" stroke="#1976d2" stroke-width="1.4"/>
+              <text x="363" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#0d47a1">ഉപഗ്രഹം vs ഉപഗൃഹം</text>
+              <text x="363" y="146" text-anchor="middle" font-size="10.5" fill="#0d47a1" font-weight="700">ഉപഗ്രഹം → Satellite</text>
+              <text x="363" y="168" text-anchor="middle" font-size="10.5" fill="#5d4037" font-weight="700">ഉപഗൃഹം → ചെറിയ വീട്</text>
+
+              <rect x="492" y="98" width="232" height="86" rx="10" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.4"/>
+              <text x="608" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="#4a148c">ജട vs ജഡം | അബ്ധി vs ശതാബ്ദി</text>
+              <text x="608" y="146" text-anchor="middle" font-size="10" fill="#14202b" font-weight="700">ജട = മുടി | ജഡം = ശരീരം</text>
+              <text x="608" y="168" text-anchor="middle" font-size="10" fill="#00695c" font-weight="700">അബ്ധി = സമുദ്രം | ശതാബ്ദി = 100 വർഷം</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 9.1 – അർത്ഥവ്യത്യാസമുള്ള PSC പ്രധാന പദജോഡികൾ.</div>
         </div>
       </div>
     </section>
@@ -1273,52 +1858,54 @@
       <div class="section-body">
         <h3>12.1 അഞ്ച് നിയമങ്ങളുടെ മാസ്റ്റർ മാപ്പ്</h3>
         <div class="viz-box">
-          <svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five rules of Padashuddhi master map">
-            <g font-family="Noto Sans Malayalam, sans-serif">
-              <text x="360" y="25" text-anchor="middle" font-size="14" font-weight="700" fill="#4a148c">പദശുദ്ധി – അഞ്ച് നിയമങ്ങൾ</text>
+          <svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five rules of Padashuddhi master map">
+            <g font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#4a148c">പദശുദ്ധി – അഞ്ച് നിയമങ്ങൾ (Master Map)</text>
 
-              <ellipse cx="360" cy="70" rx="100" ry="30" fill="#4a148c"/>
-              <text x="360" y="75" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">പദശുദ്ധി</text>
+              <ellipse cx="380" cy="70" rx="108" ry="28" fill="#4a148c"/>
+              <text x="380" y="75" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">പദശുദ്ധി (5 നിയമങ്ങൾ)</text>
 
-              <!-- Rule 1 -->
-              <line x1="260" y1="70" x2="120" y2="140" stroke="#6a1b9a" stroke-width="2"/>
-              <rect x="10" y="140" width="180" height="90" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
-              <text x="100" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#2e7d32">1. -ത്തം/ത്വം/ത്ത്വം</text>
-              <text x="100" y="182" text-anchor="middle" font-size="10" fill="#14202b">വിഡ്ഢിത്തം (തനിമല)</text>
-              <text x="100" y="198" text-anchor="middle" font-size="10" fill="#14202b">മനുഷ്യത്വം (സം.ത്✗)</text>
-              <text x="100" y="214" text-anchor="middle" font-size="10" fill="#14202b">മഹത്ത്വം (സം.ത്✓)</text>
+              <!-- Clean Connectors -->
+              <path d="M276 74 L125 130" stroke="#6a1b9a" stroke-width="2" fill="none"/>
+              <path d="M484 74 L635 130" stroke="#6a1b9a" stroke-width="2" fill="none"/>
+              <path d="M340 96 L138 242" stroke="#6a1b9a" stroke-width="2" fill="none"/>
+              <path d="M380 98 L380 242" stroke="#6a1b9a" stroke-width="2" fill="none"/>
+              <path d="M420 96 L622 242" stroke="#6a1b9a" stroke-width="2" fill="none"/>
 
-              <!-- Rule 2 -->
-              <line x1="330" y1="100" x2="220" y2="260" stroke="#6a1b9a" stroke-width="2"/>
-              <rect x="130" y="255" width="180" height="90" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="2"/>
-              <text x="220" y="277" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2c">2. വൃ (നാമം) vs വർ (ക്രിയ)</text>
-              <text x="220" y="297" text-anchor="middle" font-size="10" fill="#14202b">പ്രവൃത്തി (നാമം)</text>
-              <text x="220" y="313" text-anchor="middle" font-size="10" fill="#14202b">പ്രവർത്തിക്കുക (ക്രിയ)</text>
-              <text x="220" y="330" text-anchor="middle" font-size="10" fill="#b83b2c">സ്രഷ്ടാവ്, കവയിത്രി</text>
+              <!-- Rule 1 (Top Left) -->
+              <rect x="20" y="130" width="210" height="92" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
+              <text x="125" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#2e7d32">1. -ത്തം / -ത്വം / -ത്ത്വം</text>
+              <text x="125" y="172" text-anchor="middle" font-size="10.2" fill="#14202b">വിഡ്ഢിത്തം (തനിമലയാളം)</text>
+              <text x="125" y="190" text-anchor="middle" font-size="10.2" fill="#14202b">മനുഷ്യത്വം (സംസ്കൃതം 'ത്' ✗)</text>
+              <text x="125" y="208" text-anchor="middle" font-size="10.2" fill="#14202b">മഹത്ത്വം (സംസ്കൃതം 'ത്' ✓)</text>
 
-              <!-- Rule 3 -->
-              <line x1="360" y1="100" x2="360" y2="260" stroke="#6a1b9a" stroke-width="2"/>
-              <rect x="270" y="255" width="180" height="90" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
-              <text x="360" y="277" text-anchor="middle" font-size="12" font-weight="700" fill="#e65100">3. ഇരട്ട പ്രത്യയം</text>
-              <text x="360" y="297" text-anchor="middle" font-size="10" fill="#14202b">ഐക്യം (ഐക്യത ✗)</text>
-              <text x="360" y="313" text-anchor="middle" font-size="10" fill="#14202b">ദൈന്യം (ദൈന്യത ✗)</text>
-              <text x="360" y="330" text-anchor="middle" font-size="10" fill="#e65100">സൗഹാർദ്ദം, ഔദാര്യം</text>
+              <!-- Rule 5 (Top Right) -->
+              <rect x="530" y="130" width="210" height="92" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
+              <text x="635" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="#4a148c">5. സമാനാക്ഷരങ്ങൾ</text>
+              <text x="635" y="172" text-anchor="middle" font-size="10.2" fill="#14202b">ഐച്ഛികം (ച്ഛ) • നിശ്ചിതം (ശ്ച)</text>
+              <text x="635" y="190" text-anchor="middle" font-size="10.2" fill="#14202b">ഗൂഢം (ഢ) • ഗരുഡൻ (ഡ)</text>
+              <text x="635" y="208" text-anchor="middle" font-size="10.2" fill="#4a148c">തിക്താനുഭവം • അനുഷ്ഠാനം</text>
 
-              <!-- Rule 4 -->
-              <line x1="390" y1="100" x2="500" y2="260" stroke="#6a1b9a" stroke-width="2"/>
-              <rect x="410" y="255" width="180" height="90" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
-              <text x="500" y="277" text-anchor="middle" font-size="12" font-weight="700" fill="#1565c0">4. സന്ധി &amp; വിസർഗ്ഗം</text>
-              <text x="500" y="297" text-anchor="middle" font-size="10" fill="#14202b">ഉദ്ഘാടനം, ഉത്കണ്ഠ</text>
-              <text x="500" y="313" text-anchor="middle" font-size="10" fill="#14202b">മനഃപാഠം, സജ്ജനം</text>
-              <text x="500" y="330" text-anchor="middle" font-size="10" fill="#1565c0">സർവതോമുഖം</text>
+              <!-- Rule 2 (Bottom Left) -->
+              <rect x="20" y="244" width="224" height="96" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="2"/>
+              <text x="132" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#b83b2c">2. വൃ (നാമം) vs വർ (ക്രിയ)</text>
+              <text x="132" y="286" text-anchor="middle" font-size="10.2" fill="#14202b">പ്രവൃത്തി, നിവൃത്തി, ആവൃത്തി</text>
+              <text x="132" y="304" text-anchor="middle" font-size="10.2" fill="#14202b">പ്രവർത്തിക്കുക, ആവർത്തിക്കുക</text>
+              <text x="132" y="324" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b83b2c">സ്രഷ്ടാവ് • കവയിത്രി • ജനയിത്രി</text>
 
-              <!-- Rule 5 -->
-              <line x1="460" y1="70" x2="600" y2="140" stroke="#6a1b9a" stroke-width="2"/>
-              <rect x="530" y="140" width="180" height="90" rx="10" fill="#f3e5f5" stroke="#8e24aa" stroke-width="2"/>
-              <text x="620" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#4a148c">5. സമാനാക്ഷരങ്ങൾ</text>
-              <text x="620" y="182" text-anchor="middle" font-size="10" fill="#14202b">ഐച്ഛികം (ച്ഛ)</text>
-              <text x="620" y="198" text-anchor="middle" font-size="10" fill="#14202b">നിശ്ചിതം (ശ്ച)</text>
-              <text x="620" y="214" text-anchor="middle" font-size="10" fill="#4a148c">ഗൂഢം vs ഗരുഡൻ</text>
+              <!-- Rule 3 (Bottom Center) -->
+              <rect x="268" y="244" width="224" height="96" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
+              <text x="380" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#e65100">3. ഇരട്ട പ്രത്യയം പാടില്ല</text>
+              <text x="380" y="286" text-anchor="middle" font-size="10.2" fill="#14202b">ഐക്യം (ഐക്യത ✗)</text>
+              <text x="380" y="304" text-anchor="middle" font-size="10.2" fill="#14202b">ദൈന്യം (ദൈന്യത ✗)</text>
+              <text x="380" y="324" text-anchor="middle" font-size="10.2" font-weight="700" fill="#e65100">സൗഹാർദ്ദം • ഔദാര്യം • ആസ്വാദ്യം</text>
+
+              <!-- Rule 4 (Bottom Right) -->
+              <rect x="516" y="244" width="224" height="96" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
+              <text x="628" y="266" text-anchor="middle" font-size="12" font-weight="700" fill="#1565c0">4. സന്ധിയും വിസർഗ്ഗവും</text>
+              <text x="628" y="286" text-anchor="middle" font-size="10.2" fill="#14202b">ഉദ്ഘാടനം (ഘോഷം) • ഉത്കണ്ഠ (ഖരം)</text>
+              <text x="628" y="304" text-anchor="middle" font-size="10.2" fill="#14202b">മനഃപാഠം • അധഃപതനം • സജ്ജനം</text>
+              <text x="628" y="324" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1565c0">സർവതോമുഖം • പുനഃപരിശോധന</text>
             </g>
           </svg>
           <div class="viz-caption">ചിത്രം 12.1 – അഞ്ച് അടിസ്ഥാന നിയമങ്ങൾ ഒരു മാപ്പിൽ.</div>
@@ -1462,7 +2049,7 @@
 
         <h3>4. ചേരുംപടി</h3>
         <div style="overflow-x: auto;">
-          <table style="max-width: 500px;">
+          <table style="width: 100%;">
             <thead><tr><th>പട്ടിക I (അർത്ഥം)</th><th>പട്ടിക II (പദം)</th></tr></thead>
             <tbody>
               <tr><td>a. മേഘം</td><td>1. ശതാബ്ദി</td></tr>
@@ -1497,6 +2084,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1540,7 +2128,6 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഉൽഘാടനം</button>
             <button type="button" class="opt-btn" data-opt="D">D. ഉദ്ഖാടനം</button>
           </div>
-          <div class="answer-label" style="display:none;"></div>
           <div class="answer-block">
             <div class="answer-label">ശരിയുത്തരം: (B) ഉദ്ഘാടനം</div>
             <div class="explanation">ഉദ് + ഘാടനം ('ഘ' ഘോഷാക്ഷരം). 🧠 <em>ഘോഷം → ഉദ്.</em></div>
@@ -1813,7 +2400,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 640px; margin: 0 auto; text-align: center;">
+          <table style="width: 100%; margin: 0 auto; text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(B)</td><td>6</td><td>(B)</td><td>11</td><td>(B)</td><td>16</td><td>(C)</td></tr>
@@ -2087,18 +2674,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -2108,6 +2698,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -2130,38 +2736,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHiddenPadashuddhi142';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
 
   try {
     var savedTheme = localStorage.getItem('keralaThemePadashuddhi142');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -2170,17 +2811,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(nextTheme);
       try { localStorage.setItem('keralaThemePadashuddhi142', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -2193,36 +2835,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec13', 'sec14', 'sec18', 'sec19', 'sec20', 'sec21', 'sec22'];
+  var quizIds = ['sec15', 'sec16', 'sec17'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec16');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -2230,6 +2934,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
@@ -2251,7 +2957,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -2260,11 +2966,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -2289,7 +3006,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
   var quizPrefix = 'keralaPadashuddhi142Q_';
 
@@ -2311,12 +3028,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -2351,7 +3071,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -2428,7 +3148,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 
