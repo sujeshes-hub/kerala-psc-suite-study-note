@@ -151,12 +151,192 @@
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
 
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(74, 20, 140, 0.24);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(74, 20, 140, 0.34);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px;
-      border-radius: 10px; margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
       border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #cba6f7;
+    }
+
+    code {
+      font-family: inherit;
+      font-weight: 600;
+      background: rgba(106, 27, 154, 0.09);
+      color: var(--primary);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.95em;
+    }
+    .last-minute code {
+      background: rgba(255, 213, 79, 0.2);
+      color: #ffd54f;
+    }
+    [data-theme="dark"] code {
+      background: rgba(203, 166, 247, 0.14);
     }
     .search-input {
       flex: 1; min-width: 200px; padding: 8px 12px;
@@ -354,7 +534,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute {
@@ -371,6 +551,257 @@
 
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #faf8fc;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #37474f;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -421,12 +852,36 @@
       <div class="subtitle">KPSC Complete Verified Notes | പദനിർമ്മാണ സൂത്രവാക്യം · പ്രകൃതി · ജീവജാലങ്ങൾ · ശരീരം · ബന്ധങ്ങൾ · ദേവതകൾ · Smart Tricks · Interactive MCQs</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: അംബുജം, തരണി, കരി, ശശാങ്കൻ)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: അംബുജം, തരണി, കരി, ശശാങ്കൻ)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -441,8 +896,8 @@
         <div class="important">
           <span class="box-label">⭐ പ്രാധാന്യ സൂചകങ്ങൾ (KPSC അടിസ്ഥാനത്തിൽ)</span>
           <ul>
-            <li><span class="stars">⭐⭐⭐⭐⭐</span> <strong>അതിപ്രധാനം</strong> — ജല-പദ സൂത്രവാക്യം (`-ജം` = താമര, `-ദം` = മേഘം, `-ധി` = സമുദ്രം), സൂര്യൻ/ചന്ദ്രൻ/ഭൂമി പര്യായങ്ങൾ, ആന/സിംഹം/കുതിര/പാമ്പ്, ആശയക്കുഴപ്പ ജോഡികൾ (തരണി/തരുണി/ധരണി, അനിലൻ/അനലൻ)</li>
-            <li><span class="stars">⭐⭐⭐⭐</span> <strong>പ്രധാനം</strong> — പദഘടക ഡീകോഡർ (`-ഗം`, `-രുഹം`, `-കരൻ`, `-പതി`, `-അങ്കൻ`, ദ്വി-), നദി/അഗ്നി/കാറ്റ്/വണ്ട്/തലമുടി/രക്തം/സ്വർണ്ണം</li>
+            <li><span class="stars">⭐⭐⭐⭐⭐</span> <strong>അതിപ്രധാനം</strong> — ജല-പദ സൂത്രവാക്യം (<code>-ജം</code> = താമര, <code>-ദം</code> = മേഘം, <code>-ധി</code> = സമുദ്രം), സൂര്യൻ/ചന്ദ്രൻ/ഭൂമി പര്യായങ്ങൾ, ആന/സിംഹം/കുതിര/പാമ്പ്, ആശയക്കുഴപ്പ ജോഡികൾ (തരണി/തരുണി/ധരണി, അനിലൻ/അനലൻ)</li>
+            <li><span class="stars">⭐⭐⭐⭐</span> <strong>പ്രധാനം</strong> — പദഘടക ഡീകോഡർ (<code>-ഗം</code>, <code>-രുഹം</code>, <code>-കരൻ</code>, <code>-പതി</code>, <code>-അങ്കൻ</code>, ദ്വി-), നദി/അഗ്നി/കാറ്റ്/വണ്ട്/തലമുടി/രക്തം/സ്വർണ്ണം</li>
             <li><span class="stars">⭐⭐⭐</span> <strong>ശ്രദ്ധിക്കേണ്ടത്</strong> — നാനാർത്ഥ പദങ്ങൾ (നാഗം, ശിഖി, ദ്വിജം, ഹരി), ദേവതകൾ, ഭാവങ്ങൾ</li>
             <li><span class="stars">⭐⭐</span> <strong>അറിഞ്ഞാൽ മതി</strong> — അധിക വസ്തുതകൾ (കുളം, വഴി, യുദ്ധം, വില്ല്)</li>
             <li><span class="stars">⭐</span> <strong>ചരിത്ര വിവരം</strong> — തിരുത്തൽ രേഖ, ഉറവിട കുറിപ്പുകൾ</li>
@@ -451,9 +906,9 @@
         <div class="added-fact">
           <span class="box-label">➕ ചുരുക്കം (5 മാസ്റ്റർ കോഡുകൾ)</span>
           <ul>
-            <li><strong>`-ജം` = താമര:</strong> അംബുജം, വാരിജം, പങ്കജം, സരോജം</li>
-            <li><strong>`-ദം` = മേഘം:</strong> അംബുദം, വാരിദം, നീരദം, പയോദം</li>
-            <li><strong>`-ധി` = സമുദ്രം:</strong> അംബുധി, വാരിധി, ജലധി, പയോധി</li>
+            <li><strong><code>-ജം</code> = താമര:</strong> അംബുജം, വാരിജം, പങ്കജം, സരോജം</li>
+            <li><strong><code>-ദം</code> = മേഘം:</strong> അംബുദം, വാരിദം, നീരദം, പയോദം</li>
+            <li><strong><code>-ധി</code> = സമുദ്രം:</strong> അംബുധി, വാരിധി, ജലധി, പയോധി</li>
             <li><strong>തരണി = സൂര്യൻ, തരുണി = യുവതി, ധരണി = ഭൂമി</strong></li>
             <li><strong>അനിലൻ = കാറ്റ്, അനലൻ = അഗ്നി</strong></li>
             <li><strong>ദ്വിജം</strong> = പക്ഷി/പല്ല്/ബ്രാഹ്മണൻ · <strong>ദ്വിപം</strong> = ആന · <strong>ദ്വിരേഫം</strong> = വണ്ട്</li>
@@ -517,7 +972,7 @@
 
         <h3>ഇനി ഓരോ അറ്റഭാഗവും ചേർക്കാം</h3>
         <div class="important">
-          <span class="box-label">⭐ 1. `-ജം` (ജനിച്ചത്) → താമര</span>
+          <span class="box-label">⭐ 1. <code>-ജം</code> (ജനിച്ചത്) → താമര</span>
           <p>വെള്ളത്തിൽ ജനിക്കുന്നത് എന്താണ്? <strong>താമര!</strong></p>
           <ul>
             <li><code>അംബു + ജം</code> = <strong>അംബുജം</strong></li>
@@ -531,7 +986,7 @@
         </div>
 
         <div class="important">
-          <span class="box-label">⭐ 2. `-ദം` (നൽകുന്നത്) / `-ധരം` (ധരിക്കുന്നത്) → മേഘം</span>
+          <span class="box-label">⭐ 2. <code>-ദം</code> (നൽകുന്നത്) / <code>-ധരം</code> (ധരിക്കുന്നത്) → മേഘം</span>
           <p>വെള്ളം മഴയായി നൽകുന്നത് ആരാണ്? <strong>മേഘം!</strong></p>
           <ul>
             <li><strong>അംബുദം, ജലദം, വാരിദം, നീരദം, തോയദം, പയോദം</strong></li>
@@ -540,7 +995,7 @@
         </div>
 
         <div class="important">
-          <span class="box-label">⭐ 3. `-ധി` (സംഭരിക്കുന്ന ഇടം) → സമുദ്രം</span>
+          <span class="box-label">⭐ 3. <code>-ധി</code> (സംഭരിക്കുന്ന ഇടം) → സമുദ്രം</span>
           <p>വെള്ളമെല്ലാം സംഭരിച്ചു വെച്ചിരിക്കുന്നത് എവിടെ? <strong>സമുദ്രത്തിൽ!</strong></p>
           <ul>
             <li><strong>അംബുധി, ജലധി, വാരിധി, പയോധി, ഉദധി, അബ്ധി</strong></li>
@@ -559,7 +1014,7 @@
             <li>ഈ ഫോർമുല പദനിർമ്മാണം മനസ്സിലാക്കാനുള്ള സഹായം മാത്രമാണ്. ഭാഷയിൽ പ്രചാരത്തിലുള്ള പദങ്ങളേ പരീക്ഷയിൽ വരൂ.</li>
             <li><em>അംബുജം, വാരിജം, നീരജം, പങ്കജം, സരോജം</em> (താമര), <em>വാരിദം, അംബുദം, നീരദം, ജലദം, പയോദം</em> (മേഘം), <em>വാരിധി, അംബുധി, ജലധി, പയോധി, ഉദധി</em> (സമുദ്രം) — ഇവ ഉറപ്പുള്ളവ.</li>
             <li><em>തോയധി, നീരധി, പയോജം</em> പോലുള്ളവ അപൂർവ്വം. ഓപ്ഷനായി വന്നാൽ തിരിച്ചറിയാനുള്ള സൂചന മാത്രമായി ഉപയോഗിക്കുക.</li>
-            <li>`-ജം` എന്ന ഘടകത്തിന് "ജലത്തിൽ ജനിച്ചത്" എന്ന പൊതുഅർത്ഥമേ ഉള്ളൂ. അതിനാൽ <em>ജലജം, വാരിജം</em> എന്നിവ സന്ദർഭമനുസരിച്ച് ശംഖ്, മത്സ്യം എന്നിവയെയും കുറിക്കാം. പി.എസ്.സി ഓപ്ഷനിൽ സാധാരണ ഉത്തരം <strong>താമര</strong> തന്നെയാണ്.</li>
+            <li><code>-ജം</code> എന്ന ഘടകത്തിന് "ജലത്തിൽ ജനിച്ചത്" എന്ന പൊതുഅർത്ഥമേ ഉള്ളൂ. അതിനാൽ <em>ജലജം, വാരിജം</em> എന്നിവ സന്ദർഭമനുസരിച്ച് ശംഖ്, മത്സ്യം എന്നിവയെയും കുറിക്കാം. പി.എസ്.സി ഓപ്ഷനിൽ സാധാരണ ഉത്തരം <strong>താമര</strong> തന്നെയാണ്.</li>
           </ul>
         </div>
       </div>
@@ -805,6 +1260,46 @@
           <span class="box-label">⚠️ ശ്രദ്ധിക്കുക</span>
           <p><strong>അംബരം</strong> ആകാശത്തിന്റെയും <strong>വസ്ത്രത്തിന്റെയും</strong> പര്യായം (നാനാർത്ഥം). <strong>പുഷ്കരം</strong> ആകാശം, താമര, ജലം, പൊയ്ക, കുളം — ബഹുഅർത്ഥ പദം. ചോദ്യത്തിലെ സന്ദർഭം നോക്കുക.</p>
         </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="സൂര്യൻ vs ചന്ദ്രൻ – പര്യായ നിർമ്മാണ സൂത്രവാക്യം">
+            <defs>
+              <linearGradient id="smBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="100%" stop-color="#f3eef8"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="232" rx="14" fill="url(#smBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">സൂര്യൻ vs ചന്ദ്രൻ – ഒറ്റനോട്ട പര്യായ സൂത്രവാക്യം</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- SUN CARD -->
+              <rect x="0" y="0" width="354" height="176" rx="12" fill="#fff8e1" stroke="#f9a825" stroke-width="1.6"/>
+              <rect x="0" y="0" width="354" height="34" rx="12" fill="#ffecb3"/>
+              <text x="177" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#bf360c">☀️ സൂര്യൻ (പകൽ / പ്രഭ + കരൻ / പതി)</text>
+              <text x="177" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e65100">ദിന / ദിവാ / പ്രഭാ / അഹസ്സ് + കരൻ / ഈശൻ</text>
+              <rect x="14" y="68" width="326" height="44" rx="8" fill="#ffffff" stroke="#ffe082"/>
+              <text x="177" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14202b">ദിനകരൻ • ദിവാകരൻ • പ്രഭാകരൻ • ഭാസ്കരൻ</text>
+              <text x="177" y="103" text-anchor="middle" font-size="10" fill="#4a5f72">ദിനേശൻ • അഹർപ്പതി • പകലോൻ • കതിരവൻ</text>
+              <rect x="14" y="120" width="326" height="44" rx="8" fill="#fff3e0" stroke="#ffb74d"/>
+              <text x="177" y="138" text-anchor="middle" font-size="10.2" font-weight="700" fill="#bf360c">PSC ഹിറ്റ്: മാർത്താണ്ഡൻ • തരണി • മിഹിരൻ • അർക്കൻ</text>
+              <text x="177" y="155" text-anchor="middle" font-size="9.5" fill="#14202b">ആദിത്യൻ • രവി • ഭാനു • സവിതാവ് • പൂഷാവ്</text>
+
+              <!-- MOON CARD -->
+              <rect x="370" y="0" width="354" height="176" rx="12" fill="#ede7f6" stroke="#6a1b9a" stroke-width="1.6"/>
+              <rect x="370" y="0" width="354" height="34" rx="12" fill="#e1bee7"/>
+              <text x="547" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#4a148c">🌙 ചന്ദ്രൻ (രാത്രി / തണുപ്പ് / മുയൽ + കരൻ / അങ്കൻ)</text>
+              <text x="547" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a148c">നിശ / രജനി / ഹിമം / സുധ / ശശം + കരൻ / ധരൻ</text>
+              <rect x="384" y="68" width="326" height="44" rx="8" fill="#ffffff" stroke="#ce93d8"/>
+              <text x="547" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14202b">നിശാകരൻ • രജനീകരൻ • ഹിമകരൻ • സുധാകരൻ</text>
+              <text x="547" y="103" text-anchor="middle" font-size="10" fill="#4a5f72">ശശാങ്കൻ • ശശധരൻ • മൃഗാങ്കൻ • കലാനിധി</text>
+              <rect x="384" y="120" width="326" height="44" rx="8" fill="#f3e5f5" stroke="#ba68c8"/>
+              <text x="547" y="138" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4a148c">PSC ഹിറ്റ്: ശശി • ഇന്ദു • സോമൻ • വിധു • രാകേന്ദു</text>
+              <text x="547" y="155" text-anchor="middle" font-size="9.5" fill="#14202b">ഓഷധീശൻ • താരാപതി • ദ്വിജരാജൻ • ശീതാംശു</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 6.1 – സൂര്യൻ (പകൽ/പ്രഭ) vs ചന്ദ്രൻ (രാത്രി/തണുപ്പ്/മുയൽ) പര്യായ സൂത്രവാക്യം.</div>
+        </div>
       </div>
     </section>
 
@@ -892,6 +1387,66 @@
             <li><strong>ശിഖി:</strong> മയിൽ, അഗ്നി — രണ്ടും.</li>
           </ul>
         </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ജീവികളുടെ പര്യായ ട്രാപ്പുകളും നാനാർത്ഥ പദങ്ങളും">
+            <defs>
+              <linearGradient id="aplyBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdfaff"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="237" rx="14" fill="url(#aplyBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">ജീവികളുടെ പര്യായ ട്രാപ്പുകൾ &amp; PSC നാനാർത്ഥ കോഡുകൾ</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Left: 3 Sound-Alike Traps -->
+              <rect x="0" y="0" width="356" height="180" rx="12" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+              <rect x="0" y="0" width="356" height="32" rx="12" fill="#fce4ec"/>
+              <text x="178" y="21" text-anchor="middle" font-size="12.2" font-weight="700" fill="#b71c1c">⚠️ ശബ്ദസാമ്യ ട്രാപ്പുകൾ (തെറ്റിക്കരുത്!)</text>
+
+              <rect x="12" y="42" width="332" height="38" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="178" y="59" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4a148c">തുരഗം = കുതിര (വേഗം) | ഉരഗം = പാമ്പ് (നെഞ്ച്)</text>
+              <text x="178" y="74" text-anchor="middle" font-size="9" fill="#4a5f72">ഒരൊറ്റ അക്ഷരം (തു vs ഉ) — അർത്ഥം മാറും!</text>
+
+              <rect x="12" y="88" width="332" height="38" rx="7" fill="#e8f5e9" stroke="#43a047"/>
+              <text x="178" y="105" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5e20">കരി = ആന • കേസരി = സിംഹം • കപി/കീശൻ = കുരങ്ങ്</text>
+              <text x="178" y="120" text-anchor="middle" font-size="9" fill="#4a5f72">കരം (തുമ്പിക്കൈ) vs കേസരം (സട)</text>
+
+              <rect x="12" y="134" width="332" height="36" rx="7" fill="#e3f2fd" stroke="#1976d2"/>
+              <text x="178" y="151" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d47a1">പരഭൃത്ത് / പരഭൃതം = കുയിൽ (കാക്ക അല്ല!)</text>
+              <text x="178" y="164" text-anchor="middle" font-size="9" fill="#4a5f72">കാക്ക = വായസം, ബലിഭുക്ക്, ഏകാക്ഷൻ</text>
+
+              <!-- Right: Polysemy Matrix -->
+              <rect x="370" y="0" width="354" height="180" rx="12" fill="#ffffff" stroke="#8e24aa" stroke-width="1.5"/>
+              <rect x="370" y="0" width="354" height="32" rx="12" fill="#f3e5f5"/>
+              <text x="547" y="21" text-anchor="middle" font-size="12.2" font-weight="700" fill="#4a148c">🔀 നാനാർത്ഥ ജീവി പദങ്ങൾ (1 പദം = പല അർത്ഥം)</text>
+
+              <g font-size="10.2">
+                <rect x="382" y="42" width="160" height="38" rx="7" fill="#f3e5f5" stroke="#ce93d8"/>
+                <text x="462" y="58" text-anchor="middle" font-weight="700" fill="#4a148c">നാഗം</text>
+                <text x="462" y="73" text-anchor="middle" font-size="9.3" fill="#14202b">പാമ്പ് + ആന</text>
+
+                <rect x="552" y="42" width="160" height="38" rx="7" fill="#fff3e0" stroke="#ffb74d"/>
+                <text x="632" y="58" text-anchor="middle" font-weight="700" fill="#e65100">ശിഖി</text>
+                <text x="632" y="73" text-anchor="middle" font-size="9.3" fill="#14202b">മയിൽ + അഗ്നി</text>
+
+                <rect x="382" y="88" width="160" height="38" rx="7" fill="#e0f2f1" stroke="#4db6ac"/>
+                <text x="462" y="104" text-anchor="middle" font-weight="700" fill="#00695c">നീലകണ്ഠൻ</text>
+                <text x="462" y="119" text-anchor="middle" font-size="9.3" fill="#14202b">ശിവൻ + മയിൽ</text>
+
+                <rect x="552" y="88" width="160" height="38" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+                <text x="632" y="104" text-anchor="middle" font-weight="700" fill="#1b5e20">പ്ലവംഗം</text>
+                <text x="632" y="119" text-anchor="middle" font-size="9.3" fill="#14202b">കുരങ്ങ് + തവള</text>
+
+                <rect x="382" y="134" width="330" height="36" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+                <text x="547" y="150" text-anchor="middle" font-weight="700" fill="#8d4e00">ഹരി: സിംഹം • കുരങ്ങ് • വിഷ്ണു • കുതിര • സൂര്യൻ</text>
+                <text x="547" y="164" text-anchor="middle" font-size="9" fill="#4a5f72">പതംഗം: പക്ഷി • സൂര്യൻ • ശലഭം</text>
+              </g>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 8.1 – ജീവികളുടെ ശബ്ദസാമ്യ ട്രാപ്പുകളും PSC-യിൽ ആവർത്തിക്കുന്ന നാനാർത്ഥ പദങ്ങളും.</div>
+        </div>
       </div>
     </section>
 
@@ -928,6 +1483,58 @@
               <tr><td><strong>20. വാൾ</strong></td><td><strong>ഖഡ്ഗം, അസി, കൃപാണം, നിസ്ത്രിംശം, ചന്ദ്രഹാസം, കരവാൾ</strong></td></tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="കണ്ണ്, തലമുടി, രക്തം, സ്വർണ്ണം പര്യായ ക്ലസ്റ്ററുകളും അംബ- ചതുഷ്കവും">
+            <defs>
+              <linearGradient id="boBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fdfaff"/>
+                <stop offset="100%" stop-color="#f3eef8"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#boBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">ശരീരം &amp; വസ്തുക്കൾ – 4 PSC സൂപ്പർ ക്ലസ്റ്ററുകൾ + അംബ- ചതുഷ്കം</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <rect x="0" y="0" width="174" height="120" rx="10" fill="#ffffff" stroke="#1976d2" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="28" rx="10" fill="#e3f2fd"/>
+              <text x="87" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d47a1">👁️ കണ്ണ്</text>
+              <text x="87" y="48" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14202b">നയനം • നേത്രം • ലോചനം</text>
+              <text x="87" y="68" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">അക്ഷി • ചക്ഷുസ്സ്</text>
+              <text x="87" y="88" text-anchor="middle" font-size="10" fill="#14202b">ദൃക്ക് • മിഴി • അംബകം</text>
+              <text x="87" y="108" text-anchor="middle" font-size="8.8" fill="#4a5f72">അംബകം = കണ്ണ്!</text>
+
+              <rect x="184" y="0" width="174" height="120" rx="10" fill="#ffffff" stroke="#8e24aa" stroke-width="1.5"/>
+              <rect x="184" y="0" width="174" height="28" rx="10" fill="#f3e5f5"/>
+              <text x="271" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a148c">💇 തലമുടി (ചി-കു-അ-ക)</text>
+              <text x="271" y="48" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4a148c">ചികുരം • കുന്തളം</text>
+              <text x="271" y="68" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14202b">അളകം • കചം • കേശം</text>
+              <text x="271" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e20">ശിരോരുഹം • വേണി</text>
+              <text x="271" y="108" text-anchor="middle" font-size="8.8" fill="#4a5f72">ശിരസ്സിൽ മുളയ്ക്കുന്നത്</text>
+
+              <rect x="368" y="0" width="174" height="120" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+              <rect x="368" y="0" width="174" height="28" rx="10" fill="#fce4ec"/>
+              <text x="455" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b71c1c">🩸 രക്തം</text>
+              <text x="455" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b71c1c">രുധിരം • ശോണിതം</text>
+              <text x="455" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14202b">അസൃക്ക് • നിണം</text>
+              <text x="455" y="88" text-anchor="middle" font-size="10" fill="#14202b">ചോര • ക്ഷതജം</text>
+              <text x="455" y="108" text-anchor="middle" font-size="8.8" fill="#4a5f72">ക്ഷതം (മുറിവ്) + ജം</text>
+
+              <rect x="552" y="0" width="172" height="120" rx="10" fill="#ffffff" stroke="#f9a825" stroke-width="1.5"/>
+              <rect x="552" y="0" width="172" height="28" rx="10" fill="#fff8e1"/>
+              <text x="638" y="19" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8d4e00">🪙 സ്വർണ്ണം</text>
+              <text x="638" y="48" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8d4e00">കനകം • കാഞ്ചനം • ഹേമം</text>
+              <text x="638" y="68" text-anchor="middle" font-size="10.2" font-weight="700" fill="#14202b">ഹിരണ്യം • ചാമീകരം</text>
+              <text x="638" y="88" text-anchor="middle" font-size="9.8" fill="#14202b">ജാതരൂപം • കലധൗതം</text>
+              <text x="638" y="108" text-anchor="middle" font-size="8.8" fill="#4a5f72">തപനീയം • അഷ്ടാപദം</text>
+
+              <!-- Bottom Strip: Amba- quartet -->
+              <rect x="0" y="132" width="724" height="36" rx="8" fill="#4a148c"/>
+              <text x="362" y="155" text-anchor="middle" font-size="11.2" font-weight="700" fill="#ffffff">⭐ അംബ- ചതുഷ്കം (4 വേറെ അർത്ഥങ്ങൾ): അംബരം (ആകാശം/വസ്ത്രം) • അംബു (ജലം) • അംബ (അമ്മ) • അംബകം (കണ്ണ്)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 9.1 – കണ്ണ്, തലമുടി, രക്തം, സ്വർണ്ണം പര്യായ ക്ലസ്റ്ററുകളും 'അംബ-' ചതുഷ്കവും.</div>
         </div>
       </div>
     </section>
@@ -1019,22 +1626,22 @@
         </div>
 
         <ol>
-          <li><span class="stars">⭐⭐⭐⭐⭐</span> <strong>`തരണി` vs `തരുണി` vs `ധരണി`:</strong>
+          <li><span class="stars">⭐⭐⭐⭐⭐</span> <strong><code>തരണി</code> vs <code>തരുണി</code> vs <code>ധരണി</code>:</strong>
             <ul>
               <li><strong>തരണി</strong> = സൂര്യൻ (ഒപ്പം തോണി/വള്ളം).</li>
               <li><strong>തരുണി</strong> = യുവതി / സ്ത്രീ.</li>
               <li><strong>ധരണി</strong> = ഭൂമി.</li>
             </ul>
           </li>
-          <li><span class="stars">⭐⭐⭐⭐⭐</span> <strong>`അനിലൻ` vs `അനലൻ`:</strong> അനിലൻ = കാറ്റ്, അനലൻ = അഗ്നി.</li>
-          <li><span class="stars">⭐⭐⭐⭐</span> <strong>`കരി` vs `കേസരി` vs `കീശൻ / കപി`:</strong> കരി = ആന (കരം = തുമ്പിക്കൈ), കേസരി = സിംഹം (കേസരം = സട), കീശൻ / കപി = കുരങ്ങ്.</li>
-          <li><span class="stars">⭐⭐⭐⭐</span> <strong>`പരഭൃത്ത്` / `പരഭൃതം`:</strong> രണ്ടും കുയിൽ (മറ്റൊരു പക്ഷിയായ കാക്കയാൽ പോറ്റപ്പെടുന്നത്). കാക്കയുടെ പര്യായം അല്ല! (മുൻ കുറിപ്പിൽ ഇത് തെറ്റായി കൊടുത്തിരുന്നു.)</li>
-          <li><span class="stars">⭐⭐⭐⭐</span> <strong>`അളി` vs `ആലി`:</strong> അളി = വണ്ട്, ആലി = സഖി (തോഴി).</li>
-          <li><span class="stars">⭐⭐⭐⭐</span> <strong>`കളഭം` vs `കളകണ്ഠം` vs `കളത്രം`:</strong> കളഭം = ആനക്കുട്ടി (ഒപ്പം ചന്ദനക്കൂട്ട്). കളകണ്ഠം = കുയിൽ. കളത്രം = ഭാര്യ.</li>
-          <li><span class="stars">⭐⭐⭐</span> <strong>`അർക്കൻ` vs `അർക്കം`:</strong> അർക്കൻ = സൂര്യൻ; അർക്കം = സൂര്യൻ, ഒപ്പം എരിക്ക് (ചെടി).</li>
-          <li><span class="stars">⭐⭐⭐</span> <strong>`നീലകണ്ഠൻ`:</strong> ശിവൻ, മയിൽ (രണ്ടും).</li>
-          <li><span class="stars">⭐⭐⭐</span> <strong>`അബ്ദം` vs `അബ്ജം` vs `അബ്ധി`:</strong> അബ്ദം = മേഘം (ഒപ്പം വർഷം), അബ്ജം = താമര, അബ്ധി = സമുദ്രം.</li>
-          <li><span class="stars">⭐⭐⭐</span> <strong>`പയോധരം`:</strong> മേഘം; കൂടാതെ സ്തനം എന്നും അർത്ഥം (നാനാർത്ഥം).</li>
+          <li><span class="stars">⭐⭐⭐⭐⭐</span> <strong><code>അനിലൻ</code> vs <code>അനലൻ</code>:</strong> അനിലൻ = കാറ്റ്, അനലൻ = അഗ്നി.</li>
+          <li><span class="stars">⭐⭐⭐⭐</span> <strong><code>കരി</code> vs <code>കേസരി</code> vs <code>കീശൻ / കപി</code>:</strong> കരി = ആന (കരം = തുമ്പിക്കൈ), കേസരി = സിംഹം (കേസരം = സട), കീശൻ / കപി = കുരങ്ങ്.</li>
+          <li><span class="stars">⭐⭐⭐⭐</span> <strong><code>പരഭൃത്ത്</code> / <code>പരഭൃതം</code>:</strong> രണ്ടും കുയിൽ (മറ്റൊരു പക്ഷിയായ കാക്കയാൽ പോറ്റപ്പെടുന്നത്). കാക്കയുടെ പര്യായം അല്ല! (മുൻ കുറിപ്പിൽ ഇത് തെറ്റായി കൊടുത്തിരുന്നു.)</li>
+          <li><span class="stars">⭐⭐⭐⭐</span> <strong><code>അളി</code> vs <code>ആലി</code>:</strong> അളി = വണ്ട്, ആലി = സഖി (തോഴി).</li>
+          <li><span class="stars">⭐⭐⭐⭐</span> <strong><code>കളഭം</code> vs <code>കളകണ്ഠം</code> vs <code>കളത്രം</code>:</strong> കളഭം = ആനക്കുട്ടി (ഒപ്പം ചന്ദനക്കൂട്ട്). കളകണ്ഠം = കുയിൽ. കളത്രം = ഭാര്യ.</li>
+          <li><span class="stars">⭐⭐⭐</span> <strong><code>അർക്കൻ</code> vs <code>അർക്കം</code>:</strong> അർക്കൻ = സൂര്യൻ; അർക്കം = സൂര്യൻ, ഒപ്പം എരിക്ക് (ചെടി).</li>
+          <li><span class="stars">⭐⭐⭐</span> <strong><code>നീലകണ്ഠൻ</code>:</strong> ശിവൻ, മയിൽ (രണ്ടും).</li>
+          <li><span class="stars">⭐⭐⭐</span> <strong><code>അബ്ദം</code> vs <code>അബ്ജം</code> vs <code>അബ്ധി</code>:</strong> അബ്ദം = മേഘം (ഒപ്പം വർഷം), അബ്ജം = താമര, അബ്ധി = സമുദ്രം.</li>
+          <li><span class="stars">⭐⭐⭐</span> <strong><code>പയോധരം</code>:</strong> മേഘം; കൂടാതെ സ്തനം എന്നും അർത്ഥം (നാനാർത്ഥം).</li>
         </ol>
       </div>
     </section>
@@ -1232,7 +1839,7 @@
       <div class="section-body">
         <ul class="checklist">
           <li>ഒരേ അർത്ഥമുള്ള വ്യത്യസ്ത പദങ്ങളാണ് <strong>പര്യായപദങ്ങൾ</strong>. ഒരു പദത്തിന് പല അർത്ഥങ്ങൾ വരുന്നത് <strong>നാനാർത്ഥം</strong>.</li>
-          <li>ജലപര്യായ + <strong>`-ജം`</strong> = <strong>താമര</strong>; + <strong>`-ദം`</strong> = <strong>മേഘം</strong>; + <strong>`-ധി`</strong> = <strong>സമുദ്രം</strong>.</li>
+          <li>ജലപര്യായ + <strong><code>-ജം</code></strong> = <strong>താമര</strong>; + <strong><code>-ദം</code></strong> = <strong>മേഘം</strong>; + <strong><code>-ധി</code></strong> = <strong>സമുദ്രം</strong>.</li>
           <li><strong>തരണി</strong> = സൂര്യൻ (തോണി); <strong>തരുണി</strong> = യുവതി; <strong>ധരണി</strong> = ഭൂമി.</li>
           <li><strong>അനിലൻ</strong> = കാറ്റ്; <strong>അനലൻ</strong> = അഗ്നി.</li>
           <li><strong>ആന:</strong> കരി, കുംഭി, ദന്തി, മാതംഗം, ഇഭം, വാരണം, സിന്ധുരം, ദ്വിപം.</li>
@@ -1388,14 +1995,14 @@
         <div class="memory">
           <span class="box-label">🧠 10 മെമ്മറി ട്രിക്കുകൾ</span>
           <ol>
-            <li><strong>`ജം` = താമര, `ദം` = മേഘം, `ധി` = കടൽ:</strong> അറ്റത്ത് <strong>-ജം</strong> (*അംബുജം, വാരിജം, പങ്കജം*) → താമര. <strong>-ദം</strong> (*അംബുദം, വാരിദം, പയോദം*) → മേഘം. <strong>-ധി</strong> (*അംബുധി, വാരിധി, പയോധി*) → സമുദ്രം. <br><strong>ഓർമ്മവാക്യം:</strong> "<em>ജ</em>നിക്കുന്നത് താമര, <em>ദാ</em>നം ചെയ്യുന്നത് മേഘം, <em>ധ</em>രിക്കുന്നത് കടൽ."</li>
-            <li><strong>അനിലൻ vs അനലൻ:</strong> `അനിലൻ` എന്നതിലെ <strong>'നി'</strong> → കാറ്റ് വീശുമ്പോൾ <strong>ഇല</strong> ആടുന്നു → <strong>കാറ്റ്</strong>. `അനലൻ` → <strong>അഗ്നി</strong>.</li>
+            <li><strong><code>ജം</code> = താമര, <code>ദം</code> = മേഘം, <code>ധി</code> = കടൽ:</strong> അറ്റത്ത് <strong>-ജം</strong> (<em>അംബുജം, വാരിജം, പങ്കജം</em>) → താമര. <strong>-ദം</strong> (<em>അംബുദം, വാരിദം, പയോദം</em>) → മേഘം. <strong>-ധി</strong> (<em>അംബുധി, വാരിധി, പയോധി</em>) → സമുദ്രം. <br><strong>ഓർമ്മവാക്യം:</strong> "<em>ജ</em>നിക്കുന്നത് താമര, <em>ദാ</em>നം ചെയ്യുന്നത് മേഘം, <em>ധ</em>രിക്കുന്നത് കടൽ."</li>
+            <li><strong>അനിലൻ vs അനലൻ:</strong> <code>അനിലൻ</code> എന്നതിലെ <strong>'നി'</strong> → കാറ്റ് വീശുമ്പോൾ <strong>ഇല</strong> ആടുന്നു → <strong>കാറ്റ്</strong>. <code>അനലൻ</code> → <strong>അഗ്നി</strong>.</li>
             <li><strong>തരണി – തരുണി – ധരണി:</strong> <strong>ധര</strong>ണി (ധര = ഭൂമി) → ഭൂമി. ത<strong>രു</strong>ണി (തരുണി = യുവതി) → സ്ത്രീ. ത<strong>ര</strong>ണി (ര = രവി) → സൂര്യൻ.</li>
-            <li><strong>സഞ്ചാരത്തിന്റെ കോഡ് (`-ഗം`):</strong> <strong>ഉരഗം</strong> (ഉരസ്സ് = നെഞ്ച്) → പാമ്പ്; <strong>ഖഗം / വിഹഗം</strong> (ഖം = ആകാശം) → പക്ഷി; <strong>തുരഗം</strong> (വേഗം) → കുതിര.</li>
+            <li><strong>സഞ്ചാരത്തിന്റെ കോഡ് (<code>-ഗം</code>):</strong> <strong>ഉരഗം</strong> (ഉരസ്സ് = നെഞ്ച്) → പാമ്പ്; <strong>ഖഗം / വിഹഗം</strong> (ഖം = ആകാശം) → പക്ഷി; <strong>തുരഗം</strong> (വേഗം) → കുതിര.</li>
             <li><strong>ആന 5-കോഡ്:</strong> "<strong>ക</strong>രി, <strong>ദ</strong>ന്തി, <strong>കു</strong>ംഭി, <strong>ഇ</strong>ഭം, <strong>മാ</strong>തംഗം" → <strong>ക ദ കു ഇ മാ</strong>.</li>
             <li><strong>തലമുടി 4-കോഡ്:</strong> ചി-കു-അ-ക → <strong>ചി</strong>കുരം, <strong>കു</strong>ന്തളം, <strong>അ</strong>ളകം, <strong>ക</strong>ചം. കൂടെ <strong>ശിരോരുഹം</strong>.</li>
             <li><strong>ഇല്ലാത്ത കാൽ കോഡ്:</strong> <em>ഉരഗം, പന്നഗം, ഭുജംഗം</em> = കാലില്ലാതെ നീങ്ങുന്നത് → പാമ്പ്.</li>
-            <li><strong>രണ്ടിന്റെ കോഡ് (`ദ്വി`):</strong> ദ്വിജം (2 ജനനം), ദ്വിപം (2 തവണ കുടിക്കൽ), ദ്വിരദം (2 ദന്തം), ദ്വിരേഫം (2 'ര').</li>
+            <li><strong>രണ്ടിന്റെ കോഡ് (<code>ദ്വി</code>):</strong> ദ്വിജം (2 ജനനം), ദ്വിപം (2 തവണ കുടിക്കൽ), ദ്വിരദം (2 ദന്തം), ദ്വിരേഫം (2 'ര').</li>
             <li><strong>ശശാങ്കൻ vs മൃഗാങ്കൻ:</strong> ശശം = മുയൽ, മൃഗം = മാൻ. രണ്ടും ചന്ദ്രന്റെ പര്യായങ്ങൾ.</li>
             <li><strong>സൂര്യൻ-ചന്ദ്രൻ കോഡ്:</strong> പകലിനോട് (ദിന, ദിവാ, പ്രഭാ) കരൻ → സൂര്യൻ. രാത്രിയോട് (നിശാ, രജനീ) / തണുപ്പിനോട് (ഹിമ, ശീത) / അമൃതിനോട് (സുധാ) കരൻ → ചന്ദ്രൻ.</li>
           </ol>
@@ -1412,16 +2019,16 @@
       <div class="section-body">
         <div class="trap">
           <ol>
-            <li><strong>`പയോദം` vs `പയോധി`:</strong> `പയസ്സ്` = വെള്ളം. `-ദം` ചേർന്ന <strong>പയോദം</strong> = മേഘം; `-ധി` ചേർന്ന <strong>പയോധി</strong> = സമുദ്രം.</li>
-            <li><strong>`കരി`:</strong> പര്യായചോദ്യത്തിൽ `കരി` കണ്ടാൽ അത് <strong>ആന</strong> (കറുപ്പ് / കരിക്കട്ട അല്ല).</li>
-            <li><strong>`മൃഗം`, `മൃഗേന്ദ്രൻ`, `മൃഗാങ്കൻ`:</strong> <strong>മൃഗം</strong> = മാൻ (സംസ്കൃതത്തിൽ). <strong>മൃഗേന്ദ്രൻ</strong> = സിംഹം. <strong>മൃഗാങ്കൻ</strong> = ചന്ദ്രൻ.</li>
-            <li><strong>`ജലജം`:</strong> ജലത്തിൽ ജനിച്ചതെന്തും (താമര, മത്സ്യം, ശംഖ്). പി.എസ്.സി ഉത്തരം സാധാരണ <strong>താമര</strong>.</li>
-            <li><strong>`അർക്കം`:</strong> സൂര്യൻ, എരിക്ക് (ചെടി).</li>
-            <li><strong>`പയോധരം`, `അബ്ദം`:</strong> പയോധരം = മേഘം (സ്തനവും); അബ്ദം = മേഘം (വർഷവും).</li>
-            <li><strong>`പരഭൃത്ത്`:</strong> കാക്കയല്ല, <strong>കുയിലാണ്</strong>. (കാക്കയുടെ പര്യായങ്ങൾ: വായസം, ബലിഭുക്ക്, കരടം.)</li>
-            <li><strong>`നീലകണ്ഠൻ`, `ശിഖി`, `നാഗം`:</strong> ഓരോന്നിനും രണ്ടർത്ഥം; ചോദ്യത്തിന്റെ വിഷയം നോക്കുക.</li>
-            <li><strong>`അംബരം`, `അംബു`, `അംബ`, `അംബകം`:</strong> ആകാശം / ജലം / അമ്മ / കണ്ണ് — നാലും വേറെ.</li>
-            <li><strong>`തുരഗം` vs `ഉരഗം`:</strong> ഒരൊറ്റ അക്ഷരം — അർത്ഥം മാറുന്നു.</li>
+            <li><strong><code>പയോദം</code> vs <code>പയോധി</code>:</strong> <code>പയസ്സ്</code> = വെള്ളം. <code>-ദം</code> ചേർന്ന <strong>പയോദം</strong> = മേഘം; <code>-ധി</code> ചേർന്ന <strong>പയോധി</strong> = സമുദ്രം.</li>
+            <li><strong><code>കരി</code>:</strong> പര്യായചോദ്യത്തിൽ <code>കരി</code> കണ്ടാൽ അത് <strong>ആന</strong> (കറുപ്പ് / കരിക്കട്ട അല്ല).</li>
+            <li><strong><code>മൃഗം</code>, <code>മൃഗേന്ദ്രൻ</code>, <code>മൃഗാങ്കൻ</code>:</strong> <strong>മൃഗം</strong> = മാൻ (സംസ്കൃതത്തിൽ). <strong>മൃഗേന്ദ്രൻ</strong> = സിംഹം. <strong>മൃഗാങ്കൻ</strong> = ചന്ദ്രൻ.</li>
+            <li><strong><code>ജലജം</code>:</strong> ജലത്തിൽ ജനിച്ചതെന്തും (താമര, മത്സ്യം, ശംഖ്). പി.എസ്.സി ഉത്തരം സാധാരണ <strong>താമര</strong>.</li>
+            <li><strong><code>അർക്കം</code>:</strong> സൂര്യൻ, എരിക്ക് (ചെടി).</li>
+            <li><strong><code>പയോധരം</code>, <code>അബ്ദം</code>:</strong> പയോധരം = മേഘം (സ്തനവും); അബ്ദം = മേഘം (വർഷവും).</li>
+            <li><strong><code>പരഭൃത്ത്</code>:</strong> കാക്കയല്ല, <strong>കുയിലാണ്</strong>. (കാക്കയുടെ പര്യായങ്ങൾ: വായസം, ബലിഭുക്ക്, കരടം.)</li>
+            <li><strong><code>നീലകണ്ഠൻ</code>, <code>ശിഖി</code>, <code>നാഗം</code>:</strong> ഓരോന്നിനും രണ്ടർത്ഥം; ചോദ്യത്തിന്റെ വിഷയം നോക്കുക.</li>
+            <li><strong><code>അംബരം</code>, <code>അംബു</code>, <code>അംബ</code>, <code>അംബകം</code>:</strong> ആകാശം / ജലം / അമ്മ / കണ്ണ് — നാലും വേറെ.</li>
+            <li><strong><code>തുരഗം</code> vs <code>ഉരഗം</code>:</strong> ഒരൊറ്റ അക്ഷരം — അർത്ഥം മാറുന്നു.</li>
           </ol>
         </div>
       </div>
@@ -1445,16 +2052,16 @@
         <ol>
           <li>നെഗറ്റീവ് ചോദ്യം. "മേഘപര്യായം അല്ലാത്തത്" ആണ് വേണ്ടത്.</li>
           <li>(B) വാരി<strong>ദം</strong>, (C) പയോ<strong>ദം</strong> എന്നിവയുടെ അറ്റത്ത് <strong>-ദം</strong> → മേഘം. അതിനാൽ ഇവ പുറത്ത്.</li>
-          <li>(D) വാരി<strong>ജം</strong> → `-ജം` = താമര. ഇത് മേഘമല്ല.</li>
+          <li>(D) വാരി<strong>ജം</strong> → <code>-ജം</code> = താമര. ഇത് മേഘമല്ല.</li>
           <li><strong>ഉത്തരം: (D) വാരിജം</strong></li>
         </ol>
-        <div class="trap">⚠️ (A) ജീമൂതം ഘടക കോഡിൽ പെടുന്നില്ല (നേരിട്ട് പഠിക്കേണ്ടത്). ഒരൊറ്റ ഓപ്ഷനിൽ പോലും `-ജം/-ദം/-ധി` ഇല്ലെങ്കിൽ ഈ ട്രിക്ക് ഉപയോഗപ്പെടില്ല.</div>
+        <div class="trap">⚠️ (A) ജീമൂതം ഘടക കോഡിൽ പെടുന്നില്ല (നേരിട്ട് പഠിക്കേണ്ടത്). ഒരൊറ്റ ഓപ്ഷനിൽ പോലും <code>-ജം/-ദം/-ധി</code> ഇല്ലെങ്കിൽ ഈ ട്രിക്ക് ഉപയോഗപ്പെടില്ല.</div>
 
         <h3>ട്രിക്ക് 2: ഘടക കോഡ് (നേരിട്ടുള്ള ചോദ്യം)</h3>
         <p><strong>ചോദ്യം:</strong> 'സമുദ്രം' എന്നതിന്റെ പര്യായം?<br>
         (A) അംബുജം (B) അംബുദം (C) അംബുധി (D) അംബരം</p>
         <ul>
-          <li>`അംബു` എല്ലാ ഓപ്ഷനിലും ഉണ്ട്, അതുകൊണ്ട് അവസാന ഭാഗം നോക്കുക.</li>
+          <li><code>അംബു</code> എല്ലാ ഓപ്ഷനിലും ഉണ്ട്, അതുകൊണ്ട് അവസാന ഭാഗം നോക്കുക.</li>
           <li>(A) ജം = താമര ✗. (B) ദം = മേഘം ✗. (C) <strong>ധി = സമുദ്രം</strong> ✓. (D) അംബരം = ആകാശം ✗.</li>
           <li><strong>ഉത്തരം: (C) അംബുധി</strong></li>
         </ul>
@@ -1464,8 +2071,8 @@
         (A) ദന്തി (B) ദ്വിപം (C) ഉരഗം (D) വാരണം</p>
         <ul>
           <li>ആനയുടെ ഏറ്റവും സാധാരണ പര്യായങ്ങളായ <strong>കരി, ദന്തി</strong> അറിയാമെങ്കിൽ (A) പുറത്ത്.</li>
-          <li><strong>ദ്വിപം</strong> എന്നതിലെ `ദ്വി` ഓർത്താൽ (രണ്ടുതവണ കുടിക്കുന്നത്) അത് ആനയായി ഓർമ്മ വരും. (B) പുറത്ത്.</li>
-          <li><strong>ഉരഗം</strong> എന്നതിൽ `ഉര` = ഉരസ്സ് (നെഞ്ച്), നെഞ്ചു കൊണ്ട് ഇഴയുന്നത് → പാമ്പ്.</li>
+          <li><strong>ദ്വിപം</strong> എന്നതിലെ <code>ദ്വി</code> ഓർത്താൽ (രണ്ടുതവണ കുടിക്കുന്നത്) അത് ആനയായി ഓർമ്മ വരും. (B) പുറത്ത്.</li>
+          <li><strong>ഉരഗം</strong> എന്നതിൽ <code>ഉര</code> = ഉരസ്സ് (നെഞ്ച്), നെഞ്ചു കൊണ്ട് ഇഴയുന്നത് → പാമ്പ്.</li>
           <li><strong>ഉത്തരം: (C) ഉരഗം</strong></li>
         </ul>
 
@@ -1500,14 +2107,14 @@
         <h3>ട്രിക്ക് 6: Assertion–Reason</h3>
         <p><strong>ചോദ്യം:</strong><br>
         <strong>A:</strong> 'വാരിജം' സമുദ്രത്തിന്റെ പര്യായമാണ്.<br>
-        <strong>R:</strong> `-ജം` എന്നതിന് 'ജനിച്ചത്' എന്നാണ് അർത്ഥം.</p>
+        <strong>R:</strong> <code>-ജം</code> എന്നതിന് 'ജനിച്ചത്' എന്നാണ് അർത്ഥം.</p>
         <p>(A) A, R ശരി; R, A യുടെ വിശദീകരണം<br>
         (B) A, R ശരി; R വിശദീകരണമല്ല<br>
         (C) A ശരി, R തെറ്റ്<br>
         (D) A തെറ്റ്, R ശരി</p>
         <ul>
-          <li>R: `-ജം` = ജനിച്ചത്. <strong>ശരി.</strong></li>
-          <li>A: വാരിജം = വെള്ളത്തിൽ ജനിച്ചത് = താമര. സമുദ്രം (`-ധി`) അല്ല. <strong>തെറ്റ്.</strong></li>
+          <li>R: <code>-ജം</code> = ജനിച്ചത്. <strong>ശരി.</strong></li>
+          <li>A: വാരിജം = വെള്ളത്തിൽ ജനിച്ചത് = താമര. സമുദ്രം (<code>-ധി</code>) അല്ല. <strong>തെറ്റ്.</strong></li>
           <li><strong>ഉത്തരം: (D)</strong></li>
         </ul>
 
@@ -1524,8 +2131,8 @@
         <p><strong>ചോദ്യം:</strong> 'ധരണി' എന്നതിന്റെ അർത്ഥം?<br>
         (A) സൂര്യൻ (B) യുവതി (C) ഭൂമി (D) തോണി</p>
         <ul>
-          <li>`തരണി / തരുണി / ധരണി` എന്ന ത്രയം ഓർക്കുക. ഉറപ്പുള്ള ഒരു പദം: <strong>ധര = ഭൂമി</strong>.</li>
-          <li>`ധര` + `ണി` → <strong>ധരണി = ഭൂമി</strong>.</li>
+          <li><code>തരണി / തരുണി / ധരണി</code> എന്ന ത്രയം ഓർക്കുക. ഉറപ്പുള്ള ഒരു പദം: <strong>ധര = ഭൂമി</strong>.</li>
+          <li><code>ധര</code> + <code>ണി</code> → <strong>ധരണി = ഭൂമി</strong>.</li>
           <li><strong>ഉത്തരം: (C) ഭൂമി</strong></li>
         </ul>
 
@@ -1543,7 +2150,7 @@
         <p><strong>ചോദ്യം:</strong> 'ശിരോരുഹം' എന്ന പദം എന്തിനെ കുറിക്കുന്നു?<br>
         (A) തലമുടി (B) തൊപ്പി (C) തലച്ചോർ (D) കിരീടം</p>
         <ul>
-          <li>`ശിരസ്സ്` = തല. `-രുഹം` = മുളയ്ക്കുന്നത് (മഹീരുഹം = ഭൂമിയിൽ മുളയ്ക്കുന്നത് = വൃക്ഷം).</li>
+          <li><code>ശിരസ്സ്</code> = തല. <code>-രുഹം</code> = മുളയ്ക്കുന്നത് (മഹീരുഹം = ഭൂമിയിൽ മുളയ്ക്കുന്നത് = വൃക്ഷം).</li>
           <li>തലയിൽ മുളയ്ക്കുന്നത് → <strong>തലമുടി</strong>.</li>
           <li><strong>ഉത്തരം: (A) തലമുടി</strong></li>
         </ul>
@@ -1566,7 +2173,7 @@
         (A) മയിൽ, അഗ്നി (B) മയിൽ, കാറ്റ് (C) കുയിൽ, അഗ്നി (D) വണ്ട്, അഗ്നി</p>
         <ul>
           <li>ഉറപ്പുള്ള ഒരു അർത്ഥം: <strong>അഗ്നി</strong> (ശിഖ = ജ്വാല). (B) പുറത്ത്.</li>
-          <li>ശേഷിക്കുന്നത് (A), (C), (D). രണ്ടാമത്തെ അർത്ഥത്തിൽ: `ശിഖ` = പൂട / ശിഖണ്ഡം. പൂടയുള്ള പക്ഷി → <strong>മയിൽ</strong> (ശിഖണ്ഡി, ശിഖി).</li>
+          <li>ശേഷിക്കുന്നത് (A), (C), (D). രണ്ടാമത്തെ അർത്ഥത്തിൽ: <code>ശിഖ</code> = പൂട / ശിഖണ്ഡം. പൂടയുള്ള പക്ഷി → <strong>മയിൽ</strong> (ശിഖണ്ഡി, ശിഖി).</li>
           <li><strong>ഉത്തരം: (A) മയിൽ, അഗ്നി</strong></li>
         </ul>
 
@@ -1574,7 +2181,7 @@
         <p><strong>ചോദ്യം:</strong> 'നിമ്നഗ' എന്നതിന്റെ പര്യായം?<br>
         (A) നദി (B) നിധി (C) പർവ്വതം (D) വൃക്ഷം</p>
         <ul>
-          <li>`നിമ്ന` = താഴ്ന്ന സ്ഥലം, `ഗ` = പോകുന്നത്. താഴേക്ക് ഒഴുകുന്നത് → <strong>നദി</strong>.</li>
+          <li><code>നിമ്ന</code> = താഴ്ന്ന സ്ഥലം, <code>ഗ</code> = പോകുന്നത്. താഴേക്ക് ഒഴുകുന്നത് → <strong>നദി</strong>.</li>
           <li>പർവ്വതം ഉയരത്തിൽ നിൽക്കുന്നത്, വൃക്ഷം അനങ്ങാതെ നിൽക്കുന്നത്, അതിനാൽ (C), (D) പുറത്ത്.</li>
           <li><strong>ഉത്തരം: (A) നദി</strong></li>
         </ul>
@@ -1620,6 +2227,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1710,7 +2318,7 @@
           </div>
           <div class="answer-block">
             <div class="answer-label">ശരിയുത്തരം: (B) ബ്രഹ്മാവ്</div>
-            <div class="explanation">പത്മ (താമര) + ജൻ (ജനിച്ചവൻ) = താമരയിൽ ജനിച്ചവൻ = ബ്രഹ്മാവ്. 🧠 <em>`-ജൻ` = ജനിച്ചവൻ.</em></div>
+            <div class="explanation">പത്മ (താമര) + ജൻ (ജനിച്ചവൻ) = താമരയിൽ ജനിച്ചവൻ = ബ്രഹ്മാവ്. 🧠 <em><code>-ജൻ</code> = ജനിച്ചവൻ.</em></div>
           </div>
         </div>
 
@@ -1815,7 +2423,7 @@
           </div>
           <div class="answer-block">
             <div class="answer-label">ശരിയുത്തരം: (C) താമര</div>
-            <div class="explanation">വാരിജം (`-ജം`) = താമര. വാരിദം (`-ദം`) = മേഘം. വാരിധി (`-ധി`) = സമുദ്രം. 🧠 <em>ജം-ദം-ധി!</em></div>
+            <div class="explanation">വാരിജം (<code>-ജം</code>) = താമര. വാരിദം (<code>-ദം</code>) = മേഘം. വാരിധി (<code>-ധി</code>) = സമുദ്രം. 🧠 <em>ജം-ദം-ധി!</em></div>
           </div>
         </div>
 
@@ -1862,7 +2470,7 @@
 
         <h3>22.1 ഉത്തര സൂചിക</h3>
         <div style="overflow-x: auto;">
-          <table style="max-width: 640px; margin: 0 auto; text-align: center;">
+          <table style="width: 100%; margin: 0 auto; text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(B)</td><td>6</td><td>(B)</td><td>11</td><td>(B)</td></tr>
@@ -1879,16 +2487,16 @@
           <table>
             <thead><tr><th>#</th><th>ഘടകം</th><th>സൂത്രവാക്യം</th><th>ഉദാഹരണങ്ങൾ</th></tr></thead>
             <tbody>
-              <tr><td>1</td><td><strong>ജലപര്യായ + `-ജം`</strong></td><td>ജലത്തിൽ ജനിച്ചത് = <strong>താമര</strong></td><td>അംബുജം, വാരിജം, നീരജം, തോയജം, ജലജം, അബ്ജം</td></tr>
-              <tr><td>2</td><td><strong>ജലപര്യായ + `-ദം / -ധരം`</strong></td><td>വെള്ളം നൽകുന്നത് = <strong>മേഘം</strong></td><td>അംബുദം, വാരിദം, നീരദം, പയോദം, ജലധരം</td></tr>
-              <tr><td>3</td><td><strong>ജലപര്യായ + `-ധി / -നിധി`</strong></td><td>വെള്ളം സംഭരിക്കുന്നത് = <strong>സമുദ്രം</strong></td><td>അംബുധി, വാരിധി, ജലധി, പയോധി, ഉദധി</td></tr>
-              <tr><td>4</td><td><strong>പകൽ/പ്രഭ + `-കരൻ / -പതി`</strong></td><td><strong>സൂര്യൻ</strong></td><td>ദിവാകരൻ, ദിനകരൻ, പ്രഭാകരൻ, ഭാസ്കരൻ, അഹർപ്പതി</td></tr>
-              <tr><td>5</td><td><strong>രാത്രി/തണുപ്പ്/മുയൽ + `-കരൻ / -ധരൻ / -അങ്കൻ`</strong></td><td><strong>ചന്ദ്രൻ</strong></td><td>നിശാകരൻ, ഹിമകരൻ, സുധാകരൻ, ശശധരൻ, ശശാങ്കൻ</td></tr>
-              <tr><td>6</td><td><strong>ഭൂമി + `-ധരം / -ഭൃത്ത്`</strong></td><td><strong>പർവ്വതം</strong></td><td>ഭൂധരം, മഹീധരം, ധരാധരം, ക്ഷ്മാഭൃത്ത്</td></tr>
-              <tr><td>7</td><td><strong>ഭൂമി + `-പതി / -പാലൻ`</strong></td><td><strong>രാജാവ്</strong></td><td>ഭൂപതി, മഹീപതി, ക്ഷിതിപതി, ഭൂപാലൻ</td></tr>
-              <tr><td>8</td><td><strong>മധു + `-പൻ / -കരൻ`</strong></td><td><strong>വണ്ട്</strong></td><td>മധുപൻ, മധുകരൻ, മധുവ്രതൻ</td></tr>
-              <tr><td>9</td><td><strong>ഭൂമി / ശിരസ്സ് + `-രുഹം`</strong></td><td>മുളയ്ക്കുന്നത്</td><td>മഹീരുഹം (വൃക്ഷം), ശിരോരുഹം (തലമുടി)</td></tr>
-              <tr><td>10</td><td><strong>`-ഗം`</strong></td><td>സഞ്ചരിക്കുന്നത്</td><td>ഖഗം, ഉരഗം, തുരഗം</td></tr>
+              <tr><td>1</td><td><strong>ജലപര്യായ + <code>-ജം</code></strong></td><td>ജലത്തിൽ ജനിച്ചത് = <strong>താമര</strong></td><td>അംബുജം, വാരിജം, നീരജം, തോയജം, ജലജം, അബ്ജം</td></tr>
+              <tr><td>2</td><td><strong>ജലപര്യായ + <code>-ദം / -ധരം</code></strong></td><td>വെള്ളം നൽകുന്നത് = <strong>മേഘം</strong></td><td>അംബുദം, വാരിദം, നീരദം, പയോദം, ജലധരം</td></tr>
+              <tr><td>3</td><td><strong>ജലപര്യായ + <code>-ധി / -നിധി</code></strong></td><td>വെള്ളം സംഭരിക്കുന്നത് = <strong>സമുദ്രം</strong></td><td>അംബുധി, വാരിധി, ജലധി, പയോധി, ഉദധി</td></tr>
+              <tr><td>4</td><td><strong>പകൽ/പ്രഭ + <code>-കരൻ / -പതി</code></strong></td><td><strong>സൂര്യൻ</strong></td><td>ദിവാകരൻ, ദിനകരൻ, പ്രഭാകരൻ, ഭാസ്കരൻ, അഹർപ്പതി</td></tr>
+              <tr><td>5</td><td><strong>രാത്രി/തണുപ്പ്/മുയൽ + <code>-കരൻ / -ധരൻ / -അങ്കൻ</code></strong></td><td><strong>ചന്ദ്രൻ</strong></td><td>നിശാകരൻ, ഹിമകരൻ, സുധാകരൻ, ശശധരൻ, ശശാങ്കൻ</td></tr>
+              <tr><td>6</td><td><strong>ഭൂമി + <code>-ധരം / -ഭൃത്ത്</code></strong></td><td><strong>പർവ്വതം</strong></td><td>ഭൂധരം, മഹീധരം, ധരാധരം, ക്ഷ്മാഭൃത്ത്</td></tr>
+              <tr><td>7</td><td><strong>ഭൂമി + <code>-പതി / -പാലൻ</code></strong></td><td><strong>രാജാവ്</strong></td><td>ഭൂപതി, മഹീപതി, ക്ഷിതിപതി, ഭൂപാലൻ</td></tr>
+              <tr><td>8</td><td><strong>മധു + <code>-പൻ / -കരൻ</code></strong></td><td><strong>വണ്ട്</strong></td><td>മധുപൻ, മധുകരൻ, മധുവ്രതൻ</td></tr>
+              <tr><td>9</td><td><strong>ഭൂമി / ശിരസ്സ് + <code>-രുഹം</code></strong></td><td>മുളയ്ക്കുന്നത്</td><td>മഹീരുഹം (വൃക്ഷം), ശിരോരുഹം (തലമുടി)</td></tr>
+              <tr><td>10</td><td><strong><code>-ഗം</code></strong></td><td>സഞ്ചരിക്കുന്നത്</td><td>ഖഗം, ഉരഗം, തുരഗം</td></tr>
             </tbody>
           </table>
         </div>
@@ -1910,9 +2518,9 @@
             <li><strong>ആകാശം:</strong> ഗഗനം, വാനം, നഭസ്സ്, വ്യോമം, അംബരം, വിഹായസ്സ്, വിണ്ണ്, പുഷ്കരം.</li>
             <li><strong>കാറ്റ്:</strong> വായു, പവനൻ, മാരുതൻ, സമീരൻ, അനിലൻ, ഗന്ധവഹൻ, സദാഗതി, പ്രഭഞ്ജനൻ.</li>
             <li><strong>അഗ്നി:</strong> അനലൻ, പാവകൻ, വഹ്നി, ദഹനൻ, ഹുതാശനൻ, കൃശാനു, വൈശ്വാനരൻ, ശിഖി.</li>
-            <li><strong>താമര (`-ജം`):</strong> പങ്കജം, അംബുജം, വാരിജം, നീരജം, തോയജം, സരോജം, അബ്ജം, പത്മം, കമലം, നളിനം, അരവിന്ദം, രാജീവം.</li>
-            <li><strong>മേഘം (`-ദം`):</strong> അംബുദം, വാരിദം, നീരദം, തോയദം, ജലദം, പയോദം, അബ്ദം, ഘനം, ജീമൂതം, കാർമുകിൽ, വലാഹകം.</li>
-            <li><strong>സമുദ്രം (`-ധി`):</strong> അംബുധി, വാരിധി, ജലധി, പയോധി, ഉദധി, സാഗരം, സിന്ധു, അർണ്ണവം, രത്നാകരൻ, ആഴി.</li>
+            <li><strong>താമര (<code>-ജം</code>):</strong> പങ്കജം, അംബുജം, വാരിജം, നീരജം, തോയജം, സരോജം, അബ്ജം, പത്മം, കമലം, നളിനം, അരവിന്ദം, രാജീവം.</li>
+            <li><strong>മേഘം (<code>-ദം</code>):</strong> അംബുദം, വാരിദം, നീരദം, തോയദം, ജലദം, പയോദം, അബ്ദം, ഘനം, ജീമൂതം, കാർമുകിൽ, വലാഹകം.</li>
+            <li><strong>സമുദ്രം (<code>-ധി</code>):</strong> അംബുധി, വാരിധി, ജലധി, പയോധി, ഉദധി, സാഗരം, സിന്ധു, അർണ്ണവം, രത്നാകരൻ, ആഴി.</li>
             <li><strong>നദി:</strong> തടിനി, തരംഗിണി, സരിത്ത്, ആപഗ, നിമ്നഗ, സ്രോതസ്വിനി, കല്ലോലിനി, വാഹിനി.</li>
             <li><strong>ആന:</strong> കരി, കുംഭി, ദന്തി, ദന്താവളം, ഗജം, ഹസ്തി, മാതംഗം, വാരണം, സിന്ധുരം, ഇഭം, ദ്വിപം, വേഴം, കളഭം.</li>
             <li><strong>സിംഹം:</strong> കേസരി, മൃഗേന്ദ്രൻ, ഹരി, പഞ്ചാനനൻ, കണ്ഠീരവം, ശാർദ്ദൂലം | <strong>കുതിര:</strong> അശ്വം, തുരഗം, വാജി, ഹയം, ഘോടകം, സൈന്ധവം.</li>
@@ -1924,52 +2532,52 @@
 
         <h3>22.5 5-Minute Revision</h3>
         <div class="revision">
-          <p><strong>`-ജം / -ദം / -ധി` Master Key:</strong></p>
+          <p><strong><code>-ജം / -ദം / -ധി</code> Master Key:</strong></p>
           <ul>
-            <li>`-ജം` (അംബുജം, വാരിജം, പങ്കജം) = <strong>താമര</strong></li>
-            <li>`-ദം` (അംബുദം, വാരിദം, നീരദം, ജീമൂതം) = <strong>മേഘം</strong></li>
-            <li>`-ധി` (അംബുധി, വാരിധി, ജലധി, അർണ്ണവം) = <strong>സമുദ്രം</strong></li>
+            <li><code>-ജം</code> (അംബുജം, വാരിജം, പങ്കജം) = <strong>താമര</strong></li>
+            <li><code>-ദം</code> (അംബുദം, വാരിദം, നീരദം, ജീമൂതം) = <strong>മേഘം</strong></li>
+            <li><code>-ധി</code> (അംബുധി, വാരിധി, ജലധി, അർണ്ണവം) = <strong>സമുദ്രം</strong></li>
           </ul>
           <p><strong>Confusing Pairs Flash Check:</strong></p>
           <ul>
-            <li>`തരണി` = <strong>സൂര്യൻ</strong> | `തരുണി` = <strong>യുവതി</strong> | `ധരണി` = <strong>ഭൂമി</strong></li>
-            <li>`അനിലൻ` = <strong>കാറ്റ്</strong> | `അനലൻ` = <strong>അഗ്നി</strong></li>
-            <li>`തുരഗം / വാജി / ഹയം` = <strong>കുതിര</strong> | `ഉരഗം / പന്നഗം / ഭുജംഗം` = <strong>പാമ്പ്</strong></li>
-            <li>`തടിനി / തരംഗിണി / ആപഗ` = <strong>നദി</strong> | `തടിത്ത് / സൗദാമിനി` = <strong>മിന്നൽ</strong></li>
-            <li>`കരി / ദന്തി / മാതംഗം / ഇഭം` = <strong>ആന</strong> | `കേസരി / കണ്ഠീരവം / പഞ്ചാനനൻ` = <strong>സിംഹം</strong></li>
-            <li>`വായസം / ബലിഭുക്ക്` = <strong>കാക്ക</strong> | `പരഭൃതം / പരഭൃത്ത് / പികം / കളകണ്ഠം` = <strong>കുയിൽ</strong></li>
-            <li>`അളി / ഭൃംഗം / ഷട്പദം / ദ്വിരേഫം` = <strong>വണ്ട്</strong></li>
-            <li>`ചികുരം / കുന്തളം / അളകം` = <strong>തലമുടി</strong> | `ശോണിതം / അസൃക്ക് / രുധിരം` = <strong>രക്തം</strong> | `കാഞ്ചനം / ഹേമം` = <strong>സ്വർണ്ണം</strong></li>
+            <li><code>തരണി</code> = <strong>സൂര്യൻ</strong> | <code>തരുണി</code> = <strong>യുവതി</strong> | <code>ധരണി</code> = <strong>ഭൂമി</strong></li>
+            <li><code>അനിലൻ</code> = <strong>കാറ്റ്</strong> | <code>അനലൻ</code> = <strong>അഗ്നി</strong></li>
+            <li><code>തുരഗം / വാജി / ഹയം</code> = <strong>കുതിര</strong> | <code>ഉരഗം / പന്നഗം / ഭുജംഗം</code> = <strong>പാമ്പ്</strong></li>
+            <li><code>തടിനി / തരംഗിണി / ആപഗ</code> = <strong>നദി</strong> | <code>തടിത്ത് / സൗദാമിനി</code> = <strong>മിന്നൽ</strong></li>
+            <li><code>കരി / ദന്തി / മാതംഗം / ഇഭം</code> = <strong>ആന</strong> | <code>കേസരി / കണ്ഠീരവം / പഞ്ചാനനൻ</code> = <strong>സിംഹം</strong></li>
+            <li><code>വായസം / ബലിഭുക്ക്</code> = <strong>കാക്ക</strong> | <code>പരഭൃതം / പരഭൃത്ത് / പികം / കളകണ്ഠം</code> = <strong>കുയിൽ</strong></li>
+            <li><code>അളി / ഭൃംഗം / ഷട്പദം / ദ്വിരേഫം</code> = <strong>വണ്ട്</strong></li>
+            <li><code>ചികുരം / കുന്തളം / അളകം</code> = <strong>തലമുടി</strong> | <code>ശോണിതം / അസൃക്ക് / രുധിരം</code> = <strong>രക്തം</strong> | <code>കാഞ്ചനം / ഹേമം</code> = <strong>സ്വർണ്ണം</strong></li>
           </ul>
           <p><strong>നാനാർത്ഥ ഫ്ലാഷ്:</strong> നാഗം (പാമ്പ്/ആന) · ശിഖി (മയിൽ/അഗ്നി) · ദ്വിജം (പക്ഷി/പല്ല്/ബ്രാഹ്മണൻ) · നീലകണ്ഠൻ (ശിവൻ/മയിൽ) · അർക്കം (സൂര്യൻ/എരിക്ക്) · പതംഗം (പക്ഷി/സൂര്യൻ/ശലഭം) · അബ്ദം (മേഘം/വർഷം).</p>
-          <p><strong>ഘടക ഫ്ലാഷ്:</strong> `-ജം` ജനിച്ചത് · `-ദം` നൽകുന്നത് · `-ധി` സംഭരിക്കുന്നത് · `-ഗം` സഞ്ചരിക്കുന്നത് · `-രുഹം` മുളയ്ക്കുന്നത് · `-ധരം` ധരിക്കുന്നത്.</p>
+          <p><strong>ഘടക ഫ്ലാഷ്:</strong> <code>-ജം</code> ജനിച്ചത് · <code>-ദം</code> നൽകുന്നത് · <code>-ധി</code> സംഭരിക്കുന്നത് · <code>-ഗം</code> സഞ്ചരിക്കുന്നത് · <code>-രുഹം</code> മുളയ്ക്കുന്നത് · <code>-ധരം</code> ധരിക്കുന്നത്.</p>
         </div>
 
         <h3>22.6 തിരുത്തൽ രേഖ (Corrections Log)</h3>
         <div class="correction">
           <ol>
-            <li><strong>കാക്ക / കുയിൽ:</strong> `പരഭൃത്ത്` = കാക്ക (തെറ്റ്) → <strong>കുയിൽ</strong> (ശരി). പരഭൃത്ത് / പരഭൃതം രണ്ടും "അന്യനാൽ പോറ്റപ്പെടുന്നവൻ" = കുയിൽ.</li>
-            <li><strong>മാൻ:</strong> `എണ്ണം` → <strong>ഏണം</strong> (അക്ഷരത്തെറ്റ്). `പ്ലവംഗം` മാനിന്റെ പട്ടികയിൽ നിന്ന് നീക്കി (പ്ലവംഗം = കുരങ്ങ്, തവള).</li>
-            <li><strong>ചന്ദ്രൻ:</strong> `ചന്ദ്രമാവ്`, `താരം` നീക്കി (താരം = നക്ഷത്രം; ചന്ദ്രമാവ് ഉറപ്പില്ല).</li>
-            <li><strong>കുതിര:</strong> `കുങ്കുമം`, `പരീതാനം` നീക്കി (ഉറപ്പില്ല).</li>
-            <li><strong>ആന:</strong> `അനവദ്യം` നീക്കി (ഉറപ്പില്ല).</li>
-            <li><strong>അരയന്നം:</strong> `ചക്രാംഗം` നീക്കി (ചക്രവാകപ്പക്ഷി).</li>
-            <li><strong>സുഹൃത്ത്:</strong> `വസ്തു` നീക്കി (സുഹൃത്തല്ല).</li>
-            <li><strong>കൈ:</strong> `തളിർക്കൈ` നീക്കി (പര്യായമല്ല).</li>
-            <li><strong>തലമുടി:</strong> `കാകളി` നീക്കി (വൃത്തവിശേഷം; തലമുടി എന്ന അർത്ഥത്തിൽ ഉറപ്പില്ല).</li>
-            <li><strong>ശത്രു:</strong> `ദസ്യു` → <strong>കള്ളൻ</strong> പട്ടികയിലേക്ക് മാറ്റി (ദസ്യു = കവർച്ചക്കാരൻ).</li>
-            <li><strong>പുരുഷൻ:</strong> `ആടവൻ` നീക്കി (ഉറപ്പില്ല).</li>
-            <li><strong>വാൾ:</strong> `പട്ടയം` നീക്കി (ഉറപ്പില്ല).</li>
-            <li><strong>വനം:</strong> `സത്രം` നീക്കി (വനത്തിന്റെ പര്യായമല്ല).</li>
-            <li><strong>വൃക്ഷം:</strong> `പലാശി`, `സാലം` നീക്കി (പ്രത്യേക വൃക്ഷങ്ങൾ).</li>
-            <li><strong>പൂവ്:</strong> `തളിർ` നീക്കി (തളിർ = ഇല).</li>
-            <li><strong>നദി:</strong> `തീർത്ഥം` → <strong>ജലം</strong> പട്ടികയിലേക്ക് മാറ്റി (പുണ്യജലം).</li>
-            <li><strong>മേഘം:</strong> `വിണ്ണാന` നീക്കി (ഉറപ്പില്ല).</li>
-            <li><strong>യുദ്ധം:</strong> `ആജ്യം` → <strong>ആജി</strong> (ആജ്യം = നെയ്യ്).</li>
-            <li><strong>കുളം:</strong> `പത്മകരം` നീക്കി (ഉറപ്പില്ല).</li>
-            <li><strong>മനസ്സ്:</strong> `മനോരഥം` നീക്കി (ആഗ്രഹം).</li>
-            <li><strong>താമര:</strong> `കുവലയം` → ആമ്പൽ പട്ടികയിലേക്ക് മാറ്റി (നീലോല്പലം).</li>
-            <li><strong>ഭർത്താവ്:</strong> `ഭർത്താ` → <strong>ഭർത്താവ്</strong> (അക്ഷരത്തെറ്റ്).</li>
+            <li><strong>കാക്ക / കുയിൽ:</strong> <code>പരഭൃത്ത്</code> = കാക്ക (തെറ്റ്) → <strong>കുയിൽ</strong> (ശരി). പരഭൃത്ത് / പരഭൃതം രണ്ടും "അന്യനാൽ പോറ്റപ്പെടുന്നവൻ" = കുയിൽ.</li>
+            <li><strong>മാൻ:</strong> <code>എണ്ണം</code> → <strong>ഏണം</strong> (അക്ഷരത്തെറ്റ്). <code>പ്ലവംഗം</code> മാനിന്റെ പട്ടികയിൽ നിന്ന് നീക്കി (പ്ലവംഗം = കുരങ്ങ്, തവള).</li>
+            <li><strong>ചന്ദ്രൻ:</strong> <code>ചന്ദ്രമാവ്</code>, <code>താരം</code> നീക്കി (താരം = നക്ഷത്രം; ചന്ദ്രമാവ് ഉറപ്പില്ല).</li>
+            <li><strong>കുതിര:</strong> <code>കുങ്കുമം</code>, <code>പരീതാനം</code> നീക്കി (ഉറപ്പില്ല).</li>
+            <li><strong>ആന:</strong> <code>അനവദ്യം</code> നീക്കി (ഉറപ്പില്ല).</li>
+            <li><strong>അരയന്നം:</strong> <code>ചക്രാംഗം</code> നീക്കി (ചക്രവാകപ്പക്ഷി).</li>
+            <li><strong>സുഹൃത്ത്:</strong> <code>വസ്തു</code> നീക്കി (സുഹൃത്തല്ല).</li>
+            <li><strong>കൈ:</strong> <code>തളിർക്കൈ</code> നീക്കി (പര്യായമല്ല).</li>
+            <li><strong>തലമുടി:</strong> <code>കാകളി</code> നീക്കി (വൃത്തവിശേഷം; തലമുടി എന്ന അർത്ഥത്തിൽ ഉറപ്പില്ല).</li>
+            <li><strong>ശത്രു:</strong> <code>ദസ്യു</code> → <strong>കള്ളൻ</strong> പട്ടികയിലേക്ക് മാറ്റി (ദസ്യു = കവർച്ചക്കാരൻ).</li>
+            <li><strong>പുരുഷൻ:</strong> <code>ആടവൻ</code> നീക്കി (ഉറപ്പില്ല).</li>
+            <li><strong>വാൾ:</strong> <code>പട്ടയം</code> നീക്കി (ഉറപ്പില്ല).</li>
+            <li><strong>വനം:</strong> <code>സത്രം</code> നീക്കി (വനത്തിന്റെ പര്യായമല്ല).</li>
+            <li><strong>വൃക്ഷം:</strong> <code>പലാശി</code>, <code>സാലം</code> നീക്കി (പ്രത്യേക വൃക്ഷങ്ങൾ).</li>
+            <li><strong>പൂവ്:</strong> <code>തളിർ</code> നീക്കി (തളിർ = ഇല).</li>
+            <li><strong>നദി:</strong> <code>തീർത്ഥം</code> → <strong>ജലം</strong> പട്ടികയിലേക്ക് മാറ്റി (പുണ്യജലം).</li>
+            <li><strong>മേഘം:</strong> <code>വിണ്ണാന</code> നീക്കി (ഉറപ്പില്ല).</li>
+            <li><strong>യുദ്ധം:</strong> <code>ആജ്യം</code> → <strong>ആജി</strong> (ആജ്യം = നെയ്യ്).</li>
+            <li><strong>കുളം:</strong> <code>പത്മകരം</code> നീക്കി (ഉറപ്പില്ല).</li>
+            <li><strong>മനസ്സ്:</strong> <code>മനോരഥം</code> നീക്കി (ആഗ്രഹം).</li>
+            <li><strong>താമര:</strong> <code>കുവലയം</code> → ആമ്പൽ പട്ടികയിലേക്ക് മാറ്റി (നീലോല്പലം).</li>
+            <li><strong>ഭർത്താവ്:</strong> <code>ഭർത്താ</code> → <strong>ഭർത്താവ്</strong> (അക്ഷരത്തെറ്റ്).</li>
             <li><strong>ചിഹ്നങ്ങൾ:</strong> <em>झഷം, योषित्त, হরি, پതംഗം, द्विजं</em> — മറ്റു ലിപികൾ കയറിക്കൂടിയത് മലയാളത്തിലേക്ക് തിരുത്തി.</li>
             <li><strong>അക്ഷര ശുദ്ധി:</strong> <em>ഭാസ്സു്, കുന്നു്</em> → ഭാസ്സ്, കുന്ന്; <em>ദിജരാജൻ</em> → <strong>ദ്വിജരാജൻ</strong>; <em>സവിതാ</em> → <strong>സവിതാവ്</strong>.</li>
             <li><strong>ലേബലിംഗ്:</strong> "LDC / VFA / Degree Prelims PYQ" ലേബലുകൾ യഥാർത്ഥ PYQ ആണെന്ന് ഉറപ്പില്ലാത്തതിനാൽ <strong>"PSC ശൈലിയിലുള്ള മാതൃകാ ചോദ്യം"</strong> എന്നാക്കി. "1–2 ചോദ്യങ്ങൾ ഉറപ്പായും" → "പതിവായി വരാറുണ്ട്" എന്നാക്കി മൃദുവാക്കി.</li>
@@ -1984,7 +2592,7 @@
 
         <div class="important">
           <span class="box-label">📝 Teacher's Note</span>
-          <p>ഏറ്റവും പ്രധാനം: (1) `-ജം` = താമര, `-ദം` = മേഘം, `-ധി` = സമുദ്രം (ജല-സൂത്രവാക്യം), (2) തരണി/തരുണി/ധരണി ത്രയം, (3) അനിലൻ = കാറ്റ്, അനലൻ = അഗ്നി, (4) ആന/സിംഹം/കുതിര/പാമ്പ് 4-5 പര്യായങ്ങൾ, (5) ദ്വി-കോഡ് (ദ്വിജം/ദ്വിപം/ദ്വിരേഫം), (6) നാനാർത്ഥ പദങ്ങൾ (നാഗം, ശിഖി, ദ്വിജം, ഹരി). ഈ ആറ് കാര്യങ്ങൾ PSC-യുടെ പ്രിയപ്പെട്ട കെണികളാണ്.</p>
+          <p>ഏറ്റവും പ്രധാനം: (1) <code>-ജം</code> = താമര, <code>-ദം</code> = മേഘം, <code>-ധി</code> = സമുദ്രം (ജല-സൂത്രവാക്യം), (2) തരണി/തരുണി/ധരണി ത്രയം, (3) അനിലൻ = കാറ്റ്, അനലൻ = അഗ്നി, (4) ആന/സിംഹം/കുതിര/പാമ്പ് 4-5 പര്യായങ്ങൾ, (5) ദ്വി-കോഡ് (ദ്വിജം/ദ്വിപം/ദ്വിരേഫം), (6) നാനാർത്ഥ പദങ്ങൾ (നാഗം, ശിഖി, ദ്വിജം, ഹരി). ഈ ആറ് കാര്യങ്ങൾ PSC-യുടെ പ്രിയപ്പെട്ട കെണികളാണ്.</p>
         </div>
       </div>
     </section>
@@ -2001,18 +2609,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -2022,6 +2633,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -2044,38 +2671,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHiddenParyayam146';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
 
   try {
     var savedTheme = localStorage.getItem('keralaThemeParyayam146');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -2084,17 +2746,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(nextTheme);
       try { localStorage.setItem('keralaThemeParyayam146', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -2107,36 +2770,98 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec10', 'sec14', 'sec18', 'sec19', 'sec20', 'sec22'];
+  var quizIds = ['sec16', 'sec21', 'sec22'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1 || sec.textContent.indexOf('★★★') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec21');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -2144,6 +2869,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
@@ -2165,7 +2892,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -2174,11 +2901,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -2203,7 +2941,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
   var quizPrefix = 'keralaParyayam146Q_';
 
@@ -2225,12 +2963,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -2265,7 +3006,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -2342,7 +3083,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 
