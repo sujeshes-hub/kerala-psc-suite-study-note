@@ -7,6 +7,19 @@
    ===================================================================== */
 window.KPSC_PAPERS = [
   {
+    "id": "kpsc-degree-level-mock-test-01",
+    "kind": "html",
+    "title": "KPSC Degree-Level Mock Test 01 — 100 Questions",
+    "titleMl": "",
+    "url": "subjects/KPSC_Degree_Level_Mock_Test_01.html",
+    "file": "question-papers/subjects/KPSC_Degree_Level_Mock_Test_01.html",
+    "qs": 101,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "",
+    "updated": "2026-12-13 16:03:11"
+  },
+  {
     "id": "qp-002",
     "kind": "json",
     "title": "Full Length Mock Test 2",
@@ -16,7 +29,7 @@ window.KPSC_PAPERS = [
     "qs": 100,
     "duration": 75,
     "tag": "573",
-    "updated": "2026-12-12 11:18:46"
+    "updated": "2026-12-13 16:03:11"
   },
   {
     "id": "qp-001",
@@ -28,7 +41,7 @@ window.KPSC_PAPERS = [
     "qs": 99,
     "duration": 74,
     "tag": "573",
-    "updated": "2026-12-12 11:18:46"
+    "updated": "2026-12-13 16:03:11"
   },
   {
     "id": "qp-573-bio-001",
@@ -40,7 +53,7 @@ window.KPSC_PAPERS = [
     "qs": 25,
     "duration": 12,
     "tag": "573",
-    "updated": "2026-12-12 11:18:46"
+    "updated": "2026-12-13 16:03:11"
   },
   {
     "id": "kpsc-573-2025-mock-test-4-shuffled",
