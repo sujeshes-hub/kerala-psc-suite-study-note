@@ -151,12 +151,175 @@
     .chapter-header h1 { font-size: 25px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
 
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(74, 20, 140, 0.24);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(74, 20, 140, 0.34);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px;
-      border-radius: 10px; margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
       border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #cba6f7;
     }
     .search-input {
       flex: 1; min-width: 200px; padding: 8px 12px;
@@ -350,7 +513,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute {
@@ -367,6 +530,257 @@
 
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #faf5fd;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #5b2d86;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 <style>/* inline fractions for offline math (no MathJax) */
 .kfrac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;margin:0 .18em;font-size:.95em}
@@ -423,12 +837,36 @@
       <div class="subtitle">Newton's Law, g, Mass &amp; Weight, Escape Velocity, Satellites | Kerala PSC Rank File – Complete Verified Notes</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: കാവൻഡിഷ്, പലായനം, ഭാരമില്ലായ്മ, ഭൂസ്ഥിരം)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: കാവൻഡിഷ്, പലായനം, ഭാരമില്ലായ്മ, ഭൂസ്ഥിരം)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -562,6 +1000,54 @@
           </ol>
           <p>💡 <strong>"വൃത്തം-വിസ്തീർണം-വർഗ്ഗം/ഘനം"</strong> (Ellipse – Area – T² ∝ a³).</p>
         </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="സാർവത്രിക ഗുരുത്വാകർഷണ നിയമ കണക്കുകളും കെപ്ലറുടെ 3 നിയമങ്ങളും">
+            <defs>
+              <linearGradient id="nkBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faf5fd"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#nkBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">F = G·m₁·m₂ / d² (കണക്ക് ട്രിക്ക്) &amp; കെപ്ലറുടെ 3 ഗ്രഹചലന നിയമങ്ങൾ</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Left: Inverse Square Quick Calc -->
+              <rect x="0" y="0" width="354" height="168" rx="12" fill="#ffffff" stroke="#4a148c" stroke-width="1.5"/>
+              <rect x="0" y="0" width="354" height="30" rx="12" fill="#f3e5f5"/>
+              <text x="177" y="20" text-anchor="middle" font-size="11.6" font-weight="700" fill="#4a148c">1. ദൂരവും മാസും മാറിയാൽ F (വിപരീത വർഗ്ഗ നിയമം)</text>
+
+              <rect x="12" y="40" width="160" height="48" rx="7" fill="#fce4ec" stroke="#ef9a9a"/>
+              <text x="92" y="59" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">അകലം 2d → F ÷ 4</text>
+              <text x="92" y="77" text-anchor="middle" font-size="9.4" fill="#14202b">അകലം 3d → F ÷ 9</text>
+
+              <rect x="182" y="40" width="160" height="48" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="262" y="59" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">അകലം d/2 → 4 × F</text>
+              <text x="262" y="77" text-anchor="middle" font-size="9.4" fill="#14202b">m₁×2, m₂×3 → 6 × F</text>
+
+              <rect x="12" y="96" width="330" height="60" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="177" y="114" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8d4e00">G = 6.67 × 10⁻¹¹ N·m²/kg² (സ്ഥിരം • അദിശം)</text>
+              <text x="177" y="132" text-anchor="middle" font-size="9.4" fill="#14202b">കണ്ടെത്തിയത്: ഹെൻറി കാവൻഡിഷ് (1798, ടോർഷൻ ബാലൻസ്)</text>
+              <text x="177" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#4a148c">"ഭൂമിയെ തൂക്കിയ ശാസ്ത്രജ്ഞൻ" (M = gR²/G)</text>
+
+              <!-- Right: Kepler's 3 Laws -->
+              <rect x="370" y="0" width="354" height="168" rx="12" fill="#ffffff" stroke="#0d47a1" stroke-width="1.5"/>
+              <rect x="370" y="0" width="354" height="30" rx="12" fill="#e3f2fd"/>
+              <text x="547" y="20" text-anchor="middle" font-size="11.6" font-weight="700" fill="#0d47a1">2. കെപ്ലറുടെ 3 നിയമങ്ങൾ ("വൃത്തം–വിസ്തീർണം–വർഗ്ഗം/ഘനം")</text>
+
+              <rect x="382" y="40" width="330" height="34" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="547" y="61" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">1. ഭ്രമണപഥം: ദീർഘവൃത്തം (Ellipse), സൂര്യൻ ഉത്കേന്ദ്രത്തിൽ</text>
+
+              <rect x="382" y="80" width="330" height="34" rx="7" fill="#fff3e0" stroke="#ffb74d"/>
+              <text x="547" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#e65100">2. പരപ്പളവ്: തുല്യ സമയം = തുല്യ പരപ്പളവ് (അടുത്ത് വേഗം ↑)</text>
+
+              <rect x="382" y="120" width="330" height="36" rx="7" fill="#f3e5f5" stroke="#ce93d8"/>
+              <text x="547" y="142" text-anchor="middle" font-size="10.6" font-weight="700" fill="#4a148c">3. ആവർത്തനകാലം: T² ∝ a³ (വർഗ്ഗം ∝ ഘനം)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.1 – ഗുരുത്വാകർഷണ ബല പരിവർത്തന സൂത്രങ്ങളും കെപ്ലറുടെ മൂന്ന് ഗ്രഹചലന നിയമങ്ങളും.</div>
+        </div>
       </div>
     </section>
 
@@ -645,6 +1131,57 @@
           <li><span class="stars">⭐⭐⭐</span> ചന്ദ്രനിൽ g കുറവായതിനാൽ ഒരാൾക്ക് ഭൂമിയിലേതിനേക്കാൾ ഏകദേശം 6 മടങ്ങ് ഉയരത്തിൽ ചാടാൻ കഴിയും. <span class="trick">💡 <strong>"ചന്ദ്രൻ = 1/6; വ്യാഴം = ഭീമൻ"</strong>.</span></li>
           <li><span class="stars">⭐⭐⭐</span> ചന്ദ്രന്റെ ഗുരുത്വാകർഷണം സമുദ്രത്തിൽ <strong>ജലപ്പൊക്കം/വേലിയേറ്റ-വേലിയിറക്കങ്ങൾക്ക് (Tides)</strong> കാരണമാകുന്നു (സൂര്യന്റെ ഫലം കുറവാണ്).</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="g-യുടെ വ്യതിയാനങ്ങളും ഉയരം/ആഴം/ഗ്രഹ താരതമ്യവും">
+            <defs>
+              <linearGradient id="gvBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faf5fd"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#gvBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">ഭൂഗുരുത്വാകർഷണ ത്വരണം (g = GM/R²) – PSC വ്യതിയാന മാപ്പ്</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Card 1: Poles vs Equator vs Centre -->
+              <rect x="0" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#4a148c" stroke-width="1.5"/>
+              <rect x="0" y="0" width="234" height="30" rx="12" fill="#f3e5f5"/>
+              <text x="117" y="20" text-anchor="middle" font-size="11.2" font-weight="700" fill="#4a148c">1. ഭൂമിയിലെ 3 സ്ഥാനങ്ങൾ</text>
+              <text x="117" y="52" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">ധ്രുവം (Pole): 9.83 (Max!)</text>
+              <line x1="14" y1="63" x2="220" y2="63" stroke="#e1bee7" stroke-dasharray="4 3"/>
+              <text x="117" y="83" text-anchor="middle" font-size="10.2" font-weight="700" fill="#00695c">ഭൂമധ്യരേഖ: 9.78 (Min)</text>
+              <text x="117" y="99" text-anchor="middle" font-size="8.6" fill="#4a5f72">(ആരം +21 km &amp; ഭൂമിയുടെ ഭ്രമണം)</text>
+              <line x1="14" y1="110" x2="220" y2="110" stroke="#e1bee7" stroke-dasharray="4 3"/>
+              <text x="117" y="131" text-anchor="middle" font-size="10.4" font-weight="700" fill="#4a148c">ഭൂകേന്ദ്രം (Centre): g = 0</text>
+              <text x="117" y="151" text-anchor="middle" font-size="9" font-weight="700" fill="#1b5e20">ഭാരം = 0, എന്നാൽ മാസ് സ്ഥിരം!</text>
+
+              <!-- Card 2: Altitude vs Depth -->
+              <rect x="246" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#0d47a1" stroke-width="1.5"/>
+              <rect x="246" y="0" width="234" height="30" rx="12" fill="#e3f2fd"/>
+              <text x="363" y="20" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0d47a1">2. ഉയരം vs ആഴം ("2 vs 1")</text>
+              <rect x="258" y="40" width="210" height="46" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="363" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#8d4e00">ഉയരം h: gₕ = g(1 − 2h/R)</text>
+              <text x="363" y="75" text-anchor="middle" font-size="9" fill="#b71c1c">കൂടുതൽ വേഗത്തിൽ കുറയും!</text>
+              <rect x="258" y="94" width="210" height="62" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="363" y="112" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e20">ആഴം d: g_d = g(1 − d/R)</text>
+              <text x="363" y="129" text-anchor="middle" font-size="9" fill="#14202b">രേഖീയമായി കുറഞ്ഞ് കേന്ദ്രത്തിൽ 0</text>
+              <text x="363" y="146" text-anchor="middle" font-size="8.8" font-weight="700" fill="#0d47a1">ഭ്രമണം നിലച്ചാൽ മധ്യരേഖയിൽ g ↑</text>
+
+              <!-- Card 3: Moon, Mars, Jupiter, Sun -->
+              <rect x="492" y="0" width="232" height="168" rx="12" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+              <rect x="492" y="0" width="232" height="30" rx="12" fill="#fce4ec"/>
+              <text x="608" y="20" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b71c1c">3. ചന്ദ്രനും ഗ്രഹങ്ങളും</text>
+              <text x="608" y="52" text-anchor="middle" font-size="10.4" font-weight="700" fill="#0d47a1">🌙 ചന്ദ്രൻ: 1.62 m/s² (⅙)</text>
+              <text x="608" y="70" text-anchor="middle" font-size="9" fill="#4a5f72">6 മടങ്ങ് ഉയരത്തിൽ ചാടാം • വേലിയേറ്റം</text>
+              <line x1="506" y1="81" x2="710" y2="81" stroke="#ffcdd2" stroke-dasharray="4 3"/>
+              <text x="608" y="101" text-anchor="middle" font-size="9.8" font-weight="700" fill="#e65100">🔴 ചൊവ്വ: ≈ 3.7 m/s²</text>
+              <text x="608" y="121" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">🪐 വ്യാഴം: ≈ 24.8 m/s² (Max!)</text>
+              <text x="608" y="141" text-anchor="middle" font-size="9.6" font-weight="700" fill="#8d4e00">☀️ സൂര്യൻ: ≈ 274 m/s² (28×)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – ഭൂമിയിലും ഉയരത്തിലും ആഴത്തിലും ഗ്രഹങ്ങളിലും g-യുടെ മൂല്യ വ്യതിയാനം.</div>
+        </div>
       </div>
     </section>
 
@@ -732,6 +1269,58 @@
           <li><span class="stars">⭐⭐⭐</span> <span class="trick">💡 <strong>"മുകളിലേക്ക് = ഭാരം കൂടും (g + a); താഴേക്ക് = ഭാരം കുറയും (g − a)"</strong>: "Up = Plus, Down = Minus".</span></li>
           <li><span class="stars">⭐⭐⭐</span> <strong>ഉദാഹരണം:</strong> 60 kg ഉള്ള വ്യക്തി 2 m/s² ത്വരണത്തിൽ മുകളിലേക്ക് പോകുന്ന ലിഫ്റ്റിൽ: W = 60(10 + 2) = 720 N; താഴേക്ക് പോകുമ്പോൾ W = 60(10 − 2) = 480 N (g = 10 എടുത്താൽ).</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ലിഫ്റ്റിലെ 4 അവസ്ഥകൾ, പലായന–ഭ്രമണപഥ പ്രവേഗം, പെൻഡുലം ക്ലോക്ക് നിയമങ്ങൾ">
+            <defs>
+              <linearGradient id="lpeBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faf5fd"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="237" rx="14" fill="url(#lpeBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#4a148c">ലിഫ്റ്റ് (4 അവസ്ഥകൾ) · പലായന പ്രവേഗം · പെൻഡുലം ക്ലോക്ക് (PSC സൂത്രങ്ങൾ)</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Left: Lift 4 Cases -->
+              <rect x="0" y="0" width="354" height="180" rx="12" fill="#ffffff" stroke="#4a148c" stroke-width="1.5"/>
+              <rect x="0" y="0" width="354" height="30" rx="12" fill="#f3e5f5"/>
+              <text x="177" y="20" text-anchor="middle" font-size="11.6" font-weight="700" fill="#4a148c">1. ലിഫ്റ്റിലെ പ്രകടമായ ഭാരം ("Up = Plus, Down = Minus")</text>
+
+              <rect x="12" y="40" width="160" height="56" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="92" y="59" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">നിശ്ചലം / സമപ്രവേഗം</text>
+              <text x="92" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#14202b">W = mg (മാറ്റമില്ല)</text>
+
+              <rect x="182" y="40" width="160" height="56" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="262" y="59" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8d4e00">⬆️ മുകളിലേക്ക് (a)</text>
+              <text x="262" y="80" text-anchor="middle" font-size="11" font-weight="700" fill="#b71c1c">W = m(g + a) ↑</text>
+
+              <rect x="12" y="106" width="160" height="60" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+              <text x="92" y="125" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">⬇️ താഴേക്ക് (a)</text>
+              <text x="92" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#0d47a1">W = m(g − a) ↓</text>
+
+              <rect x="182" y="106" width="160" height="60" rx="7" fill="#fce4ec" stroke="#c62828"/>
+              <text x="262" y="125" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">💥 കേബിൾ പൊട്ടിയാൽ</text>
+              <text x="262" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#b71c1c">a = g → W = 0!</text>
+
+              <!-- Right: Escape Velocity + Pendulum Clock -->
+              <rect x="370" y="0" width="354" height="180" rx="12" fill="#ffffff" stroke="#0d47a1" stroke-width="1.5"/>
+              <rect x="370" y="0" width="354" height="30" rx="12" fill="#e3f2fd"/>
+              <text x="547" y="20" text-anchor="middle" font-size="11.6" font-weight="700" fill="#0d47a1">2. പലായന പ്രവേഗം &amp; പെൻഡുലം ക്ലോക്ക്</text>
+
+              <rect x="382" y="40" width="330" height="58" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="547" y="58" text-anchor="middle" font-size="10.4" font-weight="700" fill="#8d4e00">🚀 vₑ = √(2gR) = 11.2 km/s (ഭൂമി) • 2.38 km/s (ചന്ദ്രൻ)</text>
+              <text x="547" y="75" text-anchor="middle" font-size="9.6" font-weight="700" fill="#0d47a1">ഭ്രമണപഥം v₀ ≈ 7.9 km/s  •  vₑ = √2 · v₀</text>
+              <text x="547" y="90" text-anchor="middle" font-size="8.6" fill="#4a5f72">വസ്തുവിന്റെ മാസിനെ ആശ്രയിക്കുന്നില്ല!</text>
+
+              <rect x="382" y="106" width="330" height="60" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="547" y="124" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">🕰️ പെൻഡുലം: T = 2π√(l/g) (ബോബിന്റെ മാസ് ✗)</text>
+              <text x="547" y="142" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b71c1c">ചന്ദ്രൻ / മധ്യരേഖ / മല / ഖനി → g ↓ → T ↑ (ക്ലോക്ക് Slow)</text>
+              <text x="547" y="158" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0d47a1">ധ്രുവം → g ↑ → ക്ലോക്ക് Fast • സെക്കൻഡ്സ്: T=2s, l≈99.4cm</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 8.1 – ലിഫ്റ്റിലെ ഭാരവ്യത്യാസം, പലായന പ്രവേഗ ബന്ധം, പെൻഡുലം ക്ലോക്ക് നിയമങ്ങൾ.</div>
+        </div>
       </div>
     </section>
 
@@ -1234,6 +1823,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1277,8 +1867,10 @@
             <button type="button" class="opt-btn" data-opt="C">C. ലിഫ്റ്റ് സമപ്രവേഗത്തിൽ മുകളിലേക്ക് പോകുമ്പോൾ</button>
             <button type="button" class="opt-btn" data-opt="D">D. ലിഫ്റ്റ് നിശ്ചലമായിരിക്കുമ്പോൾ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ലിഫ്റ്റ് 9.8 m/s² ത്വരണത്തിൽ താഴേക്ക് പതിക്കുമ്പോൾ</div>
-          <div class="explanation">a = g ആയി താഴേക്ക് പതിക്കുമ്പോൾ W = m(g − g) = 0; പ്രകടമായ ഭാരം പൂജ്യം.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ലിഫ്റ്റ് 9.8 m/s² ത്വരണത്തിൽ താഴേക്ക് പതിക്കുമ്പോൾ</div>
+            <div class="explanation">a = g ആയി താഴേക്ക് പതിക്കുമ്പോൾ W = m(g − g) = 0; പ്രകടമായ ഭാരം പൂജ്യം.</div>
+          </div>
         </div>
 
         <!-- Q4 -->
@@ -1368,8 +1960,8 @@
             <button type="button" class="opt-btn" data-opt="C">C. ഗലീലിയോ</button>
             <button type="button" class="opt-btn" data-opt="D">D. ജോഹാനസ് കെപ്ലർ</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (B) ഹെൻറി കാവൻഡിഷ്</div>
           <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (B) ഹെൻറി കാവൻഡിഷ്</div>
             <div class="explanation">ന്യൂട്ടൺ നിയമം ആവിഷ്കരിച്ചു; G യുടെ മൂല്യം 1798-ൽ ടോർഷൻ ബാലൻസ് ഉപയോഗിച്ച് കണ്ടെത്തിയത് കാവൻഡിഷ്.</div>
           </div>
         </div>
@@ -1383,8 +1975,10 @@
             <button type="button" class="opt-btn" data-opt="C">C. ക്രമമായി കുറഞ്ഞ് കേന്ദ്രത്തിൽ പൂജ്യമാകുന്നു</button>
             <button type="button" class="opt-btn" data-opt="D">D. പൂജ്യമാകുന്നു, പിന്നെ കൂടുന്നു</button>
           </div>
-          <div class="answer-label">ശരിയുത്തരം: (C) ക്രമമായി കുറഞ്ഞ് കേന്ദ്രത്തിൽ പൂജ്യമാകുന്നു</div>
-          <div class="explanation">g<sub>d</sub> = g(1 − d/R); d = R (കേന്ദ്രം) ആകുമ്പോൾ g = 0.</div>
+          <div class="answer-block">
+            <div class="answer-label">ശരിയുത്തരം: (C) ക്രമമായി കുറഞ്ഞ് കേന്ദ്രത്തിൽ പൂജ്യമാകുന്നു</div>
+            <div class="explanation">g<sub>d</sub> = g(1 − d/R); d = R (കേന്ദ്രം) ആകുമ്പോൾ g = 0.</div>
+          </div>
         </div>
 
         <!-- Q11 -->
@@ -1428,7 +2022,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 680px; margin: 0 auto; text-align: center;">
+          <table style="text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(C)</td><td>4</td><td>(B)</td><td>7</td><td>(B)</td><td>10</td><td>(C)</td></tr>
@@ -1560,18 +2154,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1581,6 +2178,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1603,38 +2216,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHiddenGrav76';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
 
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
+
   try {
-    var savedTheme = localStorage.getItem('keralaTheme172grav');
+    var savedTheme = localStorage.getItem('keralaThemeGrav76');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1643,17 +2291,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
-      try { localStorage.setItem('keralaTheme172grav', nextTheme); } catch (e) {}
+      updateThemeLabel(nextTheme);
+      try { localStorage.setItem('keralaThemeGrav76', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1666,36 +2315,99 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec14', 'sec16', 'sec20', 'sec21', 'sec22', 'sec23'];
+  var quizIds = ['sec18', 'sec19'];
+  var highIds = ['sec0', 'sec3', 'sec4', 'sec5', 'sec6', 'sec7', 'sec8', 'sec9', 'sec10', 'sec11', 'sec12', 'sec14'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return highIds.indexOf(id) !== -1 || sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec18');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1703,12 +2415,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
     var secId = chk.getAttribute('data-sec');
     try {
-      if (localStorage.getItem('keralaSecDone172grav_' + secId) === '1') {
+      if (localStorage.getItem('keralaSecDoneGrav76_' + secId) === '1') {
         chk.checked = true;
       }
     } catch (e) {}
@@ -1716,15 +2430,15 @@ document.addEventListener('DOMContentLoaded', function () {
     chk.addEventListener('click', function (e) { e.stopPropagation(); });
     chk.addEventListener('change', function () {
       try {
-        if (chk.checked) localStorage.setItem('keralaSecDone172grav_' + secId, '1');
-        else localStorage.removeItem('keralaSecDone172grav_' + secId);
+        if (chk.checked) localStorage.setItem('keralaSecDoneGrav76_' + secId, '1');
+        else localStorage.removeItem('keralaSecDoneGrav76_' + secId);
       } catch (e) {}
       updateProgress();
     });
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1733,11 +2447,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -1762,9 +2487,9 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH SAVE / SHOW / MARK / LOCK & PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
-  var quizPrefix = 'keralaGrav172Q_';
+  var quizPrefix = 'keralaGrav76Q_';
 
   function updateScoreboard() {
     var total = questionItems.length;
@@ -1784,12 +2509,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -1824,7 +2552,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -1901,7 +2629,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 
