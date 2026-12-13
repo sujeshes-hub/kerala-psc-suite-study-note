@@ -8,7 +8,7 @@ window.MOCK_TESTS_573 = [
   {
     "id": "kpsc-573-2025-mock-test-4-shuffled",
     "key": "kpsc-573-2025-mock-test-4-shuffled",
-    "title": "Kerala PSC Cat. 573/2025 — Mock Test No. 4 (100 Q, Offline)",
+    "title": "Kerala PSC Cat. 573/2025 — Mock Test No. 4 (102/2026-M Standard, Offline)",
     "titleMl": "",
     "updated": "2026-12-08 13:54:02",
     "desc": "101 questions",

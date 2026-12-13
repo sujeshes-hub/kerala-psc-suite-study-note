@@ -7,19 +7,6 @@
    ===================================================================== */
 window.KPSC_PAPERS = [
   {
-    "id": "kpsc-573-2025-mock-test-4-shuffled",
-    "kind": "html",
-    "title": "Kerala PSC Cat. 573/2025 — Mock Test No. 4 (100 Q, Offline)",
-    "titleMl": "",
-    "url": "573/KPSC_573_2025_Mock_Test_4_Shuffled.html",
-    "file": "question-papers/573/KPSC_573_2025_Mock_Test_4_Shuffled.html",
-    "qs": 101,
-    "duration": 0,
-    "tag": "573",
-    "subject": "",
-    "updated": "2026-12-08 13:54:02"
-  },
-  {
     "id": "qp-002",
     "kind": "json",
     "title": "Full Length Mock Test 2",
@@ -29,7 +16,7 @@ window.KPSC_PAPERS = [
     "qs": 100,
     "duration": 75,
     "tag": "573",
-    "updated": "2026-12-08 13:54:02"
+    "updated": "2026-12-12 11:18:46"
   },
   {
     "id": "qp-001",
@@ -41,7 +28,7 @@ window.KPSC_PAPERS = [
     "qs": 99,
     "duration": 74,
     "tag": "573",
-    "updated": "2026-12-08 13:54:02"
+    "updated": "2026-12-12 11:18:46"
   },
   {
     "id": "qp-573-bio-001",
@@ -53,6 +40,19 @@ window.KPSC_PAPERS = [
     "qs": 25,
     "duration": 12,
     "tag": "573",
+    "updated": "2026-12-12 11:18:46"
+  },
+  {
+    "id": "kpsc-573-2025-mock-test-4-shuffled",
+    "kind": "html",
+    "title": "Kerala PSC Cat. 573/2025 — Mock Test No. 4 (102/2026-M Standard, Offline)",
+    "titleMl": "",
+    "url": "573/KPSC_573_2025_Mock_Test_4_Shuffled.html",
+    "file": "question-papers/573/KPSC_573_2025_Mock_Test_4_Shuffled.html",
+    "qs": 101,
+    "duration": 0,
+    "tag": "573",
+    "subject": "",
     "updated": "2026-12-08 13:54:02"
   },
   {
