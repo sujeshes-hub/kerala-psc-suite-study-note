@@ -136,12 +136,175 @@
     }
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 105, 92, 0.24);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(0, 105, 92, 0.34);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px;
-      border-radius: 10px; margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
       border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #80cbc4;
     }
     .search-input {
       flex: 1; min-width: 200px; padding: 8px 12px;
@@ -274,7 +437,10 @@
       transition: all 0.2s;
     }
     .q-controls button:hover { background: var(--light-bg); }
+    .btn-save { background: var(--secondary) !important; color: #fff !important; border-color: var(--secondary) !important; }
     .btn-show { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+    .btn-mark.active { background: var(--star) !important; color: #14202b !important; border-color: var(--star) !important; }
+    .btn-lock { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
     .q-status { font-size: 12px; font-weight: 600; margin-left: auto; color: var(--text-light); }
     .answer-block {
       display: none; margin-top: 10px; padding: 10px 14px;
@@ -321,7 +487,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute {
@@ -335,6 +501,257 @@
       .q-controls { display: none; }
       .answer-block { display: block !important; }
     }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f4fbfa;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #264d47;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -377,12 +794,36 @@
       <div class="subtitle">Kerala PSC Verified Notes | അർത്ഥാനുഗതി · പ്രത്യയ നിയമങ്ങൾ · ക്രമരഹിത ജോഡികൾ · ജന്തുനാമങ്ങൾ · Interactive MCQs</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: വിദുഷി, തമ്പുരാട്ടി, പിടി, നേത്രി)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: വിദുഷി, തമ്പുരാട്ടി, പിടി, നേത്രി)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -417,7 +858,8 @@
         <span class="section-title-text">1. ഒറ്റനോട്ടത്തിൽ (Orientation)</span>
       </h2>
       <div class="section-body">
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>ലിംഗം</th><th>അർത്ഥം</th><th>തനി മലയാള പ്രത്യയം</th><th>സംസ്കൃത രൂപം / പ്രത്യയം</th><th>ഉദാഹരണം</th></tr></thead>
           <tbody>
             <tr><td><strong>പുല്ലിംഗം</strong></td><td>പുരുഷജാതി</td><td>-അൻ, -ആൻ, -വൻ</td><td>-വാൻ, -മാൻ, -താവ്, -കൻ</td><td>കള്ളൻ, തമ്പുരാൻ, നല്ലവൻ, നേതാവ്</td></tr>
@@ -425,6 +867,7 @@
             <tr><td><strong>നപുംസകലിംഗം</strong></td><td>ആൺ-പെൺ ഭേദമില്ലാത്തത്</td><td>(പ്രത്യേക പ്രത്യയം ഇല്ല)</td><td>–</td><td>മരം, കല്ല്, പുഴ, അത്, ഇത്</td></tr>
           </tbody>
         </table>
+</div>
         <div class="trap">
           <span class="box-label">⚠️ പ്രധാന തിരുത്ത്</span>
           <p>“അം, തു” എന്നിവ നപുംസക പ്രത്യയങ്ങളല്ല. 'അം' നാമത്തിന്റെ ഭാഗം മാത്രം (മരം, കുളം). നപുംസക സർവ്വനാമങ്ങൾ: <strong>അത്, ഇത്, ഉത്</strong>. 'മാൻ' സംസ്കൃത പ്രത്യയമാണ് (മത്), തനി മലയാളമല്ല.</p>
@@ -467,7 +910,8 @@
       <div class="section-body">
 
         <h3>2.1 -അൻ → -ഇ</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
           <tbody>
             <tr><td>കള്ളൻ</td><td>കള്ളി</td></tr>
@@ -480,9 +924,11 @@
             <tr><td>മടിയൻ</td><td>⚠️ മടിച്ചി (പ്രചാരത്തിൽ)</td></tr>
           </tbody>
         </table>
+</div>
 
         <h3>2.2 -അൻ / -വൻ → -അൾ / -വൾ</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
           <tbody>
             <tr><td>അവൻ</td><td>അവൾ</td></tr>
@@ -495,9 +941,11 @@
             <tr><td>അനന്തരവൻ</td><td>അനന്തരവൾ</td></tr>
           </tbody>
         </table>
+</div>
 
         <h3>2.3 -ആൻ / -അൻ → -ത്തി / -ച്ചി / -ട്ടി (കുലനാമങ്ങൾ) ★★★</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
           <tbody>
             <tr><td>തമ്പുരാൻ</td><td>തമ്പുരാട്ടി</td></tr>
@@ -512,13 +960,15 @@
             <tr><td>ആശാരി</td><td>⚠️ ആശാരിച്ചി</td></tr>
           </tbody>
         </table>
+</div>
         <div class="memory">
           <span class="box-label">🧠 ഓർമ്മ</span>
           <p>തമ്പുരാൻ → തമ്പുരാട്ടി (“ആൻ” പോയി “ആട്ടി” വന്നു).</p>
         </div>
 
         <h3>2.4 ഉയർന്ന ജാതി / സ്ഥാനനാമങ്ങൾ ★★★</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th><th>ശ്രദ്ധിക്കുക</th></tr></thead>
           <tbody>
             <tr><td>നമ്പൂതിരി</td><td>അന്തർജ്ജനം</td><td>✅</td></tr>
@@ -530,6 +980,54 @@
             <tr><td>നായർ</td><td>നായരമ്മ</td><td>⚠️</td></tr>
           </tbody>
         </table>
+</div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="തനി മലയാള പ്രത്യയങ്ങളും ഉയർന്ന സ്ഥാനനാമ ലിംഗജോഡികളും">
+            <defs>
+              <linearGradient id="msBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4fbfa"/>
+                <stop offset="100%" stop-color="#e0f2f1"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="222" rx="14" fill="url(#msBg)" stroke="#80cbc4" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#00695c">തനി മലയാള ലിംഗ പ്രത്യയങ്ങൾ &amp; PSC ഹിറ്റ് സ്ഥാനനാമങ്ങൾ</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Left: Suffixes -->
+              <rect x="0" y="0" width="354" height="164" rx="12" fill="#ffffff" stroke="#00695c" stroke-width="1.5"/>
+              <rect x="0" y="0" width="354" height="30" rx="12" fill="#e0f2f1"/>
+              <text x="177" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#00695c">1. തനി മലയാള പ്രത്യയ മാറ്റങ്ങൾ</text>
+              <rect x="12" y="39" width="330" height="34" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="177" y="60" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">-അൻ → -ഇ: കള്ളൻ→കള്ളി • മിടുക്കൻ→മിടുക്കി • കിഴവൻ→കിഴവി</text>
+              <rect x="12" y="80" width="330" height="34" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+              <text x="177" y="101" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">-അൻ/-വൻ → -അൾ/-വൾ: അവൻ→അവൾ • മകൻ→മകൾ • നല്ലവൾ</text>
+              <rect x="12" y="121" width="330" height="34" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="177" y="142" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8d4e00">കുലനാമം: തമ്പുരാൻ→തമ്പുരാട്ടി • തട്ടാൻ→തട്ടാത്തി • വേലൻ→വേലത്തി</text>
+
+              <!-- Right: Traditional Title Pairs -->
+              <rect x="370" y="0" width="354" height="164" rx="12" fill="#ffffff" stroke="#4a148c" stroke-width="1.5"/>
+              <rect x="370" y="0" width="354" height="30" rx="12" fill="#f3e5f5"/>
+              <text x="547" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#4a148c">2. സ്ഥാന–ജാതി നാമങ്ങൾ (PSC സ്ഥിരം ചോദ്യങ്ങൾ)</text>
+              <rect x="382" y="39" width="160" height="54" rx="7" fill="#f3e5f5" stroke="#ce93d8"/>
+              <text x="462" y="59" text-anchor="middle" font-size="10.4" font-weight="700" fill="#4a148c">നമ്പൂതിരി</text>
+              <text x="462" y="80" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1b5e20">→ അന്തർജ്ജനം</text>
+
+              <rect x="552" y="39" width="160" height="54" rx="7" fill="#e0f2f1" stroke="#80cbc4"/>
+              <text x="632" y="59" text-anchor="middle" font-size="10.4" font-weight="700" fill="#00695c">വാര്യർ / പിഷാരടി</text>
+              <text x="632" y="80" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">→ വാരസ്യാർ / പിഷാരസ്യാർ</text>
+
+              <rect x="382" y="101" width="160" height="54" rx="7" fill="#fff3e0" stroke="#ffb74d"/>
+              <text x="462" y="121" text-anchor="middle" font-size="10.4" font-weight="700" fill="#e65100">ചാക്യാർ</text>
+              <text x="462" y="142" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1b5e20">→ ഇല്ലോടമ്മ</text>
+
+              <rect x="552" y="101" width="160" height="54" rx="7" fill="#fce4ec" stroke="#ef9a9a"/>
+              <text x="632" y="121" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b71c1c">നമ്പ്യാർ</text>
+              <text x="632" y="142" text-anchor="middle" font-size="10.6" font-weight="700" fill="#1b5e20">→ നങ്ങ്യാർ</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 2.1 – തനി മലയാള പ്രത്യയങ്ങളും PSC പരീക്ഷകളിൽ ആവർത്തിക്കുന്ന സ്ഥാന–ജാതി ലിംഗജോഡികളും.</div>
+        </div>
       </div>
     </section>
 
@@ -542,7 +1040,8 @@
       <div class="section-body">
 
         <h3>3.1 -താവ് → -ത്രി</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
           <tbody>
             <tr><td>നേതാവ്</td><td>നേത്രി</td></tr>
@@ -556,13 +1055,15 @@
             <tr><td>ശ്രോതാവ്</td><td>⚠️ ശ്രോത്രി (വിരളം)</td></tr>
           </tbody>
         </table>
+</div>
         <div class="correction">
           <span class="box-label">✏️ തിരുത്ത്</span>
           <p>'ഭർത്താവ് → ഭർത്രി' ഒഴിവാക്കി. ഭർത്താവിന്റെ സ്ത്രീലിംഗം <strong>ഭാര്യ</strong> ആണ്.</p>
         </div>
 
         <h3>3.2 -കൻ → -ഇക</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
           <tbody>
             <tr><td>അധ്യാപകൻ</td><td>അധ്യാപിക</td></tr>
@@ -577,9 +1078,11 @@
             <tr><td>രജകൻ</td><td>രജകി</td></tr>
           </tbody>
         </table>
+</div>
 
         <h3>3.3 -വാൻ / -മാൻ → -വതി / -മതി</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
           <tbody>
             <tr><td>ഭഗവാൻ</td><td>ഭഗവതി</td></tr>
@@ -595,9 +1098,11 @@
             <tr><td><strong>വിദ്വാൻ</strong></td><td><strong>വിദുഷി</strong> ← അപവാദം!</td></tr>
           </tbody>
         </table>
+</div>
 
         <h3>3.4 -ൻ → -ആ (ഹ്രസ്വം 'അ')</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
           <tbody>
             <tr><td>സുതൻ</td><td>സുത</td></tr>
@@ -611,9 +1116,11 @@
             <tr><td>ശൂദ്രൻ</td><td>⚠️ ശൂദ്ര (ഭാര്യ = ശൂദ്രീ)</td></tr>
           </tbody>
         </table>
+</div>
 
         <h3>3.5 -ഇ → -ഇനി</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
           <tbody>
             <tr><td>യോഗി</td><td>യോഗിനി</td></tr>
@@ -628,6 +1135,65 @@
             <tr><td>പതി</td><td>പത്നി (ക്രമരഹിതം)</td></tr>
           </tbody>
         </table>
+</div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="സംസ്കൃത ലിംഗ നിയമങ്ങളും 4 പ്രധാന അപവാദങ്ങളും">
+            <defs>
+              <linearGradient id="srBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4fbfa"/>
+                <stop offset="100%" stop-color="#e0f2f1"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#srBg)" stroke="#80cbc4" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#00695c">സംസ്കൃത ലിംഗ നിയമങ്ങൾ (4 സൂത്രങ്ങൾ) + 4 സൂപ്പർ അപവാദങ്ങൾ</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Row 1: 4 Regular Rules -->
+              <rect x="0" y="0" width="174" height="86" rx="10" fill="#ffffff" stroke="#00695c" stroke-width="1.4"/>
+              <text x="87" y="22" text-anchor="middle" font-size="11.2" font-weight="700" fill="#00695c">-താവ് → -ത്രി</text>
+              <text x="87" y="45" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">നേതാവ് → നേത്രി</text>
+              <text x="87" y="66" text-anchor="middle" font-size="9.4" fill="#4a5f72">കർത്താവ്→കർത്രി • ദാത്രി</text>
+
+              <rect x="184" y="0" width="174" height="86" rx="10" fill="#ffffff" stroke="#1976d2" stroke-width="1.4"/>
+              <text x="271" y="22" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0d47a1">-കൻ → -ഇക</text>
+              <text x="271" y="45" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">ഗായകൻ → ഗായിക</text>
+              <text x="271" y="66" text-anchor="middle" font-size="9.4" fill="#4a5f72">അധ്യാപിക • നായിക • ലേഖിക</text>
+
+              <rect x="368" y="0" width="174" height="86" rx="10" fill="#ffffff" stroke="#4a148c" stroke-width="1.4"/>
+              <text x="455" y="22" text-anchor="middle" font-size="11.2" font-weight="700" fill="#4a148c">-വാൻ/-മാൻ → -വതി/-മതി</text>
+              <text x="455" y="45" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">ഭഗവാൻ → ഭഗവതി</text>
+              <text x="455" y="66" text-anchor="middle" font-size="9.4" fill="#4a5f72">ശ്രീമതി • ബുദ്ധിമതി • മഹതി</text>
+
+              <rect x="552" y="0" width="172" height="86" rx="10" fill="#ffffff" stroke="#ef6c00" stroke-width="1.4"/>
+              <text x="638" y="22" text-anchor="middle" font-size="11.2" font-weight="700" fill="#e65100">-ഇ → -ഇനി / -ണി</text>
+              <text x="638" y="45" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">യോഗി → യോഗിനി</text>
+              <text x="638" y="66" text-anchor="middle" font-size="9.4" fill="#4a5f72">ഗൃഹിണി • സന്ന്യാസിനി</text>
+
+              <!-- Row 2: 4 Major Exceptions -->
+              <rect x="0" y="98" width="174" height="86" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+              <text x="87" y="120" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">⚠️ അപവാദം 1</text>
+              <text x="87" y="144" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1b5e20">വിദ്വാൻ → വിദുഷി</text>
+              <text x="87" y="166" text-anchor="middle" font-size="9.2" fill="#c62828">✗ വിദ്വതി / വിദൂഷകൻ</text>
+
+              <rect x="184" y="98" width="174" height="86" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+              <text x="271" y="120" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">⚠️ അപവാദം 2</text>
+              <text x="271" y="144" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1b5e20">കവി → കവയിത്രി</text>
+              <text x="271" y="166" text-anchor="middle" font-size="9.2" fill="#c62828">✗ കവിയിത്രി / കവയത്രി</text>
+
+              <rect x="368" y="98" width="174" height="86" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+              <text x="455" y="120" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8d4e00">⚠️ അപവാദം 3</text>
+              <text x="455" y="144" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1b5e20">ഭർത്താവ് → ഭാര്യ</text>
+              <text x="455" y="166" text-anchor="middle" font-size="9.2" fill="#c62828">✗ 'ഭർത്രി' ഒഴിവാക്കുക</text>
+
+              <rect x="552" y="98" width="172" height="86" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+              <text x="638" y="120" text-anchor="middle" font-size="10.2" font-weight="700" fill="#8d4e00">⚠️ അപവാദം 4</text>
+              <text x="638" y="144" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1b5e20">വിധുരൻ → വിധവ</text>
+              <text x="638" y="166" text-anchor="middle" font-size="9.2" fill="#c62828">സാമ്രാട്ട് → സാമ്രാജ്ഞി</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.1 – സംസ്കൃത ലിംഗ നിയമങ്ങളും പരീക്ഷയിൽ സ്ഥിരം തെറ്റിക്കുന്ന 4 അപവാദങ്ങളും.</div>
+        </div>
       </div>
     </section>
 
@@ -638,7 +1204,8 @@
         <span class="section-title-text">4. ക്രമരഹിത ജോഡികൾ ★★★</span>
       </h2>
       <div class="section-body">
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>#</th><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th><th>നില</th></tr></thead>
           <tbody>
             <tr><td>1</td><td>വിദ്വാൻ</td><td><strong>വിദുഷി</strong></td><td>✅ 'വിദ്വതി' അല്ല</td></tr>
@@ -689,13 +1256,15 @@
             <tr><td>46</td><td>മായാവി</td><td>മായാവിനി</td><td>✅</td></tr>
           </tbody>
         </table>
+</div>
         <div class="correction">
           <span class="box-label">✏️ നീക്കിയവ</span>
           <p>'ആടവൻ', 'മൃഗൻ × മൃഗി', 'മാതുലി' — അപ്രമാണം. 'ഹംസൻ' — തെറ്റ് (ഹംസം × ഹംസി).</p>
         </div>
         <div class="added-fact">
           <span class="box-label">➕ അർത്ഥപരമായ ജോഡികൾ (പ്രത്യയം കൊണ്ടല്ല)</span>
-          <table>
+          <div style="overflow-x: auto;">
+<table>
             <thead><tr><th>പുല്ലിംഗം</th><th>സ്ത്രീലിംഗം</th></tr></thead>
             <tbody>
               <tr><td>അച്ഛൻ</td><td>അമ്മ</td></tr>
@@ -707,6 +1276,7 @@
               <tr><td>താതൻ</td><td>അംബ / മാതാവ്</td></tr>
             </tbody>
           </table>
+</div>
         </div>
       </div>
     </section>
@@ -718,7 +1288,8 @@
         <span class="section-title-text">5. ജന്തു-പക്ഷി ആൺ-പെൺ പേരുകൾ ★★★</span>
       </h2>
       <div class="section-body">
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>ജീവി</th><th>ആൺ</th><th>പെൺ</th><th>നില</th></tr></thead>
           <tbody>
             <tr><td>ആന</td><td>കൊമ്പൻ (കൊമ്പില്ലാത്ത ആൺ = മോഴ)</td><td>പിടി (പിടിയാന)</td><td>✅</td></tr>
@@ -734,9 +1305,58 @@
             <tr><td>കുയിൽ</td><td>ആൺകുയിൽ (കൂവുന്നത് ആൺ)</td><td>പെൺകുയിൽ</td><td>✅</td></tr>
           </tbody>
         </table>
+</div>
         <div class="trap">
           <span class="box-label">⚠️ ഉറപ്പിക്കേണ്ടത്</span>
           <p><strong>കടുവൻ</strong> എന്നത് ആൺപൂച്ച, കുരങ്ങ്, പന്നി എന്നിവയുടെ ആണിനെ കുറിക്കാം. ഓരോ സന്ദർഭത്തിലും അർത്ഥം വ്യത്യസ്തം.</p>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ജന്തു–പക്ഷി ആൺ–പെൺ പേരുകളുടെ വിഷ്വൽ ഫ്ലാഷ് കാർഡ്">
+            <defs>
+              <linearGradient id="agBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4fbfa"/>
+                <stop offset="100%" stop-color="#e0f2f1"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="237" rx="14" fill="url(#agBg)" stroke="#80cbc4" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#00695c">ജന്തു–പക്ഷി ആൺ–പെൺ പേരുകൾ (PSC Quick Visual Recall)</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Row 1 -->
+              <rect x="0" y="0" width="234" height="82" rx="10" fill="#ffffff" stroke="#00695c" stroke-width="1.4"/>
+              <text x="117" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#00695c">🐘 ആന</text>
+              <text x="117" y="45" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5e20">കൊമ്പൻ × പിടി (പിടിയാന)</text>
+              <text x="117" y="66" text-anchor="middle" font-size="9.2" fill="#4a5f72">കൊമ്പില്ലാത്ത ആൺ = മോഴ</text>
+
+              <rect x="246" y="0" width="234" height="82" rx="10" fill="#ffffff" stroke="#ef6c00" stroke-width="1.4"/>
+              <text x="363" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e65100">🐓 കോഴി</text>
+              <text x="363" y="45" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5e20">പൂവൻ × പിട (പിടക്കോഴി)</text>
+              <text x="363" y="66" text-anchor="middle" font-size="9.2" fill="#c62828">⚠️ പിടി (ആന) ≠ പിട (കോഴി)</text>
+
+              <rect x="492" y="0" width="232" height="82" rx="10" fill="#ffffff" stroke="#4a148c" stroke-width="1.4"/>
+              <text x="608" y="22" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4a148c">🦌 മാൻ / 🦚 മയിൽ</text>
+              <text x="608" y="45" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5e20">കലമാൻ × പേടമാൻ</text>
+              <text x="608" y="66" text-anchor="middle" font-size="9.2" fill="#4a5f72">ആൺമയിൽ × മയിൽപ്പേട</text>
+
+              <!-- Row 2 -->
+              <rect x="0" y="94" width="234" height="82" rx="10" fill="#ffffff" stroke="#1976d2" stroke-width="1.4"/>
+              <text x="117" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d47a1">🐃 എരുമവർഗ്ഗം &amp; 🐄 പശു</text>
+              <text x="117" y="139" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5e20">പോത്ത് × എരുമ</text>
+              <text x="117" y="160" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">കാള (മൂരി) × പശു</text>
+
+              <rect x="246" y="94" width="234" height="82" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="363" y="116" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b71c1c">🐈 പൂച്ച &amp; 🐐 ആട്</text>
+              <text x="363" y="139" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5e20">കണ്ടൻ × ചക്കി (പൂച്ച)</text>
+              <text x="363" y="160" text-anchor="middle" font-size="10.2" fill="#4a5f72">മുട്ടനാട് × പെണ്ണാട്</text>
+
+              <rect x="492" y="94" width="232" height="82" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+              <text x="608" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#8d4e00">⚠️ കടുവൻ കെണി!</text>
+              <text x="608" y="139" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b71c1c">കടുവൻ ≠ കടുവ!</text>
+              <text x="608" y="160" text-anchor="middle" font-size="9.2" fill="#14202b">ആൺകുരങ്ങ് / പൂച്ച / പന്നി</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – ജന്തു–പക്ഷി ആൺ–പെൺ നാമങ്ങളുടെ വിഷ്വൽ ഫ്ലാഷ് കാർഡ്.</div>
         </div>
       </div>
     </section>
@@ -828,7 +1448,8 @@
         </div>
         <div class="important">
           <span class="box-label">⭐ Trick 3: Match-the-Following</span>
-          <table>
+          <div style="overflow-x: auto;">
+<table>
             <thead><tr><th>പട്ടിക I</th><th>പട്ടിക II</th></tr></thead>
             <tbody>
               <tr><td>a. നേതാവ്</td><td>1. തമ്പുരാട്ടി</td></tr>
@@ -837,6 +1458,7 @@
               <tr><td>d. യുവാവ്</td><td>4. നേത്രി</td></tr>
             </tbody>
           </table>
+</div>
           <p><strong>യുക്തി:</strong> d-3 (യുവാവ്×യുവതി) → (D) പുറത്ത്. c-1 (തമ്പുരാൻ×തമ്പുരാട്ടി) → (A), (C) പുറത്ത്. ബാക്കി (B): a-4, b-2, c-1, d-3. <strong>ഉത്തരം: (B)</strong>.</p>
         </div>
         <div class="important">
@@ -919,7 +1541,8 @@
         <span class="section-title-text">11. Master Formula Sheet</span>
       </h2>
       <div class="section-body">
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>#</th><th>പുല്ലിംഗ അന്ത്യം</th><th>സ്ത്രീലിംഗ അന്ത്യം</th><th>ഉദാഹരണം</th></tr></thead>
           <tbody>
             <tr><td>1</td><td>-അൻ</td><td>-ഇ / -അൾ</td><td>കള്ളൻ × കള്ളി, അവൻ × അവൾ</td></tr>
@@ -931,6 +1554,7 @@
             <tr><td>7</td><td>-ൻ</td><td>-ആ (ഹ്രസ്വം 'അ')</td><td>സുതൻ × സുത, ശിഷ്യൻ × ശിഷ്യ</td></tr>
           </tbody>
         </table>
+</div>
       </div>
     </section>
 
@@ -991,9 +1615,10 @@
       <div class="section-body">
         <div class="quiz-dashboard">
           <div class="score-stats">
-            <span>ശരി: <span class="sc-correct" id="scoreCorrect">0</span></span>
-            <span>തെറ്റ്: <span class="sc-wrong" id="scoreWrong">0</span></span>
-            <span>ആകെ: <span class="sc-total" id="scoreTotal">0</span></span>
+            <span class="sc-total">📝 ആകെ: <span id="scoreTotal">0</span></span>
+            <span class="sc-correct">✅ ശരി: <span id="scoreCorrect">0</span></span>
+            <span class="sc-wrong">❌ തെറ്റ്: <span id="scoreWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <div><button type="button" class="util-btn" id="resetQuizBtn">🔄 വീണ്ടും തുടങ്ങുക</button></div>
         </div>
@@ -1005,181 +1630,593 @@
 </div>
 
 <script>
-  // ===== Section collapse =====
-  document.querySelectorAll('.section h2').forEach(h2 => {
-    h2.addEventListener('click', (e) => {
-      if (e.target.tagName === 'INPUT') return;
-      const section = h2.closest('.section');
-      section.classList.toggle('collapsed');
-      h2.setAttribute('aria-expanded', !section.classList.contains('collapsed'));
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  var sections = Array.from(document.querySelectorAll('.section'));
+  var tocLinks = Array.from(document.querySelectorAll('.toc-nav a'));
+
+  sections.forEach(function (sec) {
+    var h2 = sec.querySelector('h2');
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
+    }
+  });
+
+  function toggleSection(sec) {
+    var isCollapsed = sec.classList.toggle('collapsed');
+    var h2 = sec.querySelector('h2');
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    if (!isCollapsed) {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function openOnly(sec) {
+    sec.classList.remove('collapsed');
+    var h2 = sec.querySelector('h2');
+    if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
     });
-    h2.addEventListener('keydown', (e) => {
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  sections.forEach(function (sec) {
+    var h2 = sec.querySelector('h2');
+    if (!h2) return;
+    h2.addEventListener('click', function (e) {
+      if (e.target.classList.contains('section-done-check')) return;
+      toggleSection(sec);
+    });
+    h2.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault(); h2.click();
+        if (e.target.classList.contains('section-done-check')) return;
+        e.preventDefault();
+        toggleSection(sec);
       }
     });
   });
 
-  document.getElementById('expandAll').addEventListener('click', () => {
-    document.querySelectorAll('.section').forEach(s => {
-      s.classList.remove('collapsed');
-      const h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded', 'true');
-    });
-  });
-  document.getElementById('collapseAll').addEventListener('click', () => {
-    document.querySelectorAll('.section').forEach(s => {
-      s.classList.add('collapsed');
-      const h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded', 'false');
-    });
-  });
+  if (sections.length > 0) { openOnly(sections[0]); }
 
-  // ===== Theme =====
-  const toggleThemeBtn = document.getElementById('toggleTheme');
-  toggleThemeBtn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    document.documentElement.setAttribute('data-theme', current === 'dark' ? '' : 'dark');
-    toggleThemeBtn.textContent = current === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode';
-  });
+  var expandAllBtn = document.getElementById('expandAll');
+  var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  // ===== Flashcard =====
-  const toggleRecallBtn = document.getElementById('toggleRecall');
-  toggleRecallBtn.addEventListener('click', () => {
-    document.body.classList.toggle('recall-mode');
-    toggleRecallBtn.classList.toggle('active');
-    toggleRecallBtn.textContent = document.body.classList.contains('recall-mode') ? '🧠 Flashcard Mode ON' : '🧠 Flashcard Mode';
-  });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
 
-  // ===== Search =====
-  const searchInput = document.getElementById('noteSearch');
-  const noResults = document.getElementById('noResults');
-  searchInput.addEventListener('input', () => {
-    const q = searchInput.value.trim().toLowerCase();
-    let found = false;
-    document.querySelectorAll('.section').forEach(section => {
-      const text = section.textContent.toLowerCase();
-      if (!q || text.includes(q)) {
-        section.style.display = '';
-        if (q) { section.classList.remove('collapsed'); found = true; }
-      } else { section.style.display = 'none'; }
-    });
-    noResults.style.display = (q && !found) ? 'block' : 'none';
-  });
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHiddenPullingam1413';
 
-  // ===== Progress =====
-  const checks = document.querySelectorAll('.section-done-check');
-  const progressFill = document.getElementById('progressFill');
-  const progressPercent = document.getElementById('progressPercent');
-  function updateProgress() {
-    const total = checks.length;
-    const done = [...checks].filter(c => c.checked).length;
-    const pct = Math.round((done / total) * 100);
-    progressFill.style.width = pct + '%';
-    progressPercent.textContent = pct + '%';
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
   }
-  checks.forEach(c => c.addEventListener('change', updateProgress));
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
+    });
+  }
+
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
+    });
+  }
+
+  // === THEME TOGGLE (LIGHT / DARK / SEPIA) ===
+  var themeBtn = document.getElementById('toggleTheme');
+  var themes = ['light', 'dark', 'sepia'];
+  var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
+
+  try {
+    var savedTheme = localStorage.getItem('keralaThemePullingam1413');
+    if (savedTheme && themes.indexOf(savedTheme) !== -1) {
+      currentThemeIdx = themes.indexOf(savedTheme);
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeLabel(savedTheme);
+    }
+  } catch (e) {}
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+      var nextTheme = themes[currentThemeIdx];
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      updateThemeLabel(nextTheme);
+      try { localStorage.setItem('keralaThemePullingam1413', nextTheme); } catch (e) {}
+    });
+  }
+
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
+  var recallBtn = document.getElementById('toggleRecall');
+  if (recallBtn) {
+    recallBtn.addEventListener('click', function () {
+      var active = document.body.classList.toggle('recall-mode');
+      recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      document.querySelectorAll('strong.revealed').forEach(function (el) {
+        el.classList.remove('revealed');
+      });
+    });
+
+    document.body.addEventListener('click', function (e) {
+      if (document.body.classList.contains('recall-mode') && e.target.tagName === 'STRONG') {
+        e.target.classList.toggle('revealed');
+      }
+    });
+  }
+
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
+  var searchInput = document.getElementById('noteSearch');
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec6', 'sec7', 'sec8', 'sec9', 'sec11', 'sec13'];
+  var quizIds = ['sec10', 'sec14'];
+  var highIds = ['sec0', 'sec1', 'sec2', 'sec3', 'sec4', 'sec5', 'sec6', 'sec8', 'sec11'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return highIds.indexOf(id) !== -1 || sec.textContent.indexOf('★★★') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
+        }
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
+      }
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec14');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
+  var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
+  var progressFill = document.getElementById('progressFill');
+  var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
+
+  function updateProgress() {
+    var total = doneChecks.length;
+    var checked = doneChecks.filter(function (c) { return c.checked; }).length;
+    var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+    if (progressFill) progressFill.style.width = pct + '%';
+    if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
+  }
+
+  doneChecks.forEach(function (chk) {
+    var secId = chk.getAttribute('data-sec');
+    try {
+      if (localStorage.getItem('keralaSecDonePullingam1413_' + secId) === '1') {
+        chk.checked = true;
+      }
+    } catch (e) {}
+
+    chk.addEventListener('click', function (e) { e.stopPropagation(); });
+    chk.addEventListener('change', function () {
+      try {
+        if (chk.checked) localStorage.setItem('keralaSecDonePullingam1413_' + secId, '1');
+        else localStorage.removeItem('keralaSecDonePullingam1413_' + secId);
+      } catch (e) {}
+      updateProgress();
+    });
+  });
   updateProgress();
 
-  // ===== TOC active =====
-  const tocLinks = document.querySelectorAll('.toc-nav a');
-  const sections = [...document.querySelectorAll('.section')];
-  function setActiveTOC() {
-    let current = sections[0]?.id;
-    for (const sec of sections) {
-      if (sec.getBoundingClientRect().top <= 120) current = sec.id;
-    }
-    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
-  }
-  window.addEventListener('scroll', setActiveTOC); setActiveTOC();
+  // === TOC ===
+  tocLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var targetId = link.getAttribute('href');
+      if (!targetId) return;
+      var target = document.querySelector(targetId);
+      if (!target) return;
 
-  // ===== MCQ Data =====
-  const mcqs = [
-    { q: "'വിദ്വാൻ' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ["വിദ്വതി", "വിദൂഷകി", "വിദുഷി", "വിദൂഷി"], answer: 2, explain: "അപവാദ ജോഡി: വിദ്വാൻ × വിദുഷി." },
-    { q: "'തമ്പുരാൻ' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ["തമ്പുരാനി", "തമ്പുരാത്തി", "തമ്പുരാട്ടി", "തമ്പുരാൾ"], answer: 2, explain: "ആൻ → ആട്ടി." },
-    { q: "ആനയുടെ പെൺവർഗ്ഗത്തെ എന്ത് വിളിക്കുന്നു?", options: ["പിട", "കൊമ്പൻ", "മോഴ", "പിടി"], answer: 3, explain: "ആനയുടെ പെൺ = പിടി (പിടിയാന). പിട = പെൺകോഴി." },
-    { q: "'നേതാവ്' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ["നേത്രി", "നേതാവി", "നേതിനി", "നേത്രിണി"], answer: 0, explain: "-താവ് → -ത്രി." },
-    { q: "'കവി' എന്ന പദത്തിന്റെ ശരിയായ സ്ത്രീലിംഗ രൂപം?", options: ["കവയിത്രി", "കവിയിത്രി", "കവയത്രി", "കവിത്രി"], answer: 0, explain: "കവ + യിത്രി = കവയിത്രി." },
-    { q: "'വിധുരൻ' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ["വിധവ", "വിധുര", "വിധുരി", "വിധവി"], answer: 0, explain: "വിധുരൻ = ഭാര്യ മരിച്ചവൻ; വിധവ = ഭർത്താവ് മരിച്ചവൾ." },
-    { q: "നമ്പൂതിരി സ്ത്രീലിംഗം?", options: ["നമ്പൂതിരിണി", "അന്തർജ്ജനം", "നമ്പൂതിരിച്ചി", "ബ്രാഹ്മണി"], answer: 1, explain: "നമ്പൂതിരി × അന്തർജ്ജനം." },
-    { q: "'ഗായകൻ' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ["ഗായിക", "ഗായകി", "ഗായത്രി", "ഗായനി"], answer: 0, explain: "-കൻ → -ഇക." },
-    { q: "ചാക്യാർ സ്ത്രീലിംഗം?", options: ["ചാക്യാരി", "ഇല്ലോടമ്മ", "നങ്ങ്യാർ", "ചാക്യാർത്തി"], answer: 1, explain: "ചാക്യാർ × ഇല്ലോടമ്മ (ഇല്ലത്തമ്മ)." },
-    { q: "ശരിയായ ജോഡി ഏത്?", options: ["ഭർത്താവ് × ഭർത്രി", "വിദ്വാൻ × വിദുഷി", "കവി × കവിയിത്രി", "വിധുരൻ × വിധവി"], answer: 1, explain: "വിദ്വാൻ × വിദുഷി മാത്രം ശരി. ബാക്കിയുള്ളവ തെറ്റ്." }
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
+      openOnly(target);
+      tocLinks.forEach(function (l) { l.classList.remove('active'); });
+      link.classList.add('active');
+
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
+      var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var observerOptions = { rootMargin: '-15% 0px -75% 0px', threshold: 0 };
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute('id');
+          if (!id) return;
+          tocLinks.forEach(function (link) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+    sections.forEach(function (sec) { observer.observe(sec); });
+  }
+
+  // === INTERACTIVE MCQ WITH SAVE / SHOW / MARK / LOCK & PSC NEGATIVE MARKING (-1/3) ===
+  var mcqs = [
+    { q: "'വിദ്വാൻ' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ['വിദ്വതി', 'വിദൂഷകി', 'വിദുഷി', 'വിദൂഷി'], answer: 2, explain: 'അപവാദ ജോഡി: വിദ്വാൻ × വിദുഷി.' },
+    { q: "'തമ്പുരാൻ' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ['തമ്പുരാനി', 'തമ്പുരാത്തി', 'തമ്പുരാട്ടി', 'തമ്പുരാൾ'], answer: 2, explain: 'ആൻ → ആട്ടി.' },
+    { q: 'ആനയുടെ പെൺവർഗ്ഗത്തെ എന്ത് വിളിക്കുന്നു?', options: ['പിട', 'കൊമ്പൻ', 'മോഴ', 'പിടി'], answer: 3, explain: 'ആനയുടെ പെൺ = പിടി (പിടിയാന). പിട = പെൺകോഴി.' },
+    { q: "'നേതാവ്' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ['നേത്രി', 'നേതാവി', 'നേതിനി', 'നേത്രിണി'], answer: 0, explain: '-താവ് → -ത്രി.' },
+    { q: "'കവി' എന്ന പദത്തിന്റെ ശരിയായ സ്ത്രീലിംഗ രൂപം?", options: ['കവയിത്രി', 'കവിയിത്രി', 'കവയത്രി', 'കവിത്രി'], answer: 0, explain: 'കവ + യിത്രി = കവയിത്രി.' },
+    { q: "'വിധുരൻ' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ['വിധവ', 'വിധുര', 'വിധുരി', 'വിധവി'], answer: 0, explain: 'വിധുരൻ = ഭാര്യ മരിച്ചവൻ; വിധവ = ഭർത്താവ് മരിച്ചവൾ.' },
+    { q: 'നമ്പൂതിരി സ്ത്രീലിംഗം?', options: ['നമ്പൂതിരിണി', 'അന്തർജ്ജനം', 'നമ്പൂതിരിച്ചി', 'ബ്രാഹ്മണി'], answer: 1, explain: 'നമ്പൂതിരി × അന്തർജ്ജനം.' },
+    { q: "'ഗായകൻ' എന്ന പദത്തിന്റെ സ്ത്രീലിംഗം?", options: ['ഗായിക', 'ഗായകി', 'ഗായത്രി', 'ഗായനി'], answer: 0, explain: '-കൻ → -ഇക.' },
+    { q: 'ചാക്യാർ സ്ത്രീലിംഗം?', options: ['ചാക്യാരി', 'ഇല്ലോടമ്മ', 'നങ്ങ്യാർ', 'ചാക്യാർത്തി'], answer: 1, explain: 'ചാക്യാർ × ഇല്ലോടമ്മ (ഇല്ലത്തമ്മ).' },
+    { q: 'ശരിയായ ജോഡി ഏത്?', options: ['ഭർത്താവ് × ഭർത്രി', 'വിദ്വാൻ × വിദുഷി', 'കവി × കവിയിത്രി', 'വിധുരൻ × വിധവി'], answer: 1, explain: 'വിദ്വാൻ × വിദുഷി മാത്രം ശരി. ബാക്കിയുള്ളവ തെറ്റ്.' }
   ];
 
-  const quizContainer = document.getElementById('quizContainer');
-  const scoreCorrect = document.getElementById('scoreCorrect');
-  const scoreWrong = document.getElementById('scoreWrong');
-  const scoreTotal = document.getElementById('scoreTotal');
-  let correctCount = 0, wrongCount = 0, answeredCount = 0;
+  var letters = ['A', 'B', 'C', 'D'];
+  var quizPrefix = 'keralaPullingam1413Q_';
+  var quizContainer = document.getElementById('quizContainer');
+
+  function updateScoreboard() {
+    var total = mcqs.length;
+    var correct = 0;
+    var wrong = 0;
+    mcqs.forEach(function (item, qIndex) {
+      try {
+        var stored = localStorage.getItem(quizPrefix + qIndex);
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed && parsed.saved && parsed.selected !== null && parsed.selected !== undefined) {
+            if (parsed.selected === item.answer) correct++;
+            else wrong++;
+          }
+        }
+      } catch (e) {}
+    });
+    var netScore = correct - (wrong / 3);
+    var scTotal = document.getElementById('scoreTotal');
+    var scCorrect = document.getElementById('scoreCorrect');
+    var scWrong = document.getElementById('scoreWrong');
+    var scNet = document.getElementById('scNet');
+    if (scTotal) scTotal.textContent = total;
+    if (scCorrect) scCorrect.textContent = correct;
+    if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
+  }
 
   function renderQuiz() {
+    if (!quizContainer) return;
     quizContainer.innerHTML = '';
-    correctCount = 0; wrongCount = 0; answeredCount = 0;
-    updateScore();
-    mcqs.forEach((item, index) => {
-      const div = document.createElement('div');
+
+    mcqs.forEach(function (item, qIndex) {
+      var storageKey = quizPrefix + qIndex;
+      var div = document.createElement('div');
       div.className = 'question-item';
-      div.dataset.index = index;
-      const qText = document.createElement('div');
+      div.setAttribute('data-qindex', String(qIndex));
+
+      var qText = document.createElement('div');
       qText.className = 'q-text';
-      qText.textContent = `${index + 1}. ${item.q}`;
+      qText.textContent = (qIndex + 1) + '. ' + item.q;
       div.appendChild(qText);
-      const optionsDiv = document.createElement('div');
+
+      var optionsDiv = document.createElement('div');
       optionsDiv.className = 'options';
-      item.options.forEach((opt, oi) => {
-        const btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt; btn.dataset.oi = oi;
-        btn.addEventListener('click', () => handleOptionClick(div, index, oi));
+      var optionBtns = [];
+
+      item.options.forEach(function (opt, oi) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.setAttribute('data-opt', String(oi));
+        btn.textContent = letters[oi] + '. ' + opt;
         optionsDiv.appendChild(btn);
+        optionBtns.push(btn);
       });
       div.appendChild(optionsDiv);
-      const controls = document.createElement('div');
+
+      var controls = document.createElement('div');
       controls.className = 'q-controls';
-      const showBtn = document.createElement('button');
-      showBtn.type = 'button'; showBtn.className = 'btn-show'; showBtn.textContent = 'ഉത്തരം കാണിക്കുക';
-      showBtn.addEventListener('click', () => div.querySelector('.answer-block').classList.toggle('show'));
+
+      var saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'btn-save';
+      saveBtn.textContent = 'Save Answer';
+
+      var showBtn = document.createElement('button');
+      showBtn.type = 'button';
+      showBtn.className = 'btn-show';
+      showBtn.textContent = 'Show Answer';
+
+      var markBtn = document.createElement('button');
+      markBtn.type = 'button';
+      markBtn.className = 'btn-mark';
+      markBtn.textContent = 'Mark for Review';
+
+      var lockBtn = document.createElement('button');
+      lockBtn.type = 'button';
+      lockBtn.className = 'btn-lock';
+      lockBtn.textContent = '🔒 Lock';
+
+      var statusSpan = document.createElement('span');
+      statusSpan.className = 'q-status';
+      statusSpan.textContent = '';
+
+      controls.appendChild(saveBtn);
       controls.appendChild(showBtn);
-      const status = document.createElement('span');
-      status.className = 'q-status'; status.textContent = 'ഉത്തരം നൽകിയിട്ടില്ല';
-      controls.appendChild(status); div.appendChild(controls);
-      const ansBlock = document.createElement('div');
-      ansBlock.className = 'answer-block';
-      ansBlock.innerHTML = `<div class="answer-label">ശരിയുത്തരം: ${item.options[item.answer]}</div><div class="explanation">${item.explain}</div>`;
-      div.appendChild(ansBlock);
+      controls.appendChild(markBtn);
+      controls.appendChild(lockBtn);
+      controls.appendChild(statusSpan);
+      div.appendChild(controls);
+
+      var answerBlock = document.createElement('div');
+      answerBlock.className = 'answer-block';
+      answerBlock.style.display = 'none';
+
+      var ansLabel = document.createElement('div');
+      ansLabel.className = 'answer-label';
+      ansLabel.textContent = 'ശരിയുത്തരം: (' + letters[item.answer] + ') ' + item.options[item.answer];
+      answerBlock.appendChild(ansLabel);
+
+      var ansExpl = document.createElement('div');
+      ansExpl.className = 'explanation';
+      ansExpl.textContent = item.explain;
+      answerBlock.appendChild(ansExpl);
+      div.appendChild(answerBlock);
+
+      var state = { selected: null, saved: false, marked: false, locked: false };
+      try {
+        var stored = localStorage.getItem(storageKey);
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed) {
+            state.selected = (parsed.selected !== null && parsed.selected !== undefined) ? parsed.selected : null;
+            state.saved = !!parsed.saved;
+            state.marked = !!parsed.marked;
+            state.locked = !!parsed.locked;
+          }
+        }
+      } catch (e) {}
+
+      function persist() {
+        try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function showResult() {
+        if (state.selected === null) return;
+        optionBtns.forEach(function (b, i) {
+          b.classList.remove('correct', 'wrong');
+          if (i === item.answer) b.classList.add('correct');
+          if (i === state.selected && i !== item.answer) b.classList.add('wrong');
+        });
+        statusSpan.textContent = (state.selected === item.answer) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
+        answerBlock.style.display = 'block';
+      }
+
+      function applyLock(locked) {
+        state.locked = locked;
+        optionBtns.forEach(function (b) {
+          if (locked) b.classList.add('locked');
+          else b.classList.remove('locked');
+        });
+        if (locked) {
+          lockBtn.textContent = '🔓 Unlock';
+          statusSpan.textContent = 'Locked';
+          if (state.selected !== null) showResult();
+        } else {
+          lockBtn.textContent = '🔒 Lock';
+          if (!state.saved) statusSpan.textContent = 'Unlocked';
+          else showResult();
+        }
+        persist();
+      }
+
+      if (state.selected !== null && optionBtns[state.selected]) {
+        optionBtns[state.selected].classList.add('selected');
+      }
+      if (state.saved && state.selected !== null) {
+        showResult();
+        statusSpan.textContent += ' — Saved';
+      }
+      if (state.marked) markBtn.classList.add('active');
+      if (state.locked) applyLock(true);
+
+      optionBtns.forEach(function (btn, oi) {
+        btn.addEventListener('click', function () {
+          if (state.locked) return;
+          optionBtns.forEach(function (b) { b.classList.remove('selected', 'correct', 'wrong'); });
+          btn.classList.add('selected');
+          state.selected = oi;
+          state.saved = false;
+          statusSpan.textContent = '';
+          answerBlock.style.display = 'none';
+          persist();
+        });
+      });
+
+      saveBtn.addEventListener('click', function () {
+        if (state.locked) return;
+        if (state.selected === null) {
+          statusSpan.textContent = 'Select an option';
+          return;
+        }
+        state.saved = true;
+        persist();
+        showResult();
+        statusSpan.textContent += ' — Saved';
+        updateScoreboard();
+      });
+
+      showBtn.addEventListener('click', function () {
+        answerBlock.style.display = (answerBlock.style.display === 'none' || answerBlock.style.display === '') ? 'block' : 'none';
+      });
+
+      markBtn.addEventListener('click', function () {
+        state.marked = !state.marked;
+        markBtn.classList.toggle('active', state.marked);
+        persist();
+      });
+
+      lockBtn.addEventListener('click', function () {
+        applyLock(!state.locked);
+      });
+
       quizContainer.appendChild(div);
     });
-  }
 
-  function handleOptionClick(questionDiv, qIndex, selectedOi) {
-    if (questionDiv.dataset.answered === 'true') return;
-    questionDiv.dataset.answered = 'true';
-    const item = mcqs[qIndex];
-    const allBtns = questionDiv.querySelectorAll('.opt-btn');
-    allBtns.forEach((b, i) => {
-      b.classList.add('locked');
-      if (i === item.answer) b.classList.add('correct');
-      if (i === selectedOi && selectedOi !== item.answer) b.classList.add('wrong');
-    });
-    const status = questionDiv.querySelector('.q-status');
-    if (selectedOi === item.answer) {
-      correctCount++; status.textContent = '✓ ശരി'; status.style.color = 'var(--memory-border)';
-    } else {
-      wrongCount++; status.textContent = '✗ തെറ്റ്'; status.style.color = 'var(--trap-border)';
-    }
-    answeredCount++; updateScore();
-    questionDiv.querySelector('.answer-block').classList.add('show');
-  }
-
-  function updateScore() {
-    scoreCorrect.textContent = correctCount;
-    scoreWrong.textContent = wrongCount;
-    scoreTotal.textContent = answeredCount;
+    updateScoreboard();
   }
 
   renderQuiz();
-  document.getElementById('resetQuizBtn').addEventListener('click', renderQuiz);
-  document.getElementById('resetQuiz').addEventListener('click', renderQuiz);
 
-  setTimeout(setActiveTOC, 200);
+  function resetAllQuiz() {
+    if (!confirm('എല്ലാ ഉത്തരങ്ങളും റീസെറ്റ് ചെയ്യണോ? (Reset all saved quiz answers?)')) return;
+    try {
+      Object.keys(localStorage).forEach(function (key) {
+        if (key.indexOf(quizPrefix) === 0) localStorage.removeItem(key);
+      });
+    } catch (e) {}
+    renderQuiz();
+  }
+
+  var resetBtn = document.getElementById('resetQuiz');
+  if (resetBtn) resetBtn.addEventListener('click', resetAllQuiz);
+  var resetBtnBottom = document.getElementById('resetQuizBtn');
+  if (resetBtnBottom) resetBtnBottom.addEventListener('click', resetAllQuiz);
+});
 </script>
+</body>
+</html>
 </body>
 </html>

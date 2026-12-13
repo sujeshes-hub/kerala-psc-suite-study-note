@@ -151,12 +151,175 @@
     .chapter-header h1 { font-size: 25px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
 
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.24);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.34);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px;
-      border-radius: 10px; margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
       border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #a5d6a7;
     }
     .search-input {
       flex: 1; min-width: 200px; padding: 8px 12px;
@@ -350,7 +513,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute {
@@ -367,6 +530,257 @@
 
     .map-container { max-width: 100%; overflow-x: auto; }
     .map-container svg { max-width: 100%; height: auto; }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f5fbf6;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #2e5934;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -418,12 +832,36 @@
       <div class="subtitle">Motion &amp; Laws of Motion | Kerala PSC Rank File – Complete Verified Notes</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: ജഡത്വം, ചന്ദ്രയാൻ, ആക്കം, പ്രൊജക്ടൈൽ)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: ജഡത്വം, ചന്ദ്രയാൻ, ആക്കം, പ്രൊജക്ടൈൽ)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -522,7 +960,7 @@
               <li><strong>സ്ഥാനാന്തരം (Displacement):</strong> ഒരു വസ്തുവിന്റെ ആദ്യ സ്ഥാനവും അന്ത്യ സ്ഥാനവും തമ്മിലുള്ള <strong>ഏറ്റവും കുറഞ്ഞ നേർരേഖാ ദൂരം</strong>. കൃത്യമായ ദിശയുള്ളതിനാൽ ഇതൊരു <strong>സദിശ അളവാണ് (Vector)</strong>. രണ്ടു അളവുകളുടെയും SI യൂണിറ്റ് <strong>മീറ്റർ (m)</strong> ആണ്.</li>
               <li><em>പ്രധാന നിയമം:</em> ഒരു വസ്തു സഞ്ചരിച്ച് തുടങ്ങിയ ബിന്ദുവിൽ തന്നെ തിരിച്ചെത്തിയാൽ അതിന്റെ <strong>സ്ഥാനാന്തരം പൂജ്യമായിരിക്കും</strong>. നേർരേഖയിലൂടെ ഒരേ ദിശയിൽ സഞ്ചരിക്കുന്ന വസ്തുവിന്റെ ദൂരവും സ്ഥാനാന്തരവും തുല്യമായിരിക്കും. അതിനാൽ ദൂരവും സ്ഥാനാന്തരവും തമ്മിലുള്ള അനുപാതം എപ്പോഴും 1-ഓ അതിൽ കൂടുതലോ ആയിരിക്കും (Distance/Displacement ≥ 1) (സ്ഥാനാന്തരം പൂജ്യമാകുന്ന സന്ദർഭത്തിൽ ഈ അനുപാതം നിർവ്വചിക്കാനാവില്ല).</li>
               <li><strong>ദൂരം ≥ |സ്ഥാനാന്തരം|</strong> (Distance ≥ |Displacement|). സ്ഥാനാന്തരം പോസിറ്റീവ്, നെഗറ്റീവ്, പൂജ്യം ആകാം.</li>
-              <li><em>ഉദാഹരണം:</strong> ഒരു 400 m ട്രാക്കിൽ ഒരു ചുറ്റ് ഓടിയാൽ: ദൂരം = 400 m, സ്ഥാനാന്തരം = 0. അർദ്ധവൃത്തം ഓടിയാൽ: ദൂരം = πr, സ്ഥാനാന്തരം = 2r (വ്യാസം).</li>
+              <li><em>ഉദാഹരണം:</em> ഒരു 400 m ട്രാക്കിൽ ഒരു ചുറ്റ് ഓടിയാൽ: ദൂരം = 400 m, സ്ഥാനാന്തരം = 0. അർദ്ധവൃത്തം ഓടിയാൽ: ദൂരം = πr, സ്ഥാനാന്തരം = 2r (വ്യാസം).</li>
               <li><span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"ദൂരം = വഴി (Path), സ്ഥാനാന്തരം = ഡയറക്ട് (Direct)"</strong> — വഴി നീളം, നേർ അകലം.</span></li>
             </ul>
           </li>
@@ -548,6 +986,61 @@
             </ul>
           </li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ദൂരം vs സ്ഥാനാന്തരം, ചലന ഗ്രാഫുകൾ, km/h ↔ m/s പരിവർത്തനം">
+            <defs>
+              <linearGradient id="kgBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5fbf6"/>
+                <stop offset="100%" stop-color="#e8f5e9"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#kgBg)" stroke="#a5d6a7" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">ചലന ഗ്രാഫുകൾ · ദൂരം vs സ്ഥാനാന്തരം · km/h ↔ m/s സൂത്രം</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Card 1: Distance vs Displacement -->
+              <rect x="0" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#1b5e20" stroke-width="1.5"/>
+              <rect x="0" y="0" width="234" height="30" rx="12" fill="#e8f5e9"/>
+              <text x="117" y="20" text-anchor="middle" font-size="11.4" font-weight="700" fill="#1b5e20">1. ദൂരം ≥ |സ്ഥാനാന്തരം|</text>
+              <circle cx="72" cy="82" r="28" fill="none" stroke="#1b5e20" stroke-width="2" stroke-dasharray="4 2"/>
+              <line x1="44" y1="82" x2="100" y2="82" stroke="#c62828" stroke-width="2"/>
+              <circle cx="44" cy="82" r="3.5" fill="#0d47a1"/>
+              <circle cx="100" cy="82" r="3.5" fill="#c62828"/>
+              <text x="166" y="72" text-anchor="middle" font-size="9.6" font-weight="700" fill="#1b5e20">1 ചുറ്റ്: d = 2πr</text>
+              <text x="166" y="88" text-anchor="middle" font-size="9.6" font-weight="700" fill="#c62828">സ്ഥാനാന്തരം = 0</text>
+              <text x="166" y="106" text-anchor="middle" font-size="9.2" fill="#0d47a1">½ ചുറ്റ്: s = 2r</text>
+              <rect x="12" y="122" width="210" height="34" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="117" y="138" text-anchor="middle" font-size="9.4" font-weight="700" fill="#8d4e00">ഓഡോമീറ്റർ = ദൂരം • സ്പീഡോമീറ്റർ = വേഗത</text>
+              <text x="117" y="151" text-anchor="middle" font-size="8.6" fill="#4a5f72">ദൂരം ഒരിക്കലും നെഗറ്റീവ് ആകില്ല!</text>
+
+              <!-- Card 2: Motion Graphs -->
+              <rect x="246" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#0d47a1" stroke-width="1.5"/>
+              <rect x="246" y="0" width="234" height="30" rx="12" fill="#e3f2fd"/>
+              <text x="363" y="20" text-anchor="middle" font-size="11.4" font-weight="700" fill="#0d47a1">2. ചലന ഗ്രാഫ് നിയമങ്ങൾ</text>
+              <rect x="258" y="40" width="210" height="46" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="363" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e20">ദൂര–സമയ (s–t) ഗ്രാഫ്:</text>
+              <text x="363" y="74" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">ചരിവ് (Slope) = വേഗത</text>
+              <rect x="258" y="94" width="210" height="62" rx="7" fill="#f3e5f5" stroke="#ce93d8"/>
+              <text x="363" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#4a148c">പ്രവേഗ–സമയ (v–t) ഗ്രാഫ്:</text>
+              <text x="363" y="129" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b71c1c">ചരിവ് (Slope) = ത്വരണം (a)</text>
+              <text x="363" y="147" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5e20">വിസ്തീർണ്ണം (Area) = സ്ഥാനാന്തരം</text>
+
+              <!-- Card 3: Unit Conversion & Gravity -->
+              <rect x="492" y="0" width="232" height="168" rx="12" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+              <rect x="492" y="0" width="232" height="30" rx="12" fill="#fce4ec"/>
+              <text x="608" y="20" text-anchor="middle" font-size="11.4" font-weight="700" fill="#b71c1c">3. യൂണിറ്റ് മാറ്റം &amp; ഗുരുത്വം (g)</text>
+              <rect x="504" y="40" width="208" height="46" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="608" y="57" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">km/h → m/s : × 5/18</text>
+              <text x="608" y="75" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">m/s → km/h : × 18/5</text>
+              <rect x="504" y="94" width="208" height="62" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="608" y="111" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e20">ഭൂമിയിൽ g = 9.8 m/s²</text>
+              <text x="608" y="128" text-anchor="middle" font-size="9.4" fill="#14202b">ചന്ദ്രനിൽ g ≈ 1.6 m/s² (⅙)</text>
+              <text x="608" y="146" text-anchor="middle" font-size="9.1" font-weight="700" fill="#b71c1c">ഉയർന്ന സ്ഥാനത്ത് v = 0, a = g ✓</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 4.1 – ദൂരം/സ്ഥാനാന്തരം, s–t &amp; v–t ഗ്രാഫ് നിയമങ്ങൾ, വേഗത പരിവർത്തന സൂത്രം.</div>
+        </div>
       </div>
     </section>
 
@@ -595,6 +1088,55 @@
           <li><span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"എടുക്കുമ്പോൾ പിന്നിലേക്ക് = നിശ്ചലം (Rest); നിർത്തുമ്പോൾ മുന്നിലേക്ക് = ചലനം (Motion); വളവിൽ പുറത്തേക്ക് = ദിശ (Direction)"</strong>. ശരീരം <strong>പഴയ അവസ്ഥ തുടരാൻ</strong> ശ്രമിക്കുന്നു എന്ന് ഓർക്കുക.</span></li>
           <li><span class="stars">⭐⭐⭐</span> സീറ്റ് ബെൽറ്റും എയർബാഗും ചലന ജഡത്വത്തിൽ നിന്ന് ഉണ്ടാകുന്ന അപകടം കുറയ്ക്കുന്നു. കുലുക്കി ഉണക്കുമ്പോൾ വസ്ത്രത്തിലെ വെള്ളത്തുള്ളികൾ തെറിക്കുന്നത്, ഒരു കാർഡിന് മുകളിലെ നാണയം കാർഡ് വലിച്ചെടുക്കുമ്പോൾ ഗ്ലാസ്സിലേക്ക് വീഴുന്നത് എന്നിവ നിശ്ചല ജഡത്വത്തിന് ഉദാഹരണങ്ങളാണ്.</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ജഡത്വത്തിന്റെ 3 തരങ്ങളും PSC നിത്യജീവിത ഉദാഹരണങ്ങളും">
+            <defs>
+              <linearGradient id="inBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5fbf6"/>
+                <stop offset="100%" stop-color="#e8f5e9"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="222" rx="14" fill="url(#inBg)" stroke="#a5d6a7" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">ജഡത്വം (Inertia ∝ Mass) – 3 തരങ്ങളും PSC സ്ഥിരം ഉദാഹരണങ്ങളും</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Inertia of Rest -->
+              <rect x="0" y="0" width="234" height="164" rx="12" fill="#ffffff" stroke="#1b5e20" stroke-width="1.5"/>
+              <rect x="0" y="0" width="234" height="30" rx="12" fill="#e8f5e9"/>
+              <text x="117" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">1. നിശ്ചല ജഡത്വം (Rest)</text>
+              <text x="117" y="51" text-anchor="middle" font-size="10.2" font-weight="700" fill="#c62828">ബസ് എടുക്കുമ്പോൾ → പിന്നിലേക്ക്</text>
+              <line x1="14" y1="62" x2="220" y2="62" stroke="#c8e6c9" stroke-dasharray="4 3"/>
+              <text x="117" y="83" text-anchor="middle" font-size="9.6" fill="#14202b">• മാവ് കുലുക്കുമ്പോൾ മാമ്പഴം വീഴുന്നത്</text>
+              <text x="117" y="103" text-anchor="middle" font-size="9.6" fill="#14202b">• കാർപെറ്റ് തല്ലുമ്പോൾ പൊടി നീങ്ങുന്നത്</text>
+              <text x="117" y="123" text-anchor="middle" font-size="9.6" fill="#14202b">• കാർഡ് വലിക്കുമ്പോൾ നാണയം വീഴൽ</text>
+              <text x="117" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#1b5e20">പഴയ നിശ്ചലാവസ്ഥ തുടരാൻ ശ്രമം</text>
+
+              <!-- Inertia of Motion -->
+              <rect x="246" y="0" width="234" height="164" rx="12" fill="#ffffff" stroke="#0d47a1" stroke-width="1.5"/>
+              <rect x="246" y="0" width="234" height="30" rx="12" fill="#e3f2fd"/>
+              <text x="363" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d47a1">2. ചലന ജഡത്വം (Motion)</text>
+              <text x="363" y="51" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">ബസ് നിർത്തുമ്പോൾ → മുന്നിലേക്ക്</text>
+              <line x1="260" y1="62" x2="466" y2="62" stroke="#bbdefb" stroke-dasharray="4 3"/>
+              <text x="363" y="83" text-anchor="middle" font-size="9.6" fill="#14202b">• ഫാൻ ഓഫ് ആക്കിയാലും കറങ്ങുന്നത്</text>
+              <text x="363" y="103" text-anchor="middle" font-size="9.6" fill="#14202b">• ഓട്ടക്കാരൻ ഫിനിഷ് കഴിഞ്ഞും ഓടുന്നത്</text>
+              <text x="363" y="123" text-anchor="middle" font-size="9.6" fill="#14202b">• ലോംഗ് ജമ്പ് റൺ-അപ്പ് • സീറ്റ് ബെൽറ്റ്</text>
+              <text x="363" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#0d47a1">പഴയ ചലനാവസ്ഥ തുടരാൻ ശ്രമം</text>
+
+              <!-- Inertia of Direction -->
+              <rect x="492" y="0" width="232" height="164" rx="12" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+              <rect x="492" y="0" width="232" height="30" rx="12" fill="#fff3e0"/>
+              <text x="608" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e65100">3. ദിശാ ജഡത്വം (Direction)</text>
+              <text x="608" y="51" text-anchor="middle" font-size="10.2" font-weight="700" fill="#e65100">വളവ് തിരിയുമ്പോൾ → പുറത്തേക്ക്</text>
+              <line x1="506" y1="62" x2="710" y2="62" stroke="#ffe0b2" stroke-dasharray="4 3"/>
+              <text x="608" y="83" text-anchor="middle" font-size="9.6" fill="#14202b">• ചക്രത്തിൽ നിന്ന് ചെളി തൊടുവരയിൽ</text>
+              <text x="608" y="103" text-anchor="middle" font-size="9.6" fill="#14202b">• കത്തി രാകുമ്പോൾ തീപ്പൊരി തെറിക്കൽ</text>
+              <text x="608" y="123" text-anchor="middle" font-size="9.6" fill="#14202b">• ആനയുടെ ആക്രമണം → വളഞ്ഞോടൽ</text>
+              <text x="608" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#b71c1c">ആശയം: ഗലീലിയോ • പദം: കെപ്ലർ</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 6.1 – നിശ്ചല, ചലന, ദിശാ ജഡത്വങ്ങളുടെ PSC താരതമ്യ കാർഡ്.</div>
+        </div>
       </div>
     </section>
 
@@ -715,11 +1257,59 @@
               <li><strong>SpaDeX (2024 ഡിസംബർ 30, PSLV-C60):</strong> ഉപഗ്രഹ ഡോക്കിംഗ് പരീക്ഷണം; <strong>2025 ജനുവരി 16-ന്</strong> ഡോക്കിംഗ് വിജയം; ഡോക്കിംഗ് നേടിയ <strong>നാലാമത്തെ രാജ്യം</strong> (USSR/റഷ്യ, USA, ചൈന എന്നിവയ്ക്ക് ശേഷം).</li>
               <li><strong>ശുഭാംശു ശുക്ല — Axiom-4 (2025 ജൂൺ):</strong> <strong>അന്താരാഷ്ട്ര ബഹിരാകാശ നിലയത്തിൽ (ISS) എത്തിയ ആദ്യ ഇന്ത്യക്കാരൻ</strong>.</li>
               <li><strong>NISAR (2025 ജൂലൈ 30, GSLV-F16):</strong> NASA-ISRO സംയുക്ത ഭൗമ നിരീക്ഷണ റഡാർ ഉപഗ്രഹം (ലോകത്തെ ആദ്യ ഇരട്ട-ബാൻഡ് L &amp; S റഡാർ ഉപഗ്രഹം).</li>
-              <li><strong>ഭാവി ദൗത്യങ്ങൾ:</strong> ചന്ദ്രയാൻ-4 (ചാന്ദ്ര സാമ്പിൾ റിട്ടേൺ), <strong>ഭാരതീയ അന്തരീക്ഷ് സ്റ്റേഷൻ (2035-ഓടെ ഇന്ത്യയുടെ സ്വന്തം ബഹിരാകാശ നിലയം)</strong>, ശുക്രയാൻ (Venus Orbiter Mission), മംഗൾയാൻ-2. ഇന്ത്യയുടെ സ്വന്തം ദിശാസൂചന സംവിധാനം <strong>NavIC (IRNSS)</strong> — 7 ഉപഗ്രഹങ്ങൾ (<span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"നാവിക (NavIC) = നാവികർക്ക് വഴി കാട്ടുന്നത്"</strong>.</span></li>
+              <li><strong>ഭാവി ദൗത്യങ്ങൾ:</strong> ചന്ദ്രയാൻ-4 (ചാന്ദ്ര സാമ്പിൾ റിട്ടേൺ), <strong>ഭാരതീയ അന്തരീക്ഷ് സ്റ്റേഷൻ (2035-ഓടെ ഇന്ത്യയുടെ സ്വന്തം ബഹിരാകാശ നിലയം)</strong>, ശുക്രയാൻ (Venus Orbiter Mission), മംഗൾയാൻ-2. ഇന്ത്യയുടെ സ്വന്തം ദിശാസൂചന സംവിധാനം <strong>NavIC (IRNSS)</strong> — 7 ഉപഗ്രഹങ്ങൾ. <span class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"നാവിക (NavIC) = നാവികർക്ക് വഴി കാട്ടുന്നത്"</strong>.</span></li>
             </ul>
           </li>
           <li><span class="stars">⭐⭐⭐</span> <strong>ഓർബിറ്റ് ബന്ധം:</strong> ഭൂമിയെ ചുറ്റുന്ന ഉപഗ്രഹങ്ങൾ നിലനിൽക്കുന്നത് <strong>അഭികേന്ദ്ര ബലമായി പ്രവർത്തിക്കുന്ന ഗുരുത്വാകർഷണം</strong> കാരണമാണ് (വർത്തുള ചലനവുമായി ബന്ധം). <strong>ഭൂസ്ഥിര ഉപഗ്രഹത്തിന്റെ (Geostationary) ആവർത്തന കാലം = 24 മണിക്കൂർ, ഉയരം ≈ 36,000 km</strong>; <strong>ധ്രുവീയ ഉപഗ്രഹം (Polar)</strong> ≈ 600–900 km (ഭൗമ നിരീക്ഷണം).</li>
         </ul>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ചന്ദ്രയാൻ 1–2–3 താരതമ്യവും ISRO വിക്ഷേപണ വാഹന ക്രമവും">
+            <defs>
+              <linearGradient id="isroBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5fbf6"/>
+                <stop offset="100%" stop-color="#e8f5e9"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#isroBg)" stroke="#a5d6a7" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#1b5e20">ചന്ദ്രയാൻ 1 – 2 – 3 താരതമ്യം &amp; ISRO വിക്ഷേപണ വാഹന ക്രമം</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Chandrayaan 1 -->
+              <rect x="0" y="0" width="234" height="118" rx="10" fill="#ffffff" stroke="#0d47a1" stroke-width="1.5"/>
+              <rect x="0" y="0" width="234" height="28" rx="10" fill="#e3f2fd"/>
+              <text x="117" y="19" text-anchor="middle" font-size="11.4" font-weight="700" fill="#0d47a1">🌕 ചന്ദ്രയാൻ-1 (2008 ഒക്ടോ 22)</text>
+              <text x="117" y="48" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">വാഹനം: PSLV-C11</text>
+              <text x="117" y="68" text-anchor="middle" font-size="9.6" fill="#14202b">ജല തന്മാത്രകൾ കണ്ടെത്തി (MIP)</text>
+              <text x="117" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#0d47a1">പോയിന്റ്: ജവഹർ പോയിന്റ്</text>
+              <text x="117" y="106" text-anchor="middle" font-size="9" fill="#4a5f72">ഡയറക്ടർ: എം. അണ്ണാദുരൈ</text>
+
+              <!-- Chandrayaan 2 -->
+              <rect x="246" y="0" width="234" height="118" rx="10" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+              <rect x="246" y="0" width="234" height="28" rx="10" fill="#fff3e0"/>
+              <text x="363" y="19" text-anchor="middle" font-size="11.4" font-weight="700" fill="#e65100">🌕 ചന്ദ്രയാൻ-2 (2019 ജൂലൈ 22)</text>
+              <text x="363" y="48" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">വാഹനം: GSLV Mk-III M1</text>
+              <text x="363" y="68" text-anchor="middle" font-size="9.6" fill="#14202b">ഓർബിറ്റർ സജീവം • ഹാർഡ് ലാൻഡിംഗ്</text>
+              <text x="363" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#e65100">പോയിന്റ്: തിരംഗ പോയിന്റ്</text>
+              <text x="363" y="106" text-anchor="middle" font-size="9" fill="#4a5f72">ലാൻഡർ: വിക്രം • റോവർ: പ്രഗ്യാൻ</text>
+
+              <!-- Chandrayaan 3 -->
+              <rect x="492" y="0" width="232" height="118" rx="10" fill="#fff8e1" stroke="#1b5e20" stroke-width="1.7"/>
+              <rect x="492" y="0" width="232" height="28" rx="10" fill="#1b5e20"/>
+              <text x="608" y="19" text-anchor="middle" font-size="11.4" font-weight="700" fill="#ffffff">🏆 ചന്ദ്രയാൻ-3 (2023 ജൂലൈ 14)</text>
+              <text x="608" y="48" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b71c1c">വാഹനം: LVM3-M4</text>
+              <text x="608" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b5e20">2023 ഓഗസ്റ്റ് 23: ദക്ഷിണധ്രുവം (1st!)</text>
+              <text x="608" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#0d47a1">പോയിന്റ്: ശിവശക്തി പോയിന്റ്</text>
+              <text x="608" y="106" text-anchor="middle" font-size="9" fill="#4a5f72">ഓഗസ്റ്റ് 23 = ദേശീയ ബഹിരാകാശ ദിനം</text>
+
+              <!-- Bottom Strip: Launch Vehicles Progression -->
+              <rect x="0" y="130" width="724" height="54" rx="10" fill="#ffffff" stroke="#1b5e20" stroke-width="1.4"/>
+              <text x="362" y="150" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1b5e20">🚀 ISRO വിക്ഷേപണ വാഹനങ്ങളുടെ വികാസ ക്രമം</text>
+              <text x="362" y="172" text-anchor="middle" font-size="10.6" font-weight="700" fill="#0d47a1">SLV-3 (രോഹിണി) → ASLV → PSLV (വർക്ക്ഹോഴ്സ്) → GSLV → LVM3 (ഭാര വാഹകൻ) → SSLV</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 11.1 – ചന്ദ്രയാൻ 1–2–3 ദൗത്യങ്ങളുടെ താരതമ്യവും ISRO വിക്ഷേപണ വാഹന ക്രമവും.</div>
+        </div>
       </div>
     </section>
 
@@ -1096,6 +1686,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1294,7 +1885,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 680px; margin: 0 auto; text-align: center;">
+          <table style="text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(B)</td><td>4</td><td>(C)</td><td>7</td><td>(B)</td><td>10</td><td>(C)</td></tr>
@@ -1346,7 +1937,7 @@
               <li>Distance is never negative (zero only at rest) | Distance ≥ |Displacement| | Slope of s-t graph = speed; slope of v-t graph = acceleration; area under v-t graph = displacement | g = 9.8 m/s² (Moon ≈ 1.6).</li>
             </ul>
           </li>
-          <li><strong>Newton's Laws of Motion (*Principia Mathematica*, 1687):</strong>
+          <li><strong>Newton's Laws of Motion (<em>Principia Mathematica</em>, 1687):</strong>
             <ul>
               <li><strong>1st Law (Law of Inertia):</strong> Defines Force &amp; Inertia. Inertia is directly proportional to <strong>Mass</strong>. <em>Types:</em> Inertia of Rest (passengers fall backward when bus starts), Inertia of Motion (fall forward when bus stops), Inertia of Direction. Concept: Galileo | Term "inertia": Kepler.</li>
               <li><strong>2nd Law:</strong> Rate of change of momentum is proportional to unbalanced force; gives <strong>F = ma</strong>. <strong>Momentum (p = mv)</strong> &amp; <strong>Impulse (I = F × t = Δp)</strong> both have SI unit <strong>kg·m/s (or N·s)</strong>. 1 N = 10⁵ dyne; 1 kgf = 9.8 N; t ↑ → F ↓.</li>
@@ -1423,18 +2014,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1444,6 +2038,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1466,38 +2076,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHiddenMotion72';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
 
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
+
   try {
-    var savedTheme = localStorage.getItem('keralaTheme168motion');
+    var savedTheme = localStorage.getItem('keralaThemeMotion72');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1506,17 +2151,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
-      try { localStorage.setItem('keralaTheme168motion', nextTheme); } catch (e) {}
+      updateThemeLabel(nextTheme);
+      try { localStorage.setItem('keralaThemeMotion72', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1529,36 +2175,99 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec13', 'sec15', 'sec16', 'sec20', 'sec21', 'sec22', 'sec23'];
+  var quizIds = ['sec18', 'sec19'];
+  var highIds = ['sec0', 'sec4', 'sec6', 'sec7', 'sec8', 'sec9', 'sec10', 'sec11', 'sec13', 'sec14'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return highIds.indexOf(id) !== -1 || sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec18');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1566,12 +2275,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
     var secId = chk.getAttribute('data-sec');
     try {
-      if (localStorage.getItem('keralaSecDone168motion_' + secId) === '1') {
+      if (localStorage.getItem('keralaSecDoneMotion72_' + secId) === '1') {
         chk.checked = true;
       }
     } catch (e) {}
@@ -1579,15 +2290,15 @@ document.addEventListener('DOMContentLoaded', function () {
     chk.addEventListener('click', function (e) { e.stopPropagation(); });
     chk.addEventListener('change', function () {
       try {
-        if (chk.checked) localStorage.setItem('keralaSecDone168motion_' + secId, '1');
-        else localStorage.removeItem('keralaSecDone168motion_' + secId);
+        if (chk.checked) localStorage.setItem('keralaSecDoneMotion72_' + secId, '1');
+        else localStorage.removeItem('keralaSecDoneMotion72_' + secId);
       } catch (e) {}
       updateProgress();
     });
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -1596,11 +2307,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -1625,9 +2347,9 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH SAVE / SHOW / MARK / LOCK & PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
-  var quizPrefix = 'keralaMotion168Q_';
+  var quizPrefix = 'keralaMotion72Q_';
 
   function updateScoreboard() {
     var total = questionItems.length;
@@ -1647,12 +2369,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -1687,7 +2412,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -1764,7 +2489,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 

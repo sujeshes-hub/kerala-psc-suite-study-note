@@ -136,12 +136,175 @@
     }
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 105, 92, 0.24);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(0, 105, 92, 0.34);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px;
-      border-radius: 10px; margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
       border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #80cbc4;
     }
     .search-input {
       flex: 1; min-width: 200px; padding: 8px 12px;
@@ -274,7 +437,10 @@
       transition: all 0.2s;
     }
     .q-controls button:hover { background: var(--light-bg); }
+    .btn-save { background: var(--secondary) !important; color: #fff !important; border-color: var(--secondary) !important; }
     .btn-show { background: var(--primary) !important; color: #fff !important; border-color: var(--primary) !important; }
+    .btn-mark.active { background: var(--star) !important; color: #14202b !important; border-color: var(--star) !important; }
+    .btn-lock { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
     .q-status { font-size: 12px; font-weight: 600; margin-left: auto; color: var(--text-light); }
     .answer-block {
       display: none; margin-top: 10px; padding: 10px 14px;
@@ -321,7 +487,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute {
@@ -335,6 +501,257 @@
       .q-controls { display: none; }
       .answer-block { display: block !important; }
     }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #f4fbfa;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #264d47;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -376,12 +793,36 @@
       <div class="subtitle">Kerala PSC Verified Notes | ലോപം · ആഗമം · ദ്വിത്വം · ആദേശം · സ്വരസന്ധി · വിസർഗ്ഗം · ചില്ല്</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: ഗുരൂപദേശം, നീരസം, ഷണ്മുഖൻ)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: ഗുരൂപദേശം, നീരസം, ഷണ്മുഖൻ)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -412,7 +853,8 @@
         <span class="section-title-text">1. ആദ്യം മനസ്സിലാക്കേണ്ട 4 വാക്കുകൾ</span>
       </h2>
       <div class="section-body">
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>പദം</th><th>അർത്ഥം</th><th>ഉദാഹരണം</th></tr></thead>
           <tbody>
             <tr><td><strong>പൂർവ്വപദം</strong></td><td>ആദ്യത്തെ വാക്ക്</td><td><strong>കൈ</strong> + തറി</td></tr>
@@ -421,6 +863,7 @@
             <tr><td><strong>ചേർത്തെഴുതൽ</strong></td><td>രണ്ടു പദങ്ങൾ ചേർത്ത് ഒറ്റപദമാക്കൽ</td><td>പിരിച്ചെഴുതലിന്റെ വിപരീതം</td></tr>
           </tbody>
         </table>
+</div>
         <div class="memory">
           <span class="box-label">🧠 നാല് തരം മാറ്റങ്ങൾ</span>
           <ol>
@@ -516,7 +959,8 @@
       <div class="section-body">
 
         <h3>A. സ്വരത്തിൽ തുടങ്ങുന്ന പദം (മലയാള നിയമം)</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>നിയമം</th><th>ഉദാഹരണം</th></tr></thead>
           <tbody>
             <tr><td>ചന്ദ്രക്കല + സ്വരം → ലോപം</td><td>കാറ്റ്+അടി = കാറ്റടി</td></tr>
@@ -525,6 +969,7 @@
             <tr><td>ചുട്ടെഴുത്തിനു ശേഷം സ്വരം → ‘വ’ ആഗമം</td><td>അ+ഇടം = അവിടം, ഇ+ഇടം = ഇവിടം</td></tr>
           </tbody>
         </table>
+</div>
         <div class="trap">
           <span class="box-label">⚠️ സംസ്കൃത യണ്‍സന്ധിയുമായി കൂട്ടിക്കുഴയ്ക്കരുത്</span>
           <p>അതി+ഉത്തമം = അത്യുത്തമം (സംസ്കൃതം) vs വഴി+അമ്പലം = വഴിയമ്പലം (മലയാളം).</p>
@@ -549,7 +994,8 @@
         </div>
 
         <h3>C. ചില്ലക്ഷരങ്ങൾ (ൺ ൻ ർ ൽ ൾ)</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>#</th><th>നിയമം</th><th>ഉദാഹരണം</th></tr></thead>
           <tbody>
             <tr><td>1</td><td><strong>ൽ + മ = ന്മ</strong></td><td>നൽ+മ = നന്മ; നെൽ+മണി = നെന്മണി; കൽ+മദം = കന്മദം</td></tr>
@@ -559,6 +1005,7 @@
             <tr><td>5</td><td><strong>ൻ + വ്യഞ്ജനം</strong> → ചില്ല് നിലനിൽക്കും</td><td>മുൻ+കാലം = മുൻകാലം; പിൻ+തുടർച്ച = പിൻതുടർച്ച</td></tr>
           </tbody>
         </table>
+</div>
         <div class="correction">
           <span class="box-label">✏️ തിരുത്തലുകൾ</span>
           <ul>
@@ -573,8 +1020,64 @@
           <p><strong>ൽ+ന = ന്ന</strong> (നൽ+നൂൽ = നന്നൂൽ), <strong>ൽ+ത = റ്റ</strong> (കൽ+തളം = കറ്റളം) — ഇവ പ്രചാരത്തിലുള്ള പദങ്ങളല്ല. നിയമമായി മനഃപാഠമാക്കരുത്; നിഘണ്ടു രൂപം മാത്രം സ്വീകരിക്കുക.</p>
         </div>
 
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="മലയാള സന്ധി – ചില്ലക്ഷര &amp; ആഗമ നിയമ മാപ്പ്">
+            <defs>
+              <linearGradient id="caBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4fbfa"/>
+                <stop offset="100%" stop-color="#e0f2f1"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#caBg)" stroke="#80cbc4" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#00695c">മലയാള സന്ധി – ആഗമം (യ/വ) &amp; ചില്ലക്ഷര (ൺ/ൻ/ൽ) നിയമ മാപ്പ്</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Card 1: Agama -->
+              <rect x="0" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#00695c" stroke-width="1.5"/>
+              <rect x="0" y="0" width="234" height="30" rx="12" fill="#e0f2f1"/>
+              <text x="117" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#00695c">1. സ്വരാഗമം (യ / വ)</text>
+              <rect x="12" y="40" width="210" height="44" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="117" y="57" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">ഇ/ഈ/എ/ഐ + സ്വരം → 'യ'</text>
+              <text x="117" y="74" text-anchor="middle" font-size="9.6" fill="#14202b">വഴി+അമ്പലം → വഴിയമ്പലം</text>
+              <rect x="12" y="92" width="210" height="44" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+              <text x="117" y="109" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">ഉ/ഊ/ഓ + സ്വരം → 'വ'</text>
+              <text x="117" y="126" text-anchor="middle" font-size="9.6" fill="#14202b">തിരു+ഓണം → തിരുവോണം</text>
+              <text x="117" y="156" text-anchor="middle" font-size="9.2" font-weight="700" fill="#4a148c">ചുട്ടെഴുത്ത്: അ+ഇടം → അവിടം</text>
+
+              <!-- Card 2: Chillu + Swaram / M / N / T -->
+              <rect x="246" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#4a148c" stroke-width="1.5"/>
+              <rect x="246" y="0" width="234" height="30" rx="12" fill="#f3e5f5"/>
+              <text x="363" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#4a148c">2. ചില്ല് (ൺ · ൻ · ൽ) സൂത്രം</text>
+              <text x="363" y="52" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">ചില്ല് + സ്വരം → ഇരട്ടി</text>
+              <text x="363" y="68" text-anchor="middle" font-size="9.4" fill="#14202b">കൽ+അറ = കല്ലറ • പൊൻ+ഓണം = പൊന്നോണം</text>
+              <line x1="262" y1="78" x2="464" y2="78" stroke="#cfd8dc" stroke-dasharray="4 3"/>
+              <text x="363" y="97" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4a148c">ൽ + മ = ന്മ • ൺ + ത = ണ്ട</text>
+              <text x="363" y="113" text-anchor="middle" font-size="9.4" fill="#14202b">നെൽ+മണി = നെന്മണി • വിൺ+തലം = വിണ്ടലം</text>
+              <line x1="262" y1="123" x2="464" y2="123" stroke="#cfd8dc" stroke-dasharray="4 3"/>
+              <text x="363" y="142" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">ൺ + ന = ണ്ണ (PSC ഹിറ്റ്!)</text>
+              <text x="363" y="158" text-anchor="middle" font-size="9.4" fill="#14202b">കൺ+നീർ = കണ്ണീർ • വെൺ+നീർ = വെണ്ണീർ</text>
+
+              <!-- Card 3: Khara Irattippu -->
+              <rect x="492" y="0" width="232" height="168" rx="12" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+              <rect x="492" y="0" width="232" height="30" rx="12" fill="#fce4ec"/>
+              <text x="608" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#b71c1c">3. ഖരം (ക, ച, ത, പ) ഇരട്ടിപ്പ്</text>
+              <rect x="504" y="40" width="208" height="52" rx="7" fill="#e8f5e9" stroke="#43a047"/>
+              <text x="608" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e20">✓ ഇരട്ടിക്കും (വിശേഷണം / 'ം' ലോപം)</text>
+              <text x="608" y="73" text-anchor="middle" font-size="9.3" fill="#14202b">കൈത്തറി • തീപ്പെട്ടി • മഴക്കാലം</text>
+              <text x="608" y="86" text-anchor="middle" font-size="9.3" fill="#14202b">മരം+ചില്ല = മരച്ചില്ല • രാപ്പകൽ</text>
+
+              <rect x="504" y="100" width="208" height="56" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="608" y="117" text-anchor="middle" font-size="10" font-weight="700" fill="#8d4e00">✗ ഇരട്ടിക്കില്ല (ഖരമല്ല / കർമ്മ-ക്രിയ)</text>
+              <text x="608" y="133" text-anchor="middle" font-size="9.3" fill="#14202b">തീവണ്ടി • കൈവിരൽ • പൂമാല</text>
+              <text x="608" y="148" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b71c1c">വഴി+കാട്ടി = വഴികാട്ടി (വഴിക്കാട്ടി ✗)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.2 – മലയാള സന്ധിയിലെ ആഗമം, ചില്ല്, ഖര ഇരട്ടിപ്പ് നിയമങ്ങൾ ഒറ്റനോട്ടത്തിൽ.</div>
+        </div>
+
         <h3>D. സംസ്കൃത സ്വരസന്ധികൾ</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>സന്ധി</th><th>നിയമം</th><th>ഉദാഹരണം</th></tr></thead>
           <tbody>
             <tr><td><strong>സവർണ്ണദീർഘം</strong></td><td>അ/ആ+അ/ആ=ആ; ഇ/ഈ+ഇ/ഈ=ഈ; ഉ/ഊ+ഉ/ഊ=ഊ</td><td>വിദ്യ+ആലയം = വിദ്യാലയം; ഗിരി+ഈശൻ = ഗിരീശൻ; ഗുരു+ഉപദേശം = <strong>ഗുരൂപദേശം</strong></td></tr>
@@ -583,6 +1086,7 @@
             <tr><td><strong>യണ്‍</strong></td><td>ഇ/ഉ/ഋ + വേറെ സ്വരം → യ്/വ്/ര് + സ്വരം</td><td>അതി+ആഗ്രഹം = അത്യാഗ്രഹം; സു+ആഗതം = സ്വാഗതം; പിതൃ+ആർജ്ജിതം = പിത്രാർജ്ജിതം</td></tr>
           </tbody>
         </table>
+</div>
         <div class="viz-box">
           <svg viewBox="0 0 620 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sanskrit sandhi decision">
             <g font-family="Noto Sans Malayalam, sans-serif">
@@ -613,7 +1117,8 @@
         </div>
 
         <h3>E. വിസർഗ്ഗസന്ധി (ഃ)</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>നിയമം</th><th>ഉദാഹരണം</th></tr></thead>
           <tbody>
             <tr><td>ഃ + മൃദു/സ്വരം → <strong>ർ</strong></td><td>പുനഃ+ജന്മം = പുനർജന്മം; ദുഃ+ഗന്ധം = ദുർഗന്ധം</td></tr>
@@ -624,6 +1129,7 @@
             <tr><td>ഇഃ + ര → <strong>ഈ</strong></td><td>നിഃ+രസം = <strong>നീരസം</strong>; നിഃ+രോഗം = നീരോഗം</td></tr>
           </tbody>
         </table>
+</div>
 
         <h3>F. വ്യഞ്ജനസന്ധി (ത്, ക്, ട്)</h3>
         <p>സത്+ഗതി = സദ്ഗതി | സത്+വിചാരം = സദ്വിചാരം | ഉത്+യോഗം = ഉദ്യോഗം | ഉത്+ഭവം = ഉദ്ഭവം | ഉത്+ഘാടനം = ഉദ്ഘാടനം | ഉത്+ചാരണം = ഉച്ചാരണം | ഉത്+നതി = ഉന്നതി | സത്+ചരിത്രം = സച്ചരിത്രം | ജഗത്+ഈശൻ = ജഗദീശൻ | വാക്+ദാനം = വാഗ്ദാനം | ദിക്+ഗജം = ദിഗ്ഗജം.</p>
@@ -631,8 +1137,62 @@
         <h3>G. ‘സം’ (മകാര) സന്ധി</h3>
         <p>സം+കല്പം = സങ്കല്പം | സം+ചയം = സഞ്ചയം | സം+തോഷം = സന്തോഷം | സം+പത്ത് = സമ്പത്ത് | സം+പൂർണ്ണം = സമ്പൂർണ്ണം | സം+യോഗം = സംയോഗം | സം+ഹാരം = സംഹാരം | സം+സാരം = സംസാരം | സം+ഗീതം = സംഗീതം | സം+ഘം = സംഘം.</p>
 
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="വിസർഗ്ഗ, വ്യഞ്ജന, മകാര സന്ധി ഡി-കോഡർ">
+            <defs>
+              <linearGradient id="vvBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f4fbfa"/>
+                <stop offset="100%" stop-color="#e0f2f1"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#vvBg)" stroke="#80cbc4" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#00695c">വിസർഗ്ഗ (ഃ) · വ്യഞ്ജന (ത്/ക്/ട്) · മകാര (സം) സന്ധി ഡി-കോഡർ</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Visarga -->
+              <rect x="0" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#00695c" stroke-width="1.5"/>
+              <rect x="0" y="0" width="234" height="30" rx="12" fill="#e0f2f1"/>
+              <text x="117" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#00695c">1. വിസർഗ്ഗസന്ധി (ഃ)</text>
+              <text x="117" y="51" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">ഇഃ + ര → ഈ (ദീർഘം!)</text>
+              <text x="117" y="67" text-anchor="middle" font-size="9.5" fill="#14202b">നിഃ+രസം = നീരസം • നീരോഗം</text>
+              <line x1="14" y1="77" x2="220" y2="77" stroke="#cfd8dc" stroke-dasharray="4 3"/>
+              <text x="117" y="95" text-anchor="middle" font-size="10.2" font-weight="700" fill="#00695c">അഃ + മൃദു → ഓ</text>
+              <text x="117" y="111" text-anchor="middle" font-size="9.5" fill="#14202b">മനഃ+ഹരം = മനോഹരം • തപോവനം</text>
+              <line x1="14" y1="121" x2="220" y2="121" stroke="#cfd8dc" stroke-dasharray="4 3"/>
+              <text x="117" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#4a148c">ഃ→ർ / ശ്ച / ശ്ശ / ഷ്ഫ</text>
+              <text x="117" y="156" text-anchor="middle" font-size="9.2" fill="#14202b">പുനർജന്മം • നിശ്ചയം • നിഷ്ഫലം</text>
+
+              <!-- Vyanjana -->
+              <rect x="246" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#4a148c" stroke-width="1.5"/>
+              <rect x="246" y="0" width="234" height="30" rx="12" fill="#f3e5f5"/>
+              <text x="363" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#4a148c">2. വ്യഞ്ജനസന്ധി (ത്/ക്/ട്)</text>
+              <text x="363" y="51" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">ത് + ജ/ച/ല → ഇരട്ടി</text>
+              <text x="363" y="67" text-anchor="middle" font-size="9.4" fill="#14202b">ഉത്+ജ്വലം = ഉജ്ജ്വലം • ഉല്ലാസം</text>
+              <line x1="262" y1="77" x2="464" y2="77" stroke="#cfd8dc" stroke-dasharray="4 3"/>
+              <text x="363" y="95" text-anchor="middle" font-size="10.2" font-weight="700" fill="#4a148c">അനുനാസികം (+ മ / ന)</text>
+              <text x="363" y="111" text-anchor="middle" font-size="9.3" fill="#14202b">ഷട്+മുഖൻ = ഷണ്മുഖൻ • വാങ്മയം</text>
+              <text x="363" y="126" text-anchor="middle" font-size="9.3" fill="#14202b">സത്+മാർഗ്ഗം = സന്മാർഗ്ഗം • ജഗന്നാഥൻ</text>
+              <line x1="262" y1="135" x2="464" y2="135" stroke="#cfd8dc" stroke-dasharray="4 3"/>
+              <text x="363" y="155" text-anchor="middle" font-size="9.4" font-weight="700" fill="#0d47a1">ക്→ഗ് (വാഗീശൻ) • ത്→ദ് (സദ്ഗതി)</text>
+
+              <!-- Sam (Makara) -->
+              <rect x="492" y="0" width="232" height="168" rx="12" fill="#ffffff" stroke="#ef6c00" stroke-width="1.5"/>
+              <rect x="492" y="0" width="232" height="30" rx="12" fill="#fff3e0"/>
+              <text x="608" y="20" text-anchor="middle" font-size="11.8" font-weight="700" fill="#e65100">3. 'സം' (മകാര) സന്ധി</text>
+              <rect x="504" y="42" width="208" height="32" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="608" y="62" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e20">സം+ക/ച/ത/പ → വർഗ്ഗ അനുനാസികം</text>
+              <text x="608" y="95" text-anchor="middle" font-size="10" font-weight="700" fill="#14202b">സം+കല്പം = സങ്കല്പം</text>
+              <text x="608" y="113" text-anchor="middle" font-size="10" font-weight="700" fill="#14202b">സം+ചയം = സഞ്ചയം</text>
+              <text x="608" y="131" text-anchor="middle" font-size="10" font-weight="700" fill="#b71c1c">സം+തോഷം = സന്തോഷം</text>
+              <text x="608" y="149" text-anchor="middle" font-size="10" font-weight="700" fill="#00695c">സം+പത്ത് = സമ്പത്ത്</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3.3 – വിസർഗ്ഗ, വ്യഞ്ജന, മകാര സന്ധികളുടെ ദ്രുത ഡീകോഡിങ് ചാർട്ട്.</div>
+        </div>
+
         <h3>H. സംഖ്യാനാമങ്ങൾ</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>ചേർക്കേണ്ടവ</th><th>ശരിയായ രൂപം</th></tr></thead>
           <tbody>
             <tr><td>ഒന്ന്+ഒന്ന്</td><td>ഓരോന്ന്</td></tr>
@@ -654,6 +1214,7 @@
             <tr><td>⚠️ ഒൻപത്+നൂറ്</td><td>തൊണ്ണൂറ്</td></tr>
           </tbody>
         </table>
+</div>
         <div class="memory">
           <span class="box-label">🧠 പത്തിനോട് ചേരുമ്പോൾ</span>
           <p>പത്ത്+ഒന്ന് = പതിനൊന്ന് | പത്ത്+രണ്ട് = പന്ത്രണ്ട് | പത്ത്+മൂന്ന് = പതിമൂന്ന് | പത്ത്+അഞ്ച് = പതിനഞ്ച് | ഏഴ്+പത്ത് = എഴുപത് | നൂറ്+ഒന്ന് = നൂറ്റൊന്ന്.</p>
@@ -728,7 +1289,8 @@
       </h2>
       <div class="section-body">
         <h3>പട്ടിക 1: ഇരട്ടിക്കുന്നത് vs ഇരട്ടിക്കാത്തത്</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>ഇരട്ടിക്കുന്നു</th><th>ഇരട്ടിക്കുന്നില്ല</th><th>കാരണം</th></tr></thead>
           <tbody>
             <tr><td>കൈ+തറി = കൈത്തറി</td><td>കൈ+വിരൽ = കൈവിരൽ</td><td>‘ത’ ഖരം; ‘വ’ ഖരമല്ല</td></tr>
@@ -738,9 +1300,11 @@
             <tr><td>കൽ+അറ = കല്ലറ</td><td>കൽ+വിളക്ക് = കൽവിളക്ക്</td><td>സ്വരം vs വ്യഞ്ജനം</td></tr>
           </tbody>
         </table>
+</div>
 
         <h3>പട്ടിക 2: ദീർഘം vs ഹ്രസ്വം</h3>
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>ദീർഘം</th><th>ഹ്രസ്വം</th></tr></thead>
           <tbody>
             <tr><td>ഗുരു+ഉപദേശം = ഗുരൂപദേശം (ഉ+ഉ)</td><td>അതി+ഉത്തമം = അത്യുത്തമം (ഇ+ഉ, ഉ ഹ്രസ്വം)</td></tr>
@@ -748,6 +1312,7 @@
             <tr><td>നിഃ+രസം = നീരസം</td><td>മഹാ+ഋഷി = മഹർഷി (ആ ദീർഘം പോയി)</td></tr>
           </tbody>
         </table>
+</div>
 
         <h3>പട്ടിക 3: സ്വര സംയോജനം</h3>
         <p>ഇ+ഇ → ഈ (സവർണ്ണം) | ഇ+ഉ → യു (യണ്‍) | ഉ+ഉ → ഊ (സവർണ്ണം) | ഉ+അ → വ (യണ്‍) | അ+ഇ → ഏ (ഗുണം) | അ+ഏ → ഐ (വൃദ്ധി)</p>
@@ -775,6 +1340,64 @@
             <li><strong>വഴിക്കാട്ടി ✗ → വഴികാട്ടി ✓</strong>.</li>
             <li><strong>സംതോഷം ✗ → സന്തോഷം ✓</strong>.</li>
           </ol>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PSC ടോപ്പ് 8 ചേർത്തെഴുത്ത് ചതിക്കുഴികൾ – തെറ്റ് vs ശരി">
+            <defs>
+              <linearGradient id="trBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafa"/>
+                <stop offset="100%" stop-color="#fce4ec"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#trBg)" stroke="#ef9a9a" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#b71c1c">⚠️ PSC ടോപ്പ് 8 ചേർത്തെഴുത്ത് ചതിക്കുഴികൾ (തെറ്റ് ✗ → ശരി ✓)</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Row 1 -->
+              <rect x="0" y="0" width="174" height="86" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="87" y="22" text-anchor="middle" font-size="10" fill="#4a5f72">ഗുരു + ഉപദേശം</text>
+              <text x="87" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">✗ ഗുരുപദേശം</text>
+              <text x="87" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ ഗുരൂപദേശം (ഊ)</text>
+
+              <rect x="184" y="0" width="174" height="86" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="271" y="22" text-anchor="middle" font-size="10" fill="#4a5f72">മഹാ + ഋഷി</text>
+              <text x="271" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">✗ മഹാർഷി / മഹൃഷി</text>
+              <text x="271" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ മഹർഷി (അർ)</text>
+
+              <rect x="368" y="0" width="174" height="86" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="455" y="22" text-anchor="middle" font-size="10" fill="#4a5f72">നിഃ + രസം</text>
+              <text x="455" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">✗ നിരസം / നിർരസം</text>
+              <text x="455" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ നീരസം (ഈ)</text>
+
+              <rect x="552" y="0" width="172" height="86" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="638" y="22" text-anchor="middle" font-size="10" fill="#4a5f72">ആശിസ് + വാദം</text>
+              <text x="638" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">✗ ആശിർവാദം</text>
+              <text x="638" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ ആശീർവാദം (ശീ)</text>
+
+              <!-- Row 2 -->
+              <rect x="0" y="98" width="174" height="86" rx="10" fill="#ffffff" stroke="#00695c" stroke-width="1.4"/>
+              <text x="87" y="120" text-anchor="middle" font-size="10" fill="#4a5f72">അതി + ഉത്തമം</text>
+              <text x="87" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">✗ അത്യൂത്തമം</text>
+              <text x="87" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ അത്യുത്തമം (യു)</text>
+
+              <rect x="184" y="98" width="174" height="86" rx="10" fill="#ffffff" stroke="#00695c" stroke-width="1.4"/>
+              <text x="271" y="120" text-anchor="middle" font-size="10" fill="#4a5f72">ഉത് + ജ്വലം</text>
+              <text x="271" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">✗ ഉജ്വലം (ഒറ്റ ജ്)</text>
+              <text x="271" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ ഉജ്ജ്വലം (ജ്ജ)</text>
+
+              <rect x="368" y="98" width="174" height="86" rx="10" fill="#ffffff" stroke="#00695c" stroke-width="1.4"/>
+              <text x="455" y="120" text-anchor="middle" font-size="10" fill="#4a5f72">വെൺ + നീർ</text>
+              <text x="455" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">✗ വെൾനീർ / വെൺനീർ</text>
+              <text x="455" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ വെണ്ണീർ (ണ്ണ)</text>
+
+              <rect x="552" y="98" width="172" height="86" rx="10" fill="#ffffff" stroke="#00695c" stroke-width="1.4"/>
+              <text x="638" y="120" text-anchor="middle" font-size="10" fill="#4a5f72">വഴി + കാട്ടി</text>
+              <text x="638" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c62828">✗ വഴിക്കാട്ടി</text>
+              <text x="638" y="166" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ വഴികാട്ടി (ഇരട്ടിപ്പില്ല)</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – കേരള PSC പരീക്ഷകളിൽ ഏറ്റവും കൂടുതൽ തെറ്റുന്ന 8 ചേർത്തെഴുത്ത് ചതിക്കുഴികൾ.</div>
         </div>
       </div>
     </section>
@@ -955,7 +1578,8 @@
         <span class="section-title-text">10. Master Formula Sheet</span>
       </h2>
       <div class="section-body">
-        <table>
+        <div style="overflow-x: auto;">
+<table>
           <thead><tr><th>#</th><th>സന്ധി</th><th>സൂത്രം</th><th>ഉദാഹരണം</th></tr></thead>
           <tbody>
             <tr><td>1</td><td>സവർണ്ണദീർഘം</td><td>ഒരേ സ്വരം → ദീർഘം</td><td>ഗുരു+ഉപദേശം = ഗുരൂപദേശം</td></tr>
@@ -971,6 +1595,7 @@
             <tr><td>11</td><td>‘ം’ ലോപം+ഖരം</td><td>ഖരം ഇരട്ടിക്കും</td><td>മരച്ചില്ല</td></tr>
           </tbody>
         </table>
+</div>
       </div>
     </section>
 
@@ -1027,9 +1652,10 @@
       <div class="section-body">
         <div class="quiz-dashboard">
           <div class="score-stats">
-            <span>ശരി: <span class="sc-correct" id="scoreCorrect">0</span></span>
-            <span>തെറ്റ്: <span class="sc-wrong" id="scoreWrong">0</span></span>
-            <span>ആകെ: <span class="sc-total" id="scoreTotal">0</span></span>
+            <span class="sc-total">📝 ആകെ: <span id="scoreTotal">0</span></span>
+            <span class="sc-correct">✅ ശരി: <span id="scoreCorrect">0</span></span>
+            <span class="sc-wrong">❌ തെറ്റ്: <span id="scoreWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <div><button type="button" class="util-btn" id="resetQuizBtn">🔄 വീണ്ടും തുടങ്ങുക</button></div>
         </div>
@@ -1041,181 +1667,591 @@
 </div>
 
 <script>
-  // ===== Section collapse =====
-  document.querySelectorAll('.section h2').forEach(h2 => {
-    h2.addEventListener('click', (e) => {
-      if (e.target.tagName === 'INPUT') return;
-      const section = h2.closest('.section');
-      section.classList.toggle('collapsed');
-      h2.setAttribute('aria-expanded', !section.classList.contains('collapsed'));
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  var sections = Array.from(document.querySelectorAll('.section'));
+  var tocLinks = Array.from(document.querySelectorAll('.toc-nav a'));
+
+  sections.forEach(function (sec) {
+    var h2 = sec.querySelector('h2');
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
+    }
+  });
+
+  function toggleSection(sec) {
+    var isCollapsed = sec.classList.toggle('collapsed');
+    var h2 = sec.querySelector('h2');
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    if (!isCollapsed) {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+
+  function openOnly(sec) {
+    sec.classList.remove('collapsed');
+    var h2 = sec.querySelector('h2');
+    if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
     });
-    h2.addEventListener('keydown', (e) => {
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  sections.forEach(function (sec) {
+    var h2 = sec.querySelector('h2');
+    if (!h2) return;
+    h2.addEventListener('click', function (e) {
+      if (e.target.classList.contains('section-done-check')) return;
+      toggleSection(sec);
+    });
+    h2.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault(); h2.click();
+        if (e.target.classList.contains('section-done-check')) return;
+        e.preventDefault();
+        toggleSection(sec);
       }
     });
   });
 
-  document.getElementById('expandAll').addEventListener('click', () => {
-    document.querySelectorAll('.section').forEach(s => {
-      s.classList.remove('collapsed');
-      const h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded', 'true');
-    });
-  });
-  document.getElementById('collapseAll').addEventListener('click', () => {
-    document.querySelectorAll('.section').forEach(s => {
-      s.classList.add('collapsed');
-      const h = s.querySelector('h2'); if (h) h.setAttribute('aria-expanded', 'false');
-    });
-  });
+  if (sections.length > 0) { openOnly(sections[0]); }
 
-  // ===== Theme =====
-  const toggleThemeBtn = document.getElementById('toggleTheme');
-  toggleThemeBtn.addEventListener('click', () => {
-    const current = document.documentElement.getAttribute('data-theme');
-    document.documentElement.setAttribute('data-theme', current === 'dark' ? '' : 'dark');
-    toggleThemeBtn.textContent = current === 'dark' ? '🌙 Dark Mode' : '☀️ Light Mode';
-  });
+  var expandAllBtn = document.getElementById('expandAll');
+  var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  // ===== Flashcard =====
-  const toggleRecallBtn = document.getElementById('toggleRecall');
-  toggleRecallBtn.addEventListener('click', () => {
-    document.body.classList.toggle('recall-mode');
-    toggleRecallBtn.classList.toggle('active');
-    toggleRecallBtn.textContent = document.body.classList.contains('recall-mode') ? '🧠 Flashcard Mode ON' : '🧠 Flashcard Mode';
-  });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
 
-  // ===== Search =====
-  const searchInput = document.getElementById('noteSearch');
-  const noResults = document.getElementById('noResults');
-  searchInput.addEventListener('input', () => {
-    const q = searchInput.value.trim().toLowerCase();
-    let found = false;
-    document.querySelectorAll('.section').forEach(section => {
-      const text = section.textContent.toLowerCase();
-      if (!q || text.includes(q)) {
-        section.style.display = '';
-        if (q) { section.classList.remove('collapsed'); found = true; }
-      } else { section.style.display = 'none'; }
-    });
-    noResults.style.display = (q && !found) ? 'block' : 'none';
-  });
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHiddenCherthezhuthu1411';
 
-  // ===== Progress =====
-  const checks = document.querySelectorAll('.section-done-check');
-  const progressFill = document.getElementById('progressFill');
-  const progressPercent = document.getElementById('progressPercent');
-  function updateProgress() {
-    const total = checks.length;
-    const done = [...checks].filter(c => c.checked).length;
-    const pct = Math.round((done / total) * 100);
-    progressFill.style.width = pct + '%';
-    progressPercent.textContent = pct + '%';
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
   }
-  checks.forEach(c => c.addEventListener('change', updateProgress));
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
+    });
+  }
+
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
+    });
+  }
+
+  // === THEME TOGGLE (LIGHT / DARK / SEPIA) ===
+  var themeBtn = document.getElementById('toggleTheme');
+  var themes = ['light', 'dark', 'sepia'];
+  var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
+
+  try {
+    var savedTheme = localStorage.getItem('keralaThemeCherthezhuthu1411');
+    if (savedTheme && themes.indexOf(savedTheme) !== -1) {
+      currentThemeIdx = themes.indexOf(savedTheme);
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeLabel(savedTheme);
+    }
+  } catch (e) {}
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+      var nextTheme = themes[currentThemeIdx];
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      updateThemeLabel(nextTheme);
+      try { localStorage.setItem('keralaThemeCherthezhuthu1411', nextTheme); } catch (e) {}
+    });
+  }
+
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
+  var recallBtn = document.getElementById('toggleRecall');
+  if (recallBtn) {
+    recallBtn.addEventListener('click', function () {
+      var active = document.body.classList.toggle('recall-mode');
+      recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      document.querySelectorAll('strong.revealed').forEach(function (el) {
+        el.classList.remove('revealed');
+      });
+    });
+
+    document.body.addEventListener('click', function (e) {
+      if (document.body.classList.contains('recall-mode') && e.target.tagName === 'STRONG') {
+        e.target.classList.toggle('revealed');
+      }
+    });
+  }
+
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
+  var searchInput = document.getElementById('noteSearch');
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec5', 'sec6', 'sec7', 'sec8', 'sec10', 'sec12'];
+  var quizIds = ['sec9', 'sec13'];
+  var highIds = ['sec0', 'sec1', 'sec3', 'sec4', 'sec5', 'sec7', 'sec10'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return highIds.indexOf(id) !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
+        }
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
+      }
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec13');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
+  var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
+  var progressFill = document.getElementById('progressFill');
+  var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
+
+  function updateProgress() {
+    var total = doneChecks.length;
+    var checked = doneChecks.filter(function (c) { return c.checked; }).length;
+    var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+    if (progressFill) progressFill.style.width = pct + '%';
+    if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
+  }
+
+  doneChecks.forEach(function (chk) {
+    var secId = chk.getAttribute('data-sec');
+    try {
+      if (localStorage.getItem('keralaSecDoneCherthezhuthu1411_' + secId) === '1') {
+        chk.checked = true;
+      }
+    } catch (e) {}
+
+    chk.addEventListener('click', function (e) { e.stopPropagation(); });
+    chk.addEventListener('change', function () {
+      try {
+        if (chk.checked) localStorage.setItem('keralaSecDoneCherthezhuthu1411_' + secId, '1');
+        else localStorage.removeItem('keralaSecDoneCherthezhuthu1411_' + secId);
+      } catch (e) {}
+      updateProgress();
+    });
+  });
   updateProgress();
 
-  // ===== TOC active =====
-  const tocLinks = document.querySelectorAll('.toc-nav a');
-  const sections = [...document.querySelectorAll('.section')];
-  function setActiveTOC() {
-    let current = sections[0]?.id;
-    for (const sec of sections) {
-      if (sec.getBoundingClientRect().top <= 120) current = sec.id;
-    }
-    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
-  }
-  window.addEventListener('scroll', setActiveTOC); setActiveTOC();
+  // === TOC ===
+  tocLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var targetId = link.getAttribute('href');
+      if (!targetId) return;
+      var target = document.querySelector(targetId);
+      if (!target) return;
 
-  // ===== MCQ Data =====
-  const mcqs = [
-    { q: "‘ഗുരു+ഉപദേശം’ ശരിയായ രൂപം?", options: ["ഗുരുപദേശം", "ഗുരൂപദേശം", "ഗുര്യുപദേശം", "ഗുരുവുപദേശം"], answer: 1, explain: "ഉ+ഉ = ഊ → ഗുരൂപദേശം." },
-    { q: "‘മഹാ+ഋഷി’ ശരിയായ രൂപം?", options: ["മഹൃഷി", "മഹാർഷി", "മഹർഷി", "മഹാഋഷി"], answer: 2, explain: "ആ+ഋ = അർ → മഹർഷി." },
-    { q: "‘നിഃ+രസം’ ശരിയായ രൂപം?", options: ["നിരസം", "നിര്യസം", "നീരസം", "നിഃരസം"], answer: 2, explain: "ഇഃ+ര → ഈ, ഃ ലോപം → നീരസം." },
-    { q: "‘ഉത്+ജ്വലം’ ശരിയായ രൂപം?", options: ["ഉജ്വലം", "ഉജ്ജ്വലം", "ഉദ്ജ്വലം", "ഉത്ജ്വലം"], answer: 1, explain: "ത്+ജ = ജ്ജ → ഉജ്ജ്വലം." },
-    { q: "‘ഷട്+മുഖൻ’ ശരിയായ രൂപം?", options: ["ഷട്മുഖൻ", "ഷഡ്മുഖൻ", "ഷണ്മുഖൻ", "ഷടുമുഖൻ"], answer: 2, explain: "ട്+മ = ണ്മ → ഷണ്മുഖൻ." },
-    { q: "‘വെൺ+നീർ’ ശരിയായ രൂപം?", options: ["വെൾനീർ", "വെൺനീർ", "വെണ്ണീർ", "വെന്നീർ"], answer: 2, explain: "ൺ+ന = ണ്ണ → വെണ്ണീർ." },
-    { q: "‘തീ+വണ്ടി’ ശരിയായ രൂപം?", options: ["തീവണ്ടി", "തീവ്വണ്ടി", "തീപ്പണ്ടി", "തീവണ്ടി"], answer: 0, explain: "‘വ’ ഖരമല്ല → ഇരട്ടിപ്പില്ല → തീവണ്ടി." },
-    { q: "‘സം+തോഷം’ ശരിയായ രൂപം?", options: ["സംതോഷം", "സമ്തോഷം", "സന്തോഷം", "സത്തോഷം"], answer: 2, explain: "സം+ത = സന്ത → സന്തോഷം." },
-    { q: "‘ആശിസ്+വാദം’ ശരിയായ രൂപം?", options: ["ആശിർവാദം", "ആശീർവാദം", "ആശീർവ്വാദം", "ആശിസ്വാദം"], answer: 1, explain: "ഇ ദീർഘിക്കുന്നു (ശീ), സ്→ർ → ആശീർവാദം." },
-    { q: "‘വഴി+കാട്ടി’ ശരിയായ രൂപം?", options: ["വഴിക്കാട്ടി", "വഴികാട്ടി", "വഴികാട്ടി", "വഴിക്കാടി"], answer: 1, explain: "കർമ്മ-ക്രിയ ബന്ധം → ഇരട്ടിപ്പില്ല → വഴികാട്ടി." }
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
+      openOnly(target);
+      tocLinks.forEach(function (l) { l.classList.remove('active'); });
+      link.classList.add('active');
+
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
+      var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var observerOptions = { rootMargin: '-15% 0px -75% 0px', threshold: 0 };
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute('id');
+          if (!id) return;
+          tocLinks.forEach(function (link) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+    sections.forEach(function (sec) { observer.observe(sec); });
+  }
+
+  // === INTERACTIVE MCQ WITH SAVE / SHOW / MARK / LOCK & PSC NEGATIVE MARKING (-1/3) ===
+  var mcqs = [
+    { q: '‘ഗുരു+ഉപദേശം’ ശരിയായ രൂപം?', options: ['ഗുരുപദേശം', 'ഗുരൂപദേശം', 'ഗുര്യുപദേശം', 'ഗുരുവുപദേശം'], answer: 1, explain: 'ഉ+ഉ = ഊ → ഗുരൂപദേശം.' },
+    { q: '‘മഹാ+ഋഷി’ ശരിയായ രൂപം?', options: ['മഹൃഷി', 'മഹാർഷി', 'മഹർഷി', 'മഹാഋഷി'], answer: 2, explain: 'ആ+ഋ = അർ → മഹർഷി.' },
+    { q: '‘നിഃ+രസം’ ശരിയായ രൂപം?', options: ['നിരസം', 'നിര്യസം', 'നീരസം', 'നിഃരസം'], answer: 2, explain: 'ഇഃ+ര → ഈ, ഃ ലോപം → നീരസം.' },
+    { q: '‘ഉത്+ജ്വലം’ ശരിയായ രൂപം?', options: ['ഉജ്വലം', 'ഉജ്ജ്വലം', 'ഉദ്ജ്വലം', 'ഉത്ജ്വലം'], answer: 1, explain: 'ത്+ജ = ജ്ജ → ഉജ്ജ്വലം.' },
+    { q: '‘ഷട്+മുഖൻ’ ശരിയായ രൂപം?', options: ['ഷട്മുഖൻ', 'ഷഡ്മുഖൻ', 'ഷണ്മുഖൻ', 'ഷടുമുഖൻ'], answer: 2, explain: 'ട്+മ = ണ്മ → ഷണ്മുഖൻ.' },
+    { q: '‘വെൺ+നീർ’ ശരിയായ രൂപം?', options: ['വെൾനീർ', 'വെൺനീർ', 'വെണ്ണീർ', 'വെന്നീർ'], answer: 2, explain: 'ൺ+ന = ണ്ണ → വെണ്ണീർ.' },
+    { q: '‘തീ+വണ്ടി’ ശരിയായ രൂപം?', options: ['തീവണ്ടി', 'തീവ്വണ്ടി', 'തീപ്പണ്ടി', 'തീപ്പവണ്ടി'], answer: 0, explain: '‘വ’ ഖരമല്ല → ഇരട്ടിപ്പില്ല → തീവണ്ടി.' },
+    { q: '‘സം+തോഷം’ ശരിയായ രൂപം?', options: ['സംതോഷം', 'സമ്തോഷം', 'സന്തോഷം', 'സത്തോഷം'], answer: 2, explain: 'സം+ത = സന്ത → സന്തോഷം.' },
+    { q: '‘ആശിസ്+വാദം’ ശരിയായ രൂപം?', options: ['ആശിർവാദം', 'ആശീർവാദം', 'ആശീർവ്വാദം', 'ആശിസ്വാദം'], answer: 1, explain: 'ഇ ദീർഘിക്കുന്നു (ശീ), സ്→ർ → ആശീർവാദം.' },
+    { q: '‘വഴി+കാട്ടി’ ശരിയായ രൂപം?', options: ['വഴിക്കാട്ടി', 'വഴികാട്ടി', 'വഴിയ്ക്കാട്ടി', 'വഴിക്കാടി'], answer: 1, explain: 'കർമ്മ-ക്രിയ ബന്ധം → ഇരട്ടിപ്പില്ല → വഴികാട്ടി.' }
   ];
 
-  const quizContainer = document.getElementById('quizContainer');
-  const scoreCorrect = document.getElementById('scoreCorrect');
-  const scoreWrong = document.getElementById('scoreWrong');
-  const scoreTotal = document.getElementById('scoreTotal');
-  let correctCount = 0, wrongCount = 0, answeredCount = 0;
+  var letters = ['A', 'B', 'C', 'D'];
+  var quizPrefix = 'keralaCherthezhuthu1411Q_';
+  var quizContainer = document.getElementById('quizContainer');
+
+  function updateScoreboard() {
+    var total = mcqs.length;
+    var correct = 0;
+    var wrong = 0;
+    mcqs.forEach(function (item, qIndex) {
+      try {
+        var stored = localStorage.getItem(quizPrefix + qIndex);
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed && parsed.saved && parsed.selected !== null && parsed.selected !== undefined) {
+            if (parsed.selected === item.answer) correct++;
+            else wrong++;
+          }
+        }
+      } catch (e) {}
+    });
+    var netScore = correct - (wrong / 3);
+    var scTotal = document.getElementById('scoreTotal');
+    var scCorrect = document.getElementById('scoreCorrect');
+    var scWrong = document.getElementById('scoreWrong');
+    var scNet = document.getElementById('scNet');
+    if (scTotal) scTotal.textContent = total;
+    if (scCorrect) scCorrect.textContent = correct;
+    if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
+  }
 
   function renderQuiz() {
+    if (!quizContainer) return;
     quizContainer.innerHTML = '';
-    correctCount = 0; wrongCount = 0; answeredCount = 0;
-    updateScore();
-    mcqs.forEach((item, index) => {
-      const div = document.createElement('div');
+
+    mcqs.forEach(function (item, qIndex) {
+      var storageKey = quizPrefix + qIndex;
+      var div = document.createElement('div');
       div.className = 'question-item';
-      div.dataset.index = index;
-      const qText = document.createElement('div');
+      div.setAttribute('data-qindex', String(qIndex));
+
+      var qText = document.createElement('div');
       qText.className = 'q-text';
-      qText.textContent = `${index + 1}. ${item.q}`;
+      qText.textContent = (qIndex + 1) + '. ' + item.q;
       div.appendChild(qText);
-      const optionsDiv = document.createElement('div');
+
+      var optionsDiv = document.createElement('div');
       optionsDiv.className = 'options';
-      item.options.forEach((opt, oi) => {
-        const btn = document.createElement('button');
-        btn.type = 'button'; btn.className = 'opt-btn'; btn.textContent = opt; btn.dataset.oi = oi;
-        btn.addEventListener('click', () => handleOptionClick(div, index, oi));
+      var optionBtns = [];
+
+      item.options.forEach(function (opt, oi) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.setAttribute('data-opt', String(oi));
+        btn.textContent = letters[oi] + '. ' + opt;
         optionsDiv.appendChild(btn);
+        optionBtns.push(btn);
       });
       div.appendChild(optionsDiv);
-      const controls = document.createElement('div');
+
+      var controls = document.createElement('div');
       controls.className = 'q-controls';
-      const showBtn = document.createElement('button');
-      showBtn.type = 'button'; showBtn.className = 'btn-show'; showBtn.textContent = 'ഉത്തരം കാണിക്കുക';
-      showBtn.addEventListener('click', () => div.querySelector('.answer-block').classList.toggle('show'));
+
+      var saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'btn-save';
+      saveBtn.textContent = 'Save Answer';
+
+      var showBtn = document.createElement('button');
+      showBtn.type = 'button';
+      showBtn.className = 'btn-show';
+      showBtn.textContent = 'Show Answer';
+
+      var markBtn = document.createElement('button');
+      markBtn.type = 'button';
+      markBtn.className = 'btn-mark';
+      markBtn.textContent = 'Mark for Review';
+
+      var lockBtn = document.createElement('button');
+      lockBtn.type = 'button';
+      lockBtn.className = 'btn-lock';
+      lockBtn.textContent = '🔒 Lock';
+
+      var statusSpan = document.createElement('span');
+      statusSpan.className = 'q-status';
+      statusSpan.textContent = '';
+
+      controls.appendChild(saveBtn);
       controls.appendChild(showBtn);
-      const status = document.createElement('span');
-      status.className = 'q-status'; status.textContent = 'ഉത്തരം നൽകിയിട്ടില്ല';
-      controls.appendChild(status); div.appendChild(controls);
-      const ansBlock = document.createElement('div');
-      ansBlock.className = 'answer-block';
-      ansBlock.innerHTML = `<div class="answer-label">ശരിയുത്തരം: ${item.options[item.answer]}</div><div class="explanation">${item.explain}</div>`;
-      div.appendChild(ansBlock);
+      controls.appendChild(markBtn);
+      controls.appendChild(lockBtn);
+      controls.appendChild(statusSpan);
+      div.appendChild(controls);
+
+      var answerBlock = document.createElement('div');
+      answerBlock.className = 'answer-block';
+      answerBlock.style.display = 'none';
+
+      var ansLabel = document.createElement('div');
+      ansLabel.className = 'answer-label';
+      ansLabel.textContent = 'ശരിയുത്തരം: (' + letters[item.answer] + ') ' + item.options[item.answer];
+      answerBlock.appendChild(ansLabel);
+
+      var ansExpl = document.createElement('div');
+      ansExpl.className = 'explanation';
+      ansExpl.textContent = item.explain;
+      answerBlock.appendChild(ansExpl);
+      div.appendChild(answerBlock);
+
+      var state = { selected: null, saved: false, marked: false, locked: false };
+      try {
+        var stored = localStorage.getItem(storageKey);
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed) {
+            state.selected = (parsed.selected !== null && parsed.selected !== undefined) ? parsed.selected : null;
+            state.saved = !!parsed.saved;
+            state.marked = !!parsed.marked;
+            state.locked = !!parsed.locked;
+          }
+        }
+      } catch (e) {}
+
+      function persist() {
+        try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function showResult() {
+        if (state.selected === null) return;
+        optionBtns.forEach(function (b, i) {
+          b.classList.remove('correct', 'wrong');
+          if (i === item.answer) b.classList.add('correct');
+          if (i === state.selected && i !== item.answer) b.classList.add('wrong');
+        });
+        statusSpan.textContent = (state.selected === item.answer) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
+        answerBlock.style.display = 'block';
+      }
+
+      function applyLock(locked) {
+        state.locked = locked;
+        optionBtns.forEach(function (b) {
+          if (locked) b.classList.add('locked');
+          else b.classList.remove('locked');
+        });
+        if (locked) {
+          lockBtn.textContent = '🔓 Unlock';
+          statusSpan.textContent = 'Locked';
+          if (state.selected !== null) showResult();
+        } else {
+          lockBtn.textContent = '🔒 Lock';
+          if (!state.saved) statusSpan.textContent = 'Unlocked';
+          else showResult();
+        }
+        persist();
+      }
+
+      if (state.selected !== null && optionBtns[state.selected]) {
+        optionBtns[state.selected].classList.add('selected');
+      }
+      if (state.saved && state.selected !== null) {
+        showResult();
+        statusSpan.textContent += ' — Saved';
+      }
+      if (state.marked) markBtn.classList.add('active');
+      if (state.locked) applyLock(true);
+
+      optionBtns.forEach(function (btn, oi) {
+        btn.addEventListener('click', function () {
+          if (state.locked) return;
+          optionBtns.forEach(function (b) { b.classList.remove('selected', 'correct', 'wrong'); });
+          btn.classList.add('selected');
+          state.selected = oi;
+          state.saved = false;
+          statusSpan.textContent = '';
+          answerBlock.style.display = 'none';
+          persist();
+        });
+      });
+
+      saveBtn.addEventListener('click', function () {
+        if (state.locked) return;
+        if (state.selected === null) {
+          statusSpan.textContent = 'Select an option';
+          return;
+        }
+        state.saved = true;
+        persist();
+        showResult();
+        statusSpan.textContent += ' — Saved';
+        updateScoreboard();
+      });
+
+      showBtn.addEventListener('click', function () {
+        answerBlock.style.display = (answerBlock.style.display === 'none' || answerBlock.style.display === '') ? 'block' : 'none';
+      });
+
+      markBtn.addEventListener('click', function () {
+        state.marked = !state.marked;
+        markBtn.classList.toggle('active', state.marked);
+        persist();
+      });
+
+      lockBtn.addEventListener('click', function () {
+        applyLock(!state.locked);
+      });
+
       quizContainer.appendChild(div);
     });
-  }
 
-  function handleOptionClick(questionDiv, qIndex, selectedOi) {
-    if (questionDiv.dataset.answered === 'true') return;
-    questionDiv.dataset.answered = 'true';
-    const item = mcqs[qIndex];
-    const allBtns = questionDiv.querySelectorAll('.opt-btn');
-    allBtns.forEach((b, i) => {
-      b.classList.add('locked');
-      if (i === item.answer) b.classList.add('correct');
-      if (i === selectedOi && selectedOi !== item.answer) b.classList.add('wrong');
-    });
-    const status = questionDiv.querySelector('.q-status');
-    if (selectedOi === item.answer) {
-      correctCount++; status.textContent = '✓ ശരി'; status.style.color = 'var(--memory-border)';
-    } else {
-      wrongCount++; status.textContent = '✗ തെറ്റ്'; status.style.color = 'var(--trap-border)';
-    }
-    answeredCount++; updateScore();
-    questionDiv.querySelector('.answer-block').classList.add('show');
-  }
-
-  function updateScore() {
-    scoreCorrect.textContent = correctCount;
-    scoreWrong.textContent = wrongCount;
-    scoreTotal.textContent = answeredCount;
+    updateScoreboard();
   }
 
   renderQuiz();
-  document.getElementById('resetQuizBtn').addEventListener('click', renderQuiz);
-  document.getElementById('resetQuiz').addEventListener('click', renderQuiz);
 
-  setTimeout(setActiveTOC, 200);
+  function resetAllQuiz() {
+    if (!confirm('എല്ലാ ഉത്തരങ്ങളും റീസെറ്റ് ചെയ്യണോ? (Reset all saved quiz answers?)')) return;
+    try {
+      Object.keys(localStorage).forEach(function (key) {
+        if (key.indexOf(quizPrefix) === 0) localStorage.removeItem(key);
+      });
+    } catch (e) {}
+    renderQuiz();
+  }
+
+  var resetBtn = document.getElementById('resetQuiz');
+  if (resetBtn) resetBtn.addEventListener('click', resetAllQuiz);
+  var resetBtnBottom = document.getElementById('resetQuizBtn');
+  if (resetBtnBottom) resetBtnBottom.addEventListener('click', resetAllQuiz);
+});
 </script>
 </body>
 </html>

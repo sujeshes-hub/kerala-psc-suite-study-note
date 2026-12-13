@@ -76,16 +76,19 @@
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; width: 100%; max-width: 100%; overflow-x: clip; }
     body {
       font-family: var(--font-main);
-      font-size: 16px;
+      font-size: clamp(14.8px, 0.35vw + 14px, 17.5px);
       line-height: 1.8;
       color: var(--text);
       background: var(--light-bg);
-      padding: 16px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
       transition: background 0.25s, color 0.25s;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     .skip-link {
@@ -95,23 +98,28 @@
     }
     .skip-link:focus { left: 12px; }
 
+    /* EDGE-TO-EDGE FULL-WIDTH RESPONSIVE LAYOUT */
     .layout {
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 20px;
-      max-width: 1420px;
-      margin: 0 auto;
+      grid-template-columns: clamp(220px, 19vw, 310px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      min-height: 100vh;
     }
 
     .toc {
-      position: sticky; top: 16px;
-      height: calc(100vh - 32px);
+      position: sticky; top: 0;
+      height: 100vh;
+      width: 100%;
       overflow-y: auto;
       background: var(--bg);
-      border-radius: 12px;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border);
-      padding: 16px;
+      border-radius: 0;
+      border: none;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 18px);
       align-self: start;
     }
     .toc-title {
@@ -143,23 +151,26 @@
 
     .main-container {
       background: var(--bg);
-      border-radius: 16px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
-      padding: 24px;
+      width: 100%;
+      max-width: 100%;
       min-width: 0;
+      border-radius: 0;
+      border: none;
+      box-shadow: none;
+      padding: clamp(10px, 1.6vw, 24px) clamp(10px, 2vw, 28px);
     }
 
     .chapter-header {
       background: linear-gradient(135deg, #4a148c 0%, #6a1b9a 100%);
       color: #ffffff;
-      border-radius: 12px;
-      padding: 22px 24px;
+      width: 100%;
+      border-radius: clamp(8px, 1vw, 12px);
+      padding: clamp(14px, 2vw, 24px) clamp(14px, 2.2vw, 26px);
       margin-bottom: 18px;
     }
     [data-theme="sepia"] .chapter-header { background: linear-gradient(135deg, #6d3d14 0%, #8f5826 100%); }
     .chapter-header .label { font-size: 13px; opacity: 0.92; margin-bottom: 6px; font-weight: 600; }
-    .chapter-header h1 { font-size: 25px; line-height: 1.45; margin-bottom: 8px; }
+    .chapter-header h1 { font-size: clamp(19px, 1.5vw + 14px, 28px); line-height: 1.45; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.94; }
     .header-legend {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;
@@ -216,6 +227,8 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
+      width: 100%;
+      max-width: 100%;
       background: var(--light-bg);
       padding: 12px 14px;
       border-radius: 12px;
@@ -286,7 +299,7 @@
     body.recall-mode strong.revealed { filter: blur(0); outline: 1px dashed var(--primary); }
 
     /* SECTIONS */
-    .section { margin-bottom: 18px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); }
+    .section { width: 100%; max-width: 100%; margin-bottom: 18px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--bg); }
     .section h2 {
       background: var(--light-bg); color: var(--primary);
       padding: 13px 16px; font-size: 18px; line-height: 1.5;
@@ -317,8 +330,9 @@
     .last-minute { background: #4a148c; color: #ffffff; border-left-color: #f59e0b; }
     [data-theme="sepia"] .last-minute { background: #5a310e; }
     .last-minute strong { color: #fde047; }
-    .viz-box { background: var(--bg); border: 1px solid var(--border); border-left: 5px solid var(--primary); text-align: center; max-width: 100%; overflow-x: auto; }
-    .viz-box svg { max-width: 100%; height: auto; font-family: var(--font-main); }
+    .viz-box { width: 100%; max-width: 100%; background: var(--bg); border: 1px solid var(--border); border-left: 5px solid var(--primary); text-align: center; overflow-x: auto; }
+    .viz-box svg { width: 100%; max-width: 100%; height: auto; display: block; margin: 0 auto; font-family: var(--font-main); }
+    .viz-box svg .svg-mono { font-family: var(--font-mono); }
     .viz-caption { font-size: 13px; color: var(--text-light); margin-top: 8px; }
     .box-label { font-weight: 700; font-size: 15px; margin-bottom: 6px; display: block; }
     .stars { color: var(--star); font-size: 13px; }
@@ -352,8 +366,8 @@
     code { background: var(--word-bg); color: var(--word-text); padding: 2px 6px; border-radius: 4px; font-size: 13.5px; font-family: var(--font-mono); }
 
     /* TABLES */
-    .table-wrap, div[style*="overflow-x"] { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
-    table { width: 100%; border-collapse: collapse; margin: 0; font-size: 14px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+    .table-wrap, div[style*="overflow-x"] { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0; }
+    table { width: 100%; max-width: 100%; border-collapse: collapse; margin: 0; font-size: 14px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
     thead th { background: var(--table-head); color: #ffffff; padding: 10px 12px; text-align: left; font-weight: 700; }
     tbody td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tbody tr:nth-child(even) { background: var(--table-alt); }
@@ -361,7 +375,7 @@
 
     /* QUIZ DASHBOARD & ITEMS */
     .quiz-dashboard {
-      display: flex; flex-direction: column; gap: 10px;
+      display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 100%;
       background: var(--light-bg); padding: 14px 16px; border-radius: 10px;
       margin-bottom: 16px; border: 2px solid var(--primary);
     }
@@ -372,7 +386,7 @@
     .score-stats .sc-acc { color: var(--secondary); }
     .quiz-dash-actions, .quiz-filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    .question-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; }
+    .question-item { width: 100%; max-width: 100%; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin: 14px 0; }
     .q-text { font-weight: 600; font-size: 15.5px; margin-bottom: 10px; color: var(--primary); }
     .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .options .opt-btn {
@@ -415,7 +429,7 @@
     }
     .fc-stats { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13.5px; }
     .fc-controls-top { display: flex; flex-wrap: wrap; gap: 6px; }
-    .fc-stage { max-width: 660px; margin: 16px auto; }
+    .fc-stage { width: 100%; max-width: min(100%, 920px); margin: 14px auto; }
     .fc-card {
       position: relative; min-height: 210px; border-radius: 14px; cursor: pointer;
       border: 2px solid var(--primary); background: var(--surface-alt);
@@ -445,7 +459,10 @@
 
     /* BACK TO TOP */
     .back-to-top {
-      position: fixed; right: 18px; bottom: 18px; z-index: 90;
+      position: fixed;
+      right: calc(14px + env(safe-area-inset-right, 0px));
+      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
       padding: 10px 14px; min-height: 44px; border-radius: 999px;
       border: 2px solid var(--primary); background: var(--bg); color: var(--primary);
       font-family: inherit; font-weight: 700; font-size: 13px; cursor: pointer;
@@ -454,120 +471,7 @@
     .back-to-top.visible { display: inline-flex; align-items: center; gap: 4px; }
     .back-to-top:hover { background: var(--primary); color: var(--bg); }
 
-    /* RESPONSIVE */
-    @media (max-width: 900px) {
-      body { padding: 8px; }
-      .layout { grid-template-columns: 1fr; gap: 10px; }
-      .toc {
-        position: sticky; top: 0; height: auto; max-height: 54px;
-        overflow-x: auto; overflow-y: hidden;
-        padding: 7px 10px; border-radius: 0 0 12px 12px; z-index: 100;
-      }
-      .toc-title, .toc-controls, .progress-wrap { display: none; }
-      .toc-nav { display: flex; gap: 6px; white-space: nowrap; }
-      .toc-nav li { margin: 0; }
-      .toc-nav a { padding: 6px 12px; background: var(--light-bg); border-radius: 20px; border-left: none; font-size: 12px; }
-      .toc-nav a.active { background: var(--primary); color: var(--bg); }
-      .main-container { padding: 14px; }
-      .toolbar-sticky-wrap { top: 56px; z-index: 95; }
-    }
-    @media (max-width: 600px) {
-      body { font-size: 15.5px; }
-      .chapter-header { padding: 16px; }
-      .chapter-header h1 { font-size: 20px; }
-      .section h2 { font-size: 16.5px; padding: 12px; }
-      .section-body { padding: 12px; }
-      .section-star-badge { display: none; }
-      table { font-size: 12.5px; }
-      thead th, tbody td { padding: 7px 8px; }
-      .options { grid-template-columns: 1fr; }
-      .toolbar-toggle-btn { font-size: 12.5px; padding: 6px 12px; }
-      .utility-bar { padding: 10px; gap: 8px; }
-      .search-box-wrap { flex: 1 1 100%; }
-      .fc-prompt { font-size: 16px; }
-    }
-
-
-    /* === EDGE-TO-EDGE FULL-WIDTH RESPONSIVE FIT (ALL RESOLUTIONS) === */
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      margin: 0;
-      padding: 0;
-      overflow-x: clip;
-    }
-    body {
-      font-size: clamp(14.8px, 0.35vw + 14px, 17.5px);
-      padding-left: env(safe-area-inset-left, 0px);
-      padding-right: env(safe-area-inset-right, 0px);
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    .layout {
-      display: grid;
-      grid-template-columns: clamp(220px, 19vw, 310px) minmax(0, 1fr);
-      gap: 0;
-      width: 100%;
-      max-width: 100%;
-      margin: 0;
-      min-height: 100vh;
-    }
-    .toc {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      width: 100%;
-      border-radius: 0;
-      border-top: none;
-      border-left: none;
-      border-bottom: none;
-      border-right: 1px solid var(--border);
-      box-shadow: none;
-      padding: clamp(12px, 1.4vw, 18px);
-    }
-    .main-container {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      border-radius: 0;
-      border: none;
-      box-shadow: none;
-      padding: clamp(10px, 1.6vw, 24px) clamp(10px, 2vw, 28px);
-    }
-    .chapter-header {
-      width: 100%;
-      border-radius: clamp(8px, 1vw, 12px);
-      padding: clamp(14px, 2vw, 24px) clamp(14px, 2.2vw, 26px);
-    }
-    .chapter-header h1 {
-      font-size: clamp(19px, 1.5vw + 14px, 28px);
-    }
-    .section,
-    .utility-bar,
-    .quiz-dashboard,
-    .question-item,
-    .viz-box,
-    .table-wrap,
-    table {
-      width: 100%;
-      max-width: 100%;
-    }
-    .viz-box svg {
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
-    .fc-stage {
-      width: 100%;
-      max-width: min(100%, 920px);
-      margin: 14px auto;
-    }
-    .back-to-top {
-      right: calc(14px + env(safe-area-inset-right, 0px));
-      bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-    }
-
+    /* EDGE-TO-EDGE BREAKPOINTS (ALL RESOLUTIONS) */
     @media (min-width: 1600px) {
       .layout { grid-template-columns: clamp(260px, 17vw, 340px) minmax(0, 1fr); }
       .main-container { padding: 24px clamp(24px, 2.4vw, 44px); }
@@ -576,32 +480,16 @@
       body { padding-top: 0; }
       .layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .toc {
-        position: sticky;
-        top: 0;
-        width: 100%;
-        height: auto;
-        max-height: none;
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-        border-top: none;
+        position: sticky; top: 0; width: 100%; height: auto; max-height: none;
+        border-radius: 0; border-left: none; border-right: none; border-top: none;
         border-bottom: 1px solid var(--border);
         padding: calc(7px + env(safe-area-inset-top, 0px)) clamp(8px, 2vw, 14px) 7px;
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        z-index: 100;
+        overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; z-index: 100;
       }
       .toc-title, .toc-controls, .progress-wrap { display: none; }
       .toc-nav { display: flex; gap: 6px; white-space: nowrap; }
       .toc-nav li { margin: 0; flex-shrink: 0; }
-      .toc-nav a {
-        padding: 6px 12px;
-        background: var(--light-bg);
-        border-radius: 20px;
-        border-left: none;
-        font-size: 12px;
-      }
+      .toc-nav a { padding: 6px 12px; background: var(--light-bg); border-radius: 20px; border-left: none; font-size: 12px; }
       .toc-nav a.active { background: var(--primary); color: var(--bg); }
       .main-container { padding: 8px clamp(6px, 2vw, 14px) 20px; }
       .chapter-header { border-radius: 10px; margin-bottom: 12px; }
@@ -614,13 +502,13 @@
       .section h2 { padding: 11px 10px; font-size: clamp(15.5px, 4.2vw, 17px); }
       .section-body { padding: 10px; }
       .section-star-badge { display: none; }
-      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box {
-        padding: 11px 10px;
-      }
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box { padding: 11px 10px; }
       .question-item { padding: 12px 10px; }
       .options { grid-template-columns: 1fr; }
+      .toolbar-toggle-btn { font-size: 12.5px; padding: 6px 12px; }
       .utility-bar { padding: 9px 8px; gap: 7px; border-radius: 9px; }
       .search-box-wrap { flex: 1 1 100%; }
+      .fc-prompt { font-size: 16px; }
       table { font-size: clamp(11.5px, 3vw, 13px); }
       thead th, tbody td { padding: 6px 7px; }
     }
@@ -675,7 +563,7 @@
       <li><a href="#sec6">6. Infinitive Forms</a></li>
       <li><a href="#sec7">7. 'to' as Preposition + Gerund</a></li>
       <li><a href="#sec8">8. Same Verb, Different Meanings</a></li>
-      <li><a href="#sec9">9. More Patterns (G)</a></li>
+      <li><a href="#sec9">9. More Patterns</a></li>
       <li><a href="#sec10">10. പ്രധാന വസ്തുതകൾ</a></li>
       <li><a href="#sec11">11. Exam Analysis</a></li>
       <li><a href="#sec12">12. മുൻ ചോദ്യ ട്രെൻഡ്</a></li>
@@ -1036,7 +924,7 @@
     <section class="section" id="sec6" data-tags="core">
       <h2 role="button" tabindex="0" aria-expanded="true">
         <input type="checkbox" class="section-done-check" data-sec="sec6" title="പൂർത്തിയായി അടയാളപ്പെടുത്തുക">
-        <span class="section-title-text">6. Infinitive-ന്റെ രൂപങ്ങൾ (D)</span><span class="section-star-badge" aria-label="പ്രാധാന്യം">⭐⭐⭐⭐</span>
+        <span class="section-title-text">6. Infinitive-ന്റെ രൂപങ്ങൾ</span><span class="section-star-badge" aria-label="പ്രാധാന്യം">⭐⭐⭐⭐</span>
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
@@ -1099,7 +987,7 @@
     <section class="section" id="sec8" data-tags="high core traps">
       <h2 role="button" tabindex="0" aria-expanded="true">
         <input type="checkbox" class="section-done-check" data-sec="sec8" title="പൂർത്തിയായി അടയാളപ്പെടുത്തുക">
-        <span class="section-title-text">8. ഒരേ ക്രിയ, to + V1 / V-ing: വ്യത്യസ്ത അർത്ഥങ്ങൾ (F)</span><span class="section-star-badge" aria-label="പ്രാധാന്യം">⭐⭐⭐⭐⭐</span>
+        <span class="section-title-text">8. ഒരേ ക്രിയ, to + V1 / V-ing: വ്യത്യസ്ത അർത്ഥങ്ങൾ</span><span class="section-star-badge" aria-label="പ്രാധാന്യം">⭐⭐⭐⭐⭐</span>
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
@@ -1132,7 +1020,7 @@
     <section class="section" id="sec9" data-tags="core traps">
       <h2 role="button" tabindex="0" aria-expanded="true">
         <input type="checkbox" class="section-done-check" data-sec="sec9" title="പൂർത്തിയായി അടയാളപ്പെടുത്തുക">
-        <span class="section-title-text">9. കൂടുതൽ പ്രധാന പാറ്റേണുകൾ (G)</span><span class="section-star-badge" aria-label="പ്രാധാന്യം">⭐⭐⭐⭐</span>
+        <span class="section-title-text">9. കൂടുതൽ പ്രധാന പാറ്റേണുകൾ</span><span class="section-star-badge" aria-label="പ്രാധാന്യം">⭐⭐⭐⭐</span>
       </h2>
       <div class="section-body">
         <div class="important">
@@ -1179,7 +1067,7 @@
         <span class="section-title-text">10. പ്രധാന വസ്തുതകൾ</span><span class="section-star-badge" aria-label="പ്രാധാന്യം">⭐⭐⭐⭐⭐</span>
       </h2>
       <div class="section-body">
-        <div class="checklist">
+        <ul class="checklist">
           <li>Infinitive ഒരിക്കലും വാക്യത്തിലെ Main Verb ആകില്ല.</li>
           <li>to ഉള്ളത് <strong>Full Infinitive</strong>; to ഇല്ലാത്തത് <strong>Bare / Direct Infinitive</strong>.</li>
           <li>Noun (<span class="eng">To find fault is easy</span>), Adjective (<span class="eng">someone to help us</span>), Adverb (<span class="eng">went to the store to get bread</span>) എന്നീ ധർമ്മങ്ങൾ.</li>
@@ -1188,7 +1076,7 @@
           <li>had better, would rather, rather than, sooner than + V1.</li>
           <li>look forward to, with a view to, be used to, addicted to, object to + <strong>V-ing</strong>.</li>
           <li>Negative Infinitive: <strong>not to + V1</strong>.</li>
-        </div>
+        </ul>
       </div>
     </section>
 
@@ -1448,7 +1336,7 @@
           </div>
         </div>
 
-        <h3>ട്രിക്ക് 2: Keyword & Question Wording</h3>
+        <h3>ട്രിക്ക് 2: Keyword &amp; Question Wording</h3>
         <div class="question-item" data-qindex="s2">
           <div class="q-text q-multiline">Which of the following sentences is <strong>INCORRECT</strong>?<br>
           (A) She made him cry. (B) I heard her sing. (C) He was made to wait. (D) They let him to go.</div>
@@ -1544,7 +1432,7 @@
           </div>
         </div>
 
-        <h3>ട്രിക്ക് 8: Informed Guessing & Negative Marking</h3>
+        <h3>ട്രിക്ക് 8: Informed Guessing &amp; Negative Marking</h3>
         <div class="important">
           <span class="box-label">⭐ ഗണിതം</span>
           <div style="overflow-x: auto;">
@@ -1612,11 +1500,11 @@
 
         <h3>20.2 Active vs Passive – make/see/hear/bid</h3>
         <div class="viz-box">
-          <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Active vs Passive make see hear"><title>Active vs Passive Bare & Full Infinitive + Causative Verbs</title><desc>make, see, hear, bid എന്നിവയുടെ Active (V1) vs Passive (to + V1) വ്യത്യാസവും have vs get Causative നിയമവും.</desc>
+          <svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Active vs Passive make see hear"><title>Active vs Passive Bare &amp; Full Infinitive + Causative Verbs</title><desc>make, see, hear, bid എന്നിവയുടെ Active (V1) vs Passive (to + V1) വ്യത്യാസവും have vs get Causative നിയമവും.</desc>
             <g>
               <rect x="30" y="20" width="320" height="115" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/>
               <text x="190" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#2e7d32">ACTIVE → Bare (to ഇല്ല)</text>
-              <g font-family="Courier New, monospace" font-size="11" fill="#14202b">
+              <g class="svg-mono" font-size="11" fill="#14202b">
                 <text x="50" y="68">The teacher MADE Jack rewrite...</text>
                 <text x="50" y="85">I SAW him steal the watch.</text>
                 <text x="50" y="102">We HEARD her sing.</text>
@@ -1625,7 +1513,7 @@
 
               <rect x="370" y="20" width="320" height="115" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="2.5"/>
               <text x="530" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#b83b2c">PASSIVE → Full (to + V1)</text>
-              <g font-family="Courier New, monospace" font-size="11" fill="#14202b">
+              <g class="svg-mono" font-size="11" fill="#14202b">
                 <text x="390" y="68">Jack was MADE to rewrite...</text>
                 <text x="390" y="85">He was SEEN to steal...</text>
                 <text x="390" y="102">She was HEARD to sing.</text>
@@ -1637,13 +1525,13 @@
               <!-- Causative -->
               <rect x="30" y="180" width="320" height="80" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/>
               <text x="190" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#e65100">HAVE + Person → V1</text>
-              <text x="190" y="228" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#14202b">The director HAD the assistant</text>
-              <text x="190" y="245" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#b83b2c">prepare (V1)</text>
+              <text x="190" y="228" text-anchor="middle" class="svg-mono" font-size="11" fill="#14202b">The director HAD the assistant</text>
+              <text x="190" y="245" text-anchor="middle" class="svg-mono" font-size="12" fill="#b83b2c">prepare (V1)</text>
 
               <rect x="370" y="180" width="320" height="80" rx="10" fill="#e3f2fd" stroke="#1976d2" stroke-width="2"/>
               <text x="530" y="205" text-anchor="middle" font-size="13" font-weight="700" fill="#1565c0">GET + Person → to V1</text>
-              <text x="530" y="228" text-anchor="middle" font-family="Courier New, monospace" font-size="11" fill="#14202b">The director GOT the assistant</text>
-              <text x="530" y="245" text-anchor="middle" font-family="Courier New, monospace" font-size="12" fill="#0d47a1">to prepare (to V1)</text>
+              <text x="530" y="228" text-anchor="middle" class="svg-mono" font-size="11" fill="#14202b">The director GOT the assistant</text>
+              <text x="530" y="245" text-anchor="middle" class="svg-mono" font-size="12" fill="#0d47a1">to prepare (to V1)</text>
             </g>
           </svg>
           <div class="viz-caption">ചിത്രം 20.2 – Active/Passive വ്യത്യാസവും Causative have vs get-ഉം.</div>
@@ -1670,12 +1558,12 @@
 
               <rect x="30" y="200" width="230" height="70" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="2"/>
               <text x="145" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#2e7d32">ചേർക്കാം → Preposition</text>
-              <text x="145" y="248" text-anchor="middle" font-size="12" fill="#b83b2c" font-family="Courier New, monospace">to + V-ing</text>
+              <text x="145" y="248" text-anchor="middle" font-size="12" fill="#b83b2c" class="svg-mono">to + V-ing</text>
               <text x="145" y="264" text-anchor="middle" font-size="10" fill="#4a5f72">look forward to meeting</text>
 
               <rect x="460" y="200" width="230" height="70" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="2"/>
               <text x="575" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#b83b2c">ചേർക്കാനാവില്ല → Marker</text>
-              <text x="575" y="248" text-anchor="middle" font-size="12" fill="#00695c" font-family="Courier New, monospace">to + V1</text>
+              <text x="575" y="248" text-anchor="middle" font-size="12" fill="#00695c" class="svg-mono">to + V1</text>
               <text x="575" y="264" text-anchor="middle" font-size="10" fill="#4a5f72">want to meet</text>
 
               <text x="360" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#4a148c">🧠 ഉദാ ടെസ്റ്റ്:</text>
@@ -2233,7 +2121,7 @@
         </div>
 
         <h3>22.4 Top Maximum Facts (16)</h3>
-        <div class="checklist">
+        <ul class="checklist">
           <li>Infinitive കാലത്തിനോ കർത്താവിനോ അനുസരിച്ച് മാറാത്ത Non-Finite Verb ആണ്.</li>
           <li>Noun, Adjective, Adverb ആയി പ്രവർത്തിക്കും. Main verb ആകില്ല.</li>
           <li><span class="eng">To find fault is easy</span>: Subject ആയി Infinitive.</li>
@@ -2250,7 +2138,7 @@
           <li>look forward to, with a view to, be used to, addicted to, object to + <strong>V-ing</strong>.</li>
           <li>remember/forget/stop/regret/try: to V1 = ഇനി/ഉദ്ദേശ്യം, V-ing = കഴിഞ്ഞത്/പ്രവൃത്തി.</li>
           <li>know + <strong>how to</strong> V1.</li>
-        </div>
+        </ul>
 
         <div class="last-minute">
           <strong>📝 അവസാന മുന്നറിയിപ്പ്:</strong>
@@ -2273,6 +2161,7 @@
             <li><strong>[Corrected – Header, SVG &amp; Accessibility]</strong> ഫയൽ നമ്പറും (<code>13.1.9</code>) അധ്യായ നമ്പറും (<code>136</code>) ഏകീകരിച്ച് <strong>അധ്യായം 13.1.9 (136)</strong> എന്നാക്കി; ചിത്രം 20.3 SVG-യുടെ <code>viewBox</code> ഉയരം (<code>340 → 352</code>) വർദ്ധിപ്പിച്ച് താഴത്തെ വരി ക്ലിപ്പ് ആകുന്നത് തടഞ്ഞു; 3 SVG-കളിലും <code>&lt;title&gt;</code>, <code>&lt;desc&gt;</code> ചേർത്തു; പ്രാരംഭ <code>aria-expanded</code> പൊരുത്തക്കേട് ശരിയാക്കി.</li>
             <li><strong>[Added – Sticky Show/Hide Toolbar]</strong> മുകളിലെ ടൂൾബാറിന് വലതുവശത്ത് <code>position: sticky</code> Show/Hide ബട്ടൺ (<code>aria-expanded</code>, <code>localStorage</code> with <code>try/catch</code>, പ്രിന്റിൽ മറയൽ), 7 Filter Pills, Live Search, Expand/Collapse, Print, Progress Bar ചേർത്തു.</li>
             <li><strong>[Added – Study &amp; Exam Practice]</strong> 10 <strong>IF Tricks</strong> പട്ടിക (Section 16), കേരള PSC 1/3 നെഗറ്റീവ് മാർക്കിങ് ക്വിസ് (32 MCQs, 5 അധിക പരിശീലന ചോദ്യങ്ങൾ ഉൾപ്പെടെ), 20 ഇന്ററാക്ടീവ് ഫ്ലാഷ് കാർഡുകൾ (Section 21B).</li>
+            <li><strong>[Corrected – Semantic HTML, SVG &amp; Unified Edge-to-Edge CSS/JS]</strong> Section 10-ലും Section 22.4-ലും ഉണ്ടായിരുന്ന തെറ്റായ <code>&lt;div class="checklist"&gt;&lt;li&gt;</code> ഘടന ശരിയായ <code>&lt;ul class="checklist"&gt;</code> ആക്കി; SVG 20.2 <code>&lt;title&gt;</code>-ലും Section 19 തലക്കെട്ടുകളിലും escape ചെയ്യാതെ കിടന്ന <code>&amp;</code> ശരിയാക്കി; SVG 20.2 / 20.3-ലെ hardcoded <code>Courier New</code> നീക്കി <code>--font-mono</code> ക്ലാസ് വഴി ഏകീകരിച്ചു; Section 6, 8, 9 തലക്കെട്ടുകളിലെ അനാവശ്യ <code>(D)/(F)/(G)</code> അടയാളങ്ങൾ നീക്കി; ഇരട്ട CSS നിയമങ്ങളും <code>900px/960px</code> ബ്രേക്ക്പോയിന്റ് വൈരുദ്ധ്യവും നീക്കി ഒരൊറ്റ വൃത്തിയുള്ള Edge-to-Edge CSS &amp; JS (<code>960px</code>, <code>/[\u200c\u200d]/g</code>) ആക്കി.</li>
           </ul>
         </div>
 
@@ -2303,7 +2192,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   function normText(s) {
-    return (s || '').replace(/[‌‍]/g, '').toLowerCase();
+    return (s || '').replace(/[\u200c\u200d]/g, '').toLowerCase();
   }
 
   var sections = Array.from(document.querySelectorAll('.section'));
@@ -2573,7 +2462,7 @@ document.addEventListener('DOMContentLoaded', function () {
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var offset = window.innerWidth <= 900 ? 110 : 70;
+      var offset = window.innerWidth <= 960 ? 110 : 70;
       var pos = target.getBoundingClientRect().top + window.pageYOffset - offset;
       window.scrollTo({ top: Math.max(0, pos), behavior: 'smooth' });
     });

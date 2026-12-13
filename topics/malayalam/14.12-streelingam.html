@@ -55,6 +55,13 @@
       --table-head: #4a2a3a; --table-alt: #f2ead4;
     }
 
+    [data-theme="dark"] .question-item,
+    [data-theme="dark"] .viz-box,
+    [data-theme="dark"] .options .opt-btn {
+      background: #1a1420;
+      color: var(--text);
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
@@ -144,12 +151,175 @@
     .chapter-header h1 { font-size: 24px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
 
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(91, 44, 111, 0.24);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(91, 44, 111, 0.34);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #110d16;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px;
-      border-radius: 10px; margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
       border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #110d16;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #d7bde2;
     }
     .search-input {
       flex: 1; min-width: 200px; padding: 8px 12px;
@@ -187,7 +357,7 @@
       border-radius: 0; margin: 0; gap: 10px;
     }
     .section h2:hover { background: #e8daef; }
-    [data-theme="dark"] .section h2:hover { background: #2a3a2a; }
+    [data-theme="dark"] .section h2:hover { background: #2f233c; }
     .section h2:focus { outline: 2px solid var(--primary); outline-offset: -2px; }
     .section-title-text { flex: 1; }
     .section-done-check {
@@ -355,7 +525,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute {
@@ -369,6 +539,257 @@
       .q-controls { display: none; }
       .answer-block { display: block !important; }
     }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #faf6fc;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #4a355a;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -414,12 +835,36 @@
       <div class="subtitle">Inspecting Assistant (Legal Metrology 883/2025), University Assistant 54/2026-M, LDC, LGS, Degree Prelims &amp; Mains | ★★★ Core Topic</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: ആചാര്യാനി, ഗായിക, ഗൃഹിണി)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: ആചാര്യാനി, ഗായിക, ഗൃഹിണി)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -686,6 +1131,45 @@
           <span class="box-label">🧠 ഓർക്കുക</span>
           <p><strong>ആചാര്യ × ആചാര്യാനി</strong> സ്ഥിരമായി കാണുന്ന ജോഡിയാണ്. <strong>ഇന്ദ്രാണി, മാതുലാനി</strong> എന്നിവയും ഓർത്തുവെക്കുക. ബാക്കി വരികൾ ഉയർന്ന നിലവാരമുള്ള (Degree) ചോദ്യങ്ങൾക്ക് മാത്രം.</p>
         </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="സ്വയം യോഗ്യത vs പുംയോഗാഖ്യ, ത്തി–ച്ചി–ട്ടി ത്രിരൂപ നിയമം">
+            <defs>
+              <linearGradient id="atBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fcf9fe"/>
+                <stop offset="100%" stop-color="#f4ecf7"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="217" rx="14" fill="url(#atBg)" stroke="#d7bde2" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#5b2c6f">ആചാര്യ × ആചാര്യാനി (പുംയോഗാഖ്യ) &amp; ത്തി–ച്ചി–ട്ടി ത്രിരൂപ സൂത്രം</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Left: Self merit vs Wife -->
+              <rect x="0" y="0" width="354" height="160" rx="12" fill="#ffffff" stroke="#5b2c6f" stroke-width="1.6"/>
+              <rect x="0" y="0" width="354" height="30" rx="12" fill="#f4ecf7"/>
+              <text x="177" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#5b2c6f">1. സ്വയം യോഗ്യത vs ഭർത്താവിന്റെ പദവി (ആനി/ആണി)</text>
+              <rect x="12" y="40" width="330" height="46" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="177" y="58" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5e20">ആചാര്യ = സ്വയം പഠിപ്പിക്കുന്ന സ്ത്രീ</text>
+              <text x="177" y="76" text-anchor="middle" font-size="9.5" fill="#1c1a26">ക്ഷത്രിയ (കുലത്തിൽ ജനിച്ചവൾ) • ആര്യ • ഉപാധ്യായ</text>
+              <rect x="12" y="94" width="330" height="54" rx="7" fill="#fff8e1" stroke="#d68910"/>
+              <text x="177" y="112" text-anchor="middle" font-size="10.8" font-weight="700" fill="#8d4e00">ആചാര്യാനി = ആചാര്യന്റെ ഭാര്യ (പുംയോഗാഖ്യ)</text>
+              <text x="177" y="130" text-anchor="middle" font-size="9.6" font-weight="700" fill="#5b2c6f">ഇന്ദ്രാണി (ഇന്ദ്രന്റെ ഭാര്യ) • മാതുലാനി (അമ്മായി)</text>
+              <text x="177" y="143" text-anchor="middle" font-size="9" fill="#5b4a6a">രുദ്രാണി • വരുണാനി • ഭവാനി • ശർവ്വാണി</text>
+
+              <!-- Right: Thi-Chi-Tti -->
+              <rect x="370" y="0" width="354" height="160" rx="12" fill="#ffffff" stroke="#d68910" stroke-width="1.6"/>
+              <rect x="370" y="0" width="354" height="30" rx="12" fill="#fff8e1"/>
+              <text x="547" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#8d4e00">2. ഒരേ പ്രത്യയം ('ത്തി') — 3 രൂപങ്ങൾ!</text>
+              <rect x="382" y="40" width="330" height="32" rx="7" fill="#f4ecf7" stroke="#d7bde2"/>
+              <text x="547" y="60" text-anchor="middle" font-size="10.2" font-weight="700" fill="#5b2c6f">ത്തി → തട്ടാത്തി • വണ്ണാത്തി • വേലത്തി • അനുജത്തി</text>
+              <rect x="382" y="78" width="330" height="32" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+              <text x="547" y="98" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">ച്ചി (ഇ/യ ശേഷം) → മടിച്ചി • പുലച്ചി • ചെട്ടിച്ചി</text>
+              <rect x="382" y="116" width="330" height="32" rx="7" fill="#fce4ec" stroke="#ef9a9a"/>
+              <text x="547" y="136" text-anchor="middle" font-size="10.2" font-weight="700" fill="#b71c1c">ട്ടി (മൂർദ്ധന്യം) → തമ്പുരാട്ടി • മണവാട്ടി</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3C.1 – സ്വയം യോഗ്യതയും പുംയോഗാഖ്യയും തമ്മിലുള്ള വ്യത്യാസവും 'ത്തി–ച്ചി–ട്ടി' ത്രിരൂപ നിയമവും.</div>
+        </div>
       </div>
     </section>
 
@@ -729,6 +1213,64 @@
         <div class="trap">
           <span class="box-label">⚠️ D3. യാചകി</span>
           <p><span class="badge badge-verify">⚠️ Verify</span> ഈ അധ്യായം ഉത്തരമായി നൽകുന്നത് "യാചകി" ആണ്. ഹിന്ദിയിലും സംസ്കൃതത്തിലും 'യാചിക' എന്ന പദത്തിന് അപേക്ഷ/ഹർജി എന്ന അർത്ഥവുമുണ്ട്. ഗായകൻ → ഗായിക മാതൃകയിൽ 'യാചിക' എഴുതാനുള്ള പ്രലോഭനം ശ്രദ്ധിക്കുക. ചോദ്യത്തിൽ രണ്ടും വന്നാൽ ഔദ്യോഗിക ഉത്തരസൂചിക പ്രകാരം പോകുക.</p>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="സ്ത്രീലിംഗ പദശുദ്ധി – PSC ടോപ്പ് 8 സ്പെല്ലിംഗ് കാർഡുകൾ">
+            <defs>
+              <linearGradient id="spBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffafa"/>
+                <stop offset="100%" stop-color="#f4ecf7"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#spBg)" stroke="#d7bde2" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#5b2c6f">സ്ത്രീലിംഗ പദശുദ്ധി – PSC ടോപ്പ് 8 സ്പെല്ലിംഗ് കാർഡുകൾ (✗ → ✓)</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Row 1 -->
+              <rect x="0" y="0" width="174" height="86" rx="10" fill="#ffffff" stroke="#5b2c6f" stroke-width="1.4"/>
+              <text x="87" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ കവയിത്രി</text>
+              <text x="87" y="45" text-anchor="middle" font-size="9.8" font-weight="700" fill="#c62828">✗ കവിയിത്രി / കവയത്രി</text>
+              <text x="87" y="68" text-anchor="middle" font-size="9.2" fill="#5b4a6a">കവയ + ഇത്രി</text>
+
+              <rect x="184" y="0" width="174" height="86" rx="10" fill="#ffffff" stroke="#5b2c6f" stroke-width="1.4"/>
+              <text x="271" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ രചയിത്രി</text>
+              <text x="271" y="45" text-anchor="middle" font-size="9.8" font-weight="700" fill="#c62828">✗ രചിയിത്രി / രചയത്രി</text>
+              <text x="271" y="68" text-anchor="middle" font-size="9.2" fill="#5b4a6a">രചയിതാവ് → രചയിത്രി</text>
+
+              <rect x="368" y="0" width="174" height="86" rx="10" fill="#fff8e1" stroke="#d68910" stroke-width="1.5"/>
+              <text x="455" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ ഗൃഹിണി</text>
+              <text x="455" y="45" text-anchor="middle" font-size="9.8" font-weight="700" fill="#c62828">✗ ഗൃഹിനി / ഗ്രഹിണി</text>
+              <text x="455" y="68" text-anchor="middle" font-size="9.2" fill="#8d4e00">ണത്വം: ഋ → ണ (യക്ഷിണി)</text>
+
+              <rect x="552" y="0" width="172" height="86" rx="10" fill="#ffffff" stroke="#5b2c6f" stroke-width="1.4"/>
+              <text x="638" y="23" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ സന്ന്യാസിനി</text>
+              <text x="638" y="45" text-anchor="middle" font-size="9.8" font-weight="700" fill="#c62828">✗ സന്യാസിനി</text>
+              <text x="638" y="68" text-anchor="middle" font-size="9.2" fill="#5b4a6a">'ന്ന്യ' ഇരട്ടിപ്പ്</text>
+
+              <!-- Row 2 -->
+              <rect x="0" y="98" width="174" height="86" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="87" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ വിദുഷി</text>
+              <text x="87" y="143" text-anchor="middle" font-size="9.8" font-weight="700" fill="#c62828">✗ വിദൂഷി / വിദ്വതി</text>
+              <text x="87" y="166" text-anchor="middle" font-size="9.2" fill="#5b4a6a">'ദു' ഹ്രസ്വം (വിദ്വാൻ→വിദുഷി)</text>
+
+              <rect x="184" y="98" width="174" height="86" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+              <text x="271" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ രാജ്ഞി</text>
+              <text x="271" y="143" text-anchor="middle" font-size="9.8" font-weight="700" fill="#c62828">✗ രാഞ്ജി</text>
+              <text x="271" y="166" text-anchor="middle" font-size="9.2" fill="#b71c1c">ജ് + ഞ + ഇ (ജ്ഞി)</text>
+
+              <rect x="368" y="98" width="174" height="86" rx="10" fill="#ffffff" stroke="#c62828" stroke-width="1.4"/>
+              <text x="455" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ സാമ്രാജ്ഞി</text>
+              <text x="455" y="143" text-anchor="middle" font-size="9.8" font-weight="700" fill="#c62828">✗ സാമ്രാജിനി</text>
+              <text x="455" y="166" text-anchor="middle" font-size="9.2" fill="#5b4a6a">'ജ്ഞി' കൂട്ടക്ഷരം</text>
+
+              <rect x="552" y="98" width="172" height="86" rx="10" fill="#ffffff" stroke="#2e7d32" stroke-width="1.4"/>
+              <text x="638" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1b5e20">✓ വാരസ്യാർ</text>
+              <text x="638" y="143" text-anchor="middle" font-size="9.8" font-weight="700" fill="#c62828">✗ വാര്യസ്യാർ</text>
+              <text x="638" y="166" text-anchor="middle" font-size="9.2" fill="#5b4a6a">വാര്യർ → വാരസ്യാർ</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 3D.1 – കേരള PSC പരീക്ഷകളിൽ ആവർത്തിക്കുന്ന 8 പ്രധാന സ്ത്രീലിംഗ പദശുദ്ധി കാർഡുകൾ.</div>
         </div>
       </div>
     </section>
@@ -948,6 +1490,67 @@
         <div class="trap">
           <span class="box-label">⚠️ Trap 8 – പ്രത്യയം ചോദിച്ചാൽ</span>
           <p>തമ്പുരാട്ടി → തമ്പുരാൻ + <strong>ത്തി</strong> (ട്ടി രൂപം). "ട്ടി" സ്വതന്ത്ര പ്രത്യയമായി തെറ്റിദ്ധരിക്കരുത്.</p>
+        </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="വിധവ, ദാരങ്ങൾ–കളത്രം, മകൾ–ഭാര്യ, പിടി–പിട–പേട PSC ചതിക്കുഴികൾ">
+            <defs>
+              <linearGradient id="gtBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fcf9fe"/>
+                <stop offset="100%" stop-color="#f4ecf7"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#gtBg)" stroke="#d7bde2" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#5b2c6f">PSC പ്രധാന ലിംഗ ചതിക്കുഴികൾ – 4 സൂപ്പർ വേർതിരിവുകൾ</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Card 1: Vidhava -->
+              <rect x="0" y="0" width="174" height="168" rx="12" fill="#ffffff" stroke="#c62828" stroke-width="1.5"/>
+              <rect x="0" y="0" width="174" height="30" rx="12" fill="#fce4ec"/>
+              <text x="87" y="20" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b71c1c">1. 'വിധവ' കെണി</text>
+              <rect x="10" y="42" width="154" height="48" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+              <text x="87" y="60" text-anchor="middle" font-size="9.6" fill="#0d47a1">പുല്ലിംഗം ചോദിച്ചാൽ:</text>
+              <text x="87" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0d47a1">വിധുരൻ</text>
+              <rect x="10" y="100" width="154" height="54" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="87" y="118" text-anchor="middle" font-size="9.6" fill="#1b5e20">വിപരീതം ചോദിച്ചാൽ:</text>
+              <text x="87" y="138" text-anchor="middle" font-size="10.8" font-weight="700" fill="#1b5e20">സധവ / സുമംഗലി</text>
+
+              <!-- Card 2: Darangal / Kalathram -->
+              <rect x="184" y="0" width="174" height="168" rx="12" fill="#ffffff" stroke="#5b2c6f" stroke-width="1.5"/>
+              <rect x="184" y="0" width="174" height="30" rx="12" fill="#f4ecf7"/>
+              <text x="271" y="20" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5b2c6f">2. ഭാര്യ – ലിംഗ കെണി</text>
+              <text x="271" y="54" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b71c1c">ദാരങ്ങൾ</text>
+              <text x="271" y="71" text-anchor="middle" font-size="9.2" fill="#1c1a26">പുല്ലിംഗ ബഹുവചനം!</text>
+              <line x1="196" y1="84" x2="346" y2="84" stroke="#d7bde2" stroke-dasharray="4 3"/>
+              <text x="271" y="105" text-anchor="middle" font-size="10.4" font-weight="700" fill="#5b2c6f">കളത്രം</text>
+              <text x="271" y="122" text-anchor="middle" font-size="9.2" fill="#1c1a26">നപുംസകലിംഗം!</text>
+              <text x="271" y="150" text-anchor="middle" font-size="8.8" font-weight="700" fill="#8d4e00">സ്ത്രീലിംഗ പ്രത്യയമല്ല ✗</text>
+
+              <!-- Card 3: Makal vs Bharya -->
+              <rect x="368" y="0" width="174" height="168" rx="12" fill="#ffffff" stroke="#2e7d32" stroke-width="1.5"/>
+              <rect x="368" y="0" width="174" height="30" rx="12" fill="#e8f5e9"/>
+              <text x="455" y="20" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1b5e20">3. മകൾ ≠ ഭാര്യ</text>
+              <text x="455" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#1b5e20">മകൾ (ത-സു-ആ-ന-ദു)</text>
+              <text x="455" y="69" text-anchor="middle" font-size="9.2" fill="#1c1a26">തനയ • സുത • ആത്മജ</text>
+              <text x="455" y="84" text-anchor="middle" font-size="9.4" font-weight="700" fill="#b71c1c">നന്ദിനി • ദുഹിതാവ്</text>
+              <line x1="380" y1="95" x2="530" y2="95" stroke="#c8e6c9" stroke-dasharray="4 3"/>
+              <text x="455" y="114" text-anchor="middle" font-size="10" font-weight="700" fill="#5b2c6f">ഭാര്യ</text>
+              <text x="455" y="131" text-anchor="middle" font-size="9.2" fill="#1c1a26">പത്നി • ജായ • വല്ലഭ</text>
+              <text x="455" y="148" text-anchor="middle" font-size="9.2" fill="#1c1a26">സഹധർമ്മിണി • ഗൃഹിണി</text>
+
+              <!-- Card 4: Pidi / Pida / Peda -->
+              <rect x="552" y="0" width="172" height="168" rx="12" fill="#ffffff" stroke="#d68910" stroke-width="1.5"/>
+              <rect x="552" y="0" width="172" height="30" rx="12" fill="#fff8e1"/>
+              <text x="638" y="20" text-anchor="middle" font-size="11.2" font-weight="700" fill="#8d4e00">4. പിടി · പിട · പേട</text>
+              <rect x="562" y="42" width="152" height="34" rx="7" fill="#f4ecf7" stroke="#d7bde2"/>
+              <text x="638" y="63" text-anchor="middle" font-size="10.4" font-weight="700" fill="#5b2c6f">🐘 ആന → പിടി</text>
+              <rect x="562" y="84" width="152" height="34" rx="7" fill="#fff3e0" stroke="#ffb74d"/>
+              <text x="638" y="105" text-anchor="middle" font-size="10.4" font-weight="700" fill="#e65100">🐔 കോഴി → പിട</text>
+              <rect x="562" y="126" width="152" height="32" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="638" y="146" text-anchor="middle" font-size="10.4" font-weight="700" fill="#1b5e20">🦌 മാൻ → പേട</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – വിധവ, ദാരങ്ങൾ–കളത്രം, മകൾ–ഭാര്യ, പിടി–പിട–പേട എന്നിവയിലെ പ്രധാന PSC ചതിക്കുഴികൾ.</div>
         </div>
       </div>
     </section>
@@ -1231,6 +1834,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1418,190 +2022,577 @@
 </div>
 
 <script>
-  // --- Theme toggle ---
-  const themeBtn = document.getElementById('toggleTheme');
-  const themes = ['', 'dark', 'sepia'];
-  let themeIndex = 0;
-  themeBtn.addEventListener('click', () => {
-    themeIndex = (themeIndex + 1) % themes.length;
-    if (themes[themeIndex]) {
-      document.documentElement.setAttribute('data-theme', themes[themeIndex]);
-      themeBtn.textContent = themes[themeIndex] === 'dark' ? '☀️ Light Mode' : '📜 Sepia Mode';
-    } else {
-      document.documentElement.removeAttribute('data-theme');
-      themeBtn.textContent = '🌙 Dark Mode';
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+
+  var sections = Array.from(document.querySelectorAll('.section'));
+  var tocLinks = Array.from(document.querySelectorAll('.toc-nav a'));
+
+  sections.forEach(function (sec) {
+    var h2 = sec.querySelector('h2');
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
-  // --- Expand/Collapse all ---
-  document.getElementById('expandAll').addEventListener('click', () => {
-    document.querySelectorAll('.section').forEach(sec => {
-      sec.classList.remove('collapsed');
-      const h2 = sec.querySelector('h2');
-      if (h2) h2.setAttribute('aria-expanded', 'true');
-      const body = sec.querySelector('.section-body');
-      if (body) body.style.display = '';
-    });
-  });
-  document.getElementById('collapseAll').addEventListener('click', () => {
-    document.querySelectorAll('.section').forEach(sec => {
-      sec.classList.add('collapsed');
-      const h2 = sec.querySelector('h2');
-      if (h2) h2.setAttribute('aria-expanded', 'false');
-      const body = sec.querySelector('.section-body');
-      if (body) body.style.display = 'none';
-    });
-  });
+  function toggleSection(sec) {
+    var isCollapsed = sec.classList.toggle('collapsed');
+    var h2 = sec.querySelector('h2');
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+    if (!isCollapsed) {
+      sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
 
-  // --- Section collapse on header click (excluding checkbox) ---
-  document.querySelectorAll('.section h2').forEach(h2 => {
-    h2.addEventListener('click', (e) => {
-      if (e.target.type === 'checkbox') return;
-      const section = h2.closest('.section');
-      const body = section.querySelector('.section-body');
-      const isCollapsed = section.classList.toggle('collapsed');
-      h2.setAttribute('aria-expanded', String(!isCollapsed));
-      if (body) body.style.display = isCollapsed ? 'none' : '';
+  function openOnly(sec) {
+    sec.classList.remove('collapsed');
+    var h2 = sec.querySelector('h2');
+    if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
     });
-    h2.addEventListener('keydown', (e) => {
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  sections.forEach(function (sec) {
+    var h2 = sec.querySelector('h2');
+    if (!h2) return;
+    h2.addEventListener('click', function (e) {
+      if (e.target.classList.contains('section-done-check')) return;
+      toggleSection(sec);
+    });
+    h2.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') {
+        if (e.target.classList.contains('section-done-check')) return;
         e.preventDefault();
-        h2.click();
+        toggleSection(sec);
       }
     });
   });
 
-  // --- Recall mode ---
-  const recallBtn = document.getElementById('toggleRecall');
-  recallBtn.addEventListener('click', () => {
-    document.body.classList.toggle('recall-mode');
-    recallBtn.classList.toggle('active');
-    if (document.body.classList.contains('recall-mode')) {
-      document.querySelectorAll('strong').forEach(el => {
-        el.addEventListener('click', revealHandler);
-      });
-    } else {
-      document.querySelectorAll('strong').forEach(el => {
-        el.removeEventListener('click', revealHandler);
+  if (sections.length > 0) { openOnly(sections[0]); }
+
+  var expandAllBtn = document.getElementById('expandAll');
+  var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
+
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHiddenStreelingam1412';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
+    });
+  }
+
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
+    });
+  }
+
+  // === THEME TOGGLE ===
+  var themeBtn = document.getElementById('toggleTheme');
+  var themes = ['light', 'dark', 'sepia'];
+  var currentThemeIdx = 0;
+
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
+
+  try {
+    var savedTheme = localStorage.getItem('keralaThemeStreelingam1412');
+    if (savedTheme && themes.indexOf(savedTheme) !== -1) {
+      currentThemeIdx = themes.indexOf(savedTheme);
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeLabel(savedTheme);
+    }
+  } catch (e) {}
+
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      currentThemeIdx = (currentThemeIdx + 1) % themes.length;
+      var nextTheme = themes[currentThemeIdx];
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      updateThemeLabel(nextTheme);
+      try { localStorage.setItem('keralaThemeStreelingam1412', nextTheme); } catch (e) {}
+    });
+  }
+
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
+  var recallBtn = document.getElementById('toggleRecall');
+  if (recallBtn) {
+    recallBtn.addEventListener('click', function () {
+      var active = document.body.classList.toggle('recall-mode');
+      recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
-    }
-  });
-  function revealHandler() {
-    this.classList.toggle('revealed');
-  }
-
-  // --- Search ---
-  const searchInput = document.getElementById('noteSearch');
-  const noResults = document.getElementById('noResults');
-  searchInput.addEventListener('input', () => {
-    const query = searchInput.value.trim().toLowerCase();
-    const sections = document.querySelectorAll('.section');
-    let visibleCount = 0;
-    sections.forEach(sec => {
-      const text = sec.textContent.toLowerCase();
-      const match = query === '' || text.includes(query);
-      sec.style.display = match ? '' : 'none';
-      if (match) visibleCount++;
     });
-    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-  });
 
-  // --- Quiz ---
-  const quizQuestions = document.querySelectorAll('.question-item');
-  const scTotal = document.getElementById('scTotal');
-  const scCorrect = document.getElementById('scCorrect');
-  const scWrong = document.getElementById('scWrong');
-  let totalAttempted = 0;
-  let correctCount = 0;
-  let wrongCount = 0;
-
-  function updateScore() {
-    scTotal.textContent = totalAttempted;
-    scCorrect.textContent = correctCount;
-    scWrong.textContent = wrongCount;
+    document.body.addEventListener('click', function (e) {
+      if (document.body.classList.contains('recall-mode') && e.target.tagName === 'STRONG') {
+        e.target.classList.toggle('revealed');
+      }
+    });
   }
 
-  quizQuestions.forEach((q, index) => {
-    const options = q.querySelectorAll('.opt-btn');
-    const answerBlock = q.querySelector('.answer-block');
-    const correctAnswer = ['B', 'C', 'A', 'D', 'B', 'B', 'C', 'D', 'B', 'B'][index];
-    let answered = false;
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
+  var searchInput = document.getElementById('noteSearch');
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
 
-    options.forEach(opt => {
-      opt.addEventListener('click', () => {
-        if (answered) return;
-        const selected = opt.dataset.opt;
-        answered = true;
-        totalAttempted++;
-        options.forEach(o => o.classList.add('locked'));
-        if (selected === correctAnswer) {
-          opt.classList.add('correct');
-          correctCount++;
-        } else {
-          opt.classList.add('wrong');
-          wrongCount++;
-          options.forEach(o => {
-            if (o.dataset.opt === correctAnswer) o.classList.add('correct');
-          });
+  var revisionIds = ['sec0', 'sec5', 'sec6', 'sec7', 'sec8', 'sec9', 'sec12'];
+  var quizIds = ['sec11'];
+  var highIds = ['sec0', 'sec3A', 'sec3B', 'sec3C', 'sec3D', 'sec4', 'sec5', 'sec7', 'sec9'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return highIds.indexOf(id) !== -1 || sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        answerBlock.classList.add('show');
-        updateScore();
-      });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
+      }
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+  }
+
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
     });
   });
 
-  function resetQuiz() {
-    location.reload();
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec11');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
   }
 
-  document.getElementById('resetQuiz').addEventListener('click', resetQuiz);
-  document.getElementById('resetQuizBottom').addEventListener('click', resetQuiz);
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
 
-  // --- Progress checkboxes ---
-  const checkboxes = document.querySelectorAll('.section-done-check');
-  const progressPercent = document.getElementById('progressPercent');
-  const progressFill = document.getElementById('progressFill');
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
+  var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
+  var progressFill = document.getElementById('progressFill');
+  var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
-    const total = checkboxes.length;
-    const checked = [...checkboxes].filter(cb => cb.checked).length;
-    const percent = total ? Math.round((checked / total) * 100) : 0;
-    progressPercent.textContent = percent + '%';
-    progressFill.style.width = percent + '%';
+    var total = doneChecks.length;
+    var checked = doneChecks.filter(function (c) { return c.checked; }).length;
+    var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
+    if (progressFill) progressFill.style.width = pct + '%';
+    if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
-  checkboxes.forEach(cb => {
-    cb.addEventListener('change', updateProgress);
+  doneChecks.forEach(function (chk) {
+    var secId = chk.getAttribute('data-sec');
+    try {
+      if (localStorage.getItem('keralaSecDoneStreelingam1412_' + secId) === '1') {
+        chk.checked = true;
+      }
+    } catch (e) {}
+
+    chk.addEventListener('click', function (e) { e.stopPropagation(); });
+    chk.addEventListener('change', function () {
+      try {
+        if (chk.checked) localStorage.setItem('keralaSecDoneStreelingam1412_' + secId, '1');
+        else localStorage.removeItem('keralaSecDoneStreelingam1412_' + secId);
+      } catch (e) {}
+      updateProgress();
+    });
   });
   updateProgress();
 
-  // --- Active TOC highlight (simple scroll spy) ---
-  const tocLinks = document.querySelectorAll('.toc-nav a');
-  const sections = [...document.querySelectorAll('.section')];
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(sec => {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= 100 && rect.bottom > 100) {
-        current = sec.id;
+  // === TOC ===
+  tocLinks.forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      var targetId = link.getAttribute('href');
+      if (!targetId) return;
+      var target = document.querySelector(targetId);
+      if (!target) return;
+
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
       }
-    });
-    tocLinks.forEach(link => {
-      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+
+      openOnly(target);
+      tocLinks.forEach(function (l) { l.classList.remove('active'); });
+      link.classList.add('active');
+
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
+      var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+      window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
   });
 
-  // --- Initial: collapse sections except first few ---
-  document.querySelectorAll('.section').forEach((sec, i) => {
-    if (i > 0 && i < 3) {
-      sec.classList.add('collapsed');
-      const body = sec.querySelector('.section-body');
-      if (body) body.style.display = 'none';
-      const h2 = sec.querySelector('h2');
-      if (h2) h2.setAttribute('aria-expanded', 'false');
+  if ('IntersectionObserver' in window) {
+    var observerOptions = { rootMargin: '-15% 0px -75% 0px', threshold: 0 };
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.getAttribute('id');
+          if (!id) return;
+          tocLinks.forEach(function (link) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, observerOptions);
+    sections.forEach(function (sec) { observer.observe(sec); });
+  }
+
+  // === MCQ WITH SAVE / SHOW / MARK / LOCK & PSC NEGATIVE MARKING (-1/3) ===
+  var questionItems = Array.from(document.querySelectorAll('.question-item'));
+  var quizPrefix = 'keralaStreelingam1412Q_';
+
+  function updateScoreboard() {
+    var total = questionItems.length;
+    var correct = 0;
+    var wrong = 0;
+    questionItems.forEach(function (item) {
+      var qIndex = item.getAttribute('data-qindex');
+      if (qIndex === null) return;
+      try {
+        var stored = localStorage.getItem(quizPrefix + qIndex);
+        if (stored) {
+          var parsed = JSON.parse(stored);
+          if (parsed && parsed.saved && parsed.selected && parsed.correctLetter) {
+            if (parsed.selected === parsed.correctLetter) correct++;
+            else wrong++;
+          }
+        }
+      } catch (e) {}
+    });
+    var netScore = correct - (wrong / 3);
+    var scTotal = document.getElementById('scTotal');
+    var scCorrect = document.getElementById('scCorrect');
+    var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
+    if (scTotal) scTotal.textContent = total;
+    if (scCorrect) scCorrect.textContent = correct;
+    if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
+  }
+
+  questionItems.forEach(function (item) {
+    var qIndex = item.getAttribute('data-qindex');
+    if (qIndex === null) return;
+    var storageKey = quizPrefix + qIndex;
+
+    var answerBlock = item.querySelector('.answer-block');
+    var answerLabel = item.querySelector('.answer-block .answer-label');
+    var optionsContainer = item.querySelector('.options');
+    var optionSpans = Array.from(optionsContainer.querySelectorAll('button.opt-btn'));
+
+    var correctLetter = null;
+    if (answerLabel) {
+      var match = answerLabel.textContent.match(/\(([A-D])\)/);
+      if (match) correctLetter = match[1];
     }
+
+    if (answerBlock) answerBlock.style.display = 'none';
+
+    var state = {
+      selected: null, saved: false, marked: false, locked: false,
+      correctLetter: correctLetter
+    };
+
+    try {
+      var stored = localStorage.getItem(storageKey);
+      if (stored) {
+        var parsed = JSON.parse(stored);
+        if (parsed) {
+          state.selected = parsed.selected || null;
+          state.saved = !!parsed.saved;
+          state.marked = !!parsed.marked;
+          state.locked = !!parsed.locked;
+          state.correctLetter = correctLetter || parsed.correctLetter;
+        }
+      }
+    } catch (e) {}
+
+    if (state.selected) {
+      optionSpans.forEach(function (span) {
+        if (span.getAttribute('data-opt') === state.selected) {
+          span.classList.add('selected');
+        }
+      });
+    }
+
+    if (state.saved && state.selected && correctLetter) {
+      optionSpans.forEach(function (span) {
+        var opt = span.getAttribute('data-opt');
+        if (opt === correctLetter) span.classList.add('correct');
+        if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
+      });
+      if (answerBlock) answerBlock.style.display = 'block';
+    }
+
+    var controls = document.createElement('div');
+    controls.className = 'q-controls';
+
+    var saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'btn-save';
+    saveBtn.textContent = 'Save Answer';
+
+    var showBtn = document.createElement('button');
+    showBtn.type = 'button';
+    showBtn.className = 'btn-show';
+    showBtn.textContent = 'Show Answer';
+
+    var markBtn = document.createElement('button');
+    markBtn.type = 'button';
+    markBtn.className = 'btn-mark';
+    markBtn.textContent = 'Mark for Review';
+
+    var lockBtn = document.createElement('button');
+    lockBtn.type = 'button';
+    lockBtn.className = 'btn-lock';
+    lockBtn.textContent = '🔒 Lock';
+
+    var statusSpan = document.createElement('span');
+    statusSpan.className = 'q-status';
+    statusSpan.textContent = '';
+
+    controls.appendChild(saveBtn);
+    controls.appendChild(showBtn);
+    controls.appendChild(markBtn);
+    controls.appendChild(lockBtn);
+    controls.appendChild(statusSpan);
+
+    optionsContainer.parentNode.insertBefore(controls, optionsContainer.nextSibling);
+
+    if (state.marked) markBtn.classList.add('active');
+
+    if (state.locked) {
+      applyLock(true);
+      lockBtn.textContent = '🔓 Unlock';
+      statusSpan.textContent = 'Locked';
+    }
+
+    function persist() {
+      try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showResult() {
+      if (!state.selected || !correctLetter) return;
+      optionSpans.forEach(function (span) {
+        span.classList.remove('correct', 'wrong');
+        var opt = span.getAttribute('data-opt');
+        if (opt === correctLetter) span.classList.add('correct');
+        if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
+      });
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
+      if (answerBlock) answerBlock.style.display = 'block';
+    }
+
+    function applyLock(locked) {
+      state.locked = locked;
+      optionSpans.forEach(function (span) {
+        if (locked) span.classList.add('locked');
+        else span.classList.remove('locked');
+      });
+      if (locked) {
+        lockBtn.textContent = '🔓 Unlock';
+        statusSpan.textContent = 'Locked';
+        if (state.selected) showResult();
+      } else {
+        lockBtn.textContent = '🔒 Lock';
+        if (!state.saved) statusSpan.textContent = 'Unlocked';
+        else showResult();
+      }
+      persist();
+    }
+
+    optionSpans.forEach(function (span) {
+      span.addEventListener('click', function () {
+        if (state.locked) return;
+        optionSpans.forEach(function (s) {
+          s.classList.remove('selected', 'correct', 'wrong');
+        });
+        span.classList.add('selected');
+        state.selected = span.getAttribute('data-opt');
+        state.saved = false;
+        statusSpan.textContent = '';
+        if (answerBlock) answerBlock.style.display = 'none';
+        persist();
+      });
+    });
+
+    saveBtn.addEventListener('click', function () {
+      if (state.locked) return;
+      if (!state.selected) {
+        statusSpan.textContent = 'Select an option';
+        return;
+      }
+      state.saved = true;
+      persist();
+      showResult();
+      statusSpan.textContent += ' — Saved';
+      updateScoreboard();
+    });
+
+    showBtn.addEventListener('click', function () {
+      if (answerBlock) {
+        if (answerBlock.style.display === 'none' || answerBlock.style.display === '') {
+          answerBlock.style.display = 'block';
+        } else {
+          answerBlock.style.display = 'none';
+        }
+      }
+    });
+
+    markBtn.addEventListener('click', function () {
+      state.marked = !state.marked;
+      markBtn.classList.toggle('active', state.marked);
+      persist();
+    });
+
+    lockBtn.addEventListener('click', function () {
+      applyLock(!state.locked);
+    });
   });
+
+  updateScoreboard();
+
+  function resetAllQuiz() {
+    if (!confirm('എല്ലാ ഉത്തരങ്ങളും റീസെറ്റ് ചെയ്യണോ? (Reset all saved quiz answers?)')) return;
+    try {
+      Object.keys(localStorage).forEach(function (key) {
+        if (key.indexOf(quizPrefix) === 0) localStorage.removeItem(key);
+      });
+    } catch (e) {}
+    location.reload();
+  }
+
+  var resetBtn = document.getElementById('resetQuiz');
+  if (resetBtn) resetBtn.addEventListener('click', resetAllQuiz);
+  var resetBtnBottom = document.getElementById('resetQuizBottom');
+  if (resetBtnBottom) resetBtnBottom.addEventListener('click', resetAllQuiz);
+});
 </script>
 
 </body>
