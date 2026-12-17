@@ -6,6 +6,19 @@
    ===================================================================== */
 window.MOCK_TESTS_SUBJECTS = [
   {
+    "id": "kpsc-degree-level-mock-test-01",
+    "key": "kpsc-degree-level-mock-test-01",
+    "title": "KPSC Degree-Level Mock Test 01 — 100 Questions",
+    "titleMl": "",
+    "updated": "2026-12-13 16:03:11",
+    "desc": "101 questions",
+    "file": "KPSC_Degree_Level_Mock_Test_01.html",
+    "qs": 101,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "Uncategorised"
+  },
+  {
     "id": "kerala-psc-comparison-tables-2026",
     "key": "kerala-psc-comparison-tables-2026",
     "title": "കേരള PSC — സമ്പൂർണ്ണ താരതമ്യ പട്ടികകൾ &amp; റിവിഷൻ ഗൈഡ് (2026)",
