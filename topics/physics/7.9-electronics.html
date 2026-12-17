@@ -151,12 +151,175 @@
     .chapter-header h1 { font-size: 25px; line-height: 1.4; margin-bottom: 8px; }
     .chapter-header .subtitle { font-size: 14px; opacity: 0.9; font-style: italic; }
 
+    /* === TOOLBAR WRAPPER & STICKY SHOW/HIDE === */
+    .toolbar-wrapper {
+      position: relative;
+      margin-bottom: 20px;
+      z-index: 200;
+    }
+
+    .toolbar-toggle-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .toolbar-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-family: inherit;
+      font-weight: 700;
+      border: 1px solid var(--primary);
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(106, 27, 154, 0.24);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+
+    .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(106, 27, 154, 0.34);
+    }
+
+    .toolbar-toggle-btn:focus-visible {
+      outline: 2px solid var(--star);
+      outline-offset: 2px;
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn {
+      background: var(--primary);
+      color: #11111b;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .toolbar-toggle-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .toolbar-wrapper.is-hidden {
+      position: sticky;
+      top: 10px;
+      z-index: 250;
+      margin-bottom: 12px;
+      pointer-events: none;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-bar {
+      margin-bottom: 0;
+    }
+
+    .toolbar-wrapper.is-hidden .toolbar-toggle-btn {
+      pointer-events: auto;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    .toolbar-wrapper.is-hidden .utility-bar {
+      display: none !important;
+    }
+
+    body.toolbar-is-hidden .quiz-dashboard {
+      top: 56px;
+    }
+
     .utility-bar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--light-bg); padding: 10px 16px;
-      border-radius: 10px; margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--light-bg);
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 0;
       border: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .toolbar-row-secondary {
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .filter-btn {
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-family: inherit;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg);
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #11111b;
+    }
+
+    .toolbar-progress {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+      flex: 0 1 220px;
+      margin-left: auto;
+    }
+
+    .toolbar-progress-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .toolbar-progress .progress-track {
+      flex: 1;
+      height: 8px;
+      min-width: 75px;
+    }
+
+    .score-stats .sc-net {
+      color: var(--secondary);
+      background: var(--bg);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+    [data-theme="dark"] .score-stats .sc-net {
+      color: #ce93d8;
     }
     .search-input {
       flex: 1; min-width: 200px; padding: 8px 12px;
@@ -350,7 +513,7 @@
     @media print {
       body { background: #fff; font-size: 10.5pt; padding: 0; color: #000; }
       .layout { display: block; }
-      .toc, .utility-bar, .quiz-dashboard, .section-done-check { display: none; }
+      .toc, .toolbar-wrapper, .toolbar-toggle-bar, .toolbar-toggle-btn, .utility-bar, .quiz-dashboard, .section-done-check, .no-results { display: none !important; }
       .main-container { box-shadow: none; border-radius: 0; padding: 0; }
       .chapter-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .last-minute {
@@ -374,6 +537,257 @@
       font-family: 'Courier New', monospace; font-weight: 600;
       border: 1px solid var(--border);
     }
+  
+    .viz-box svg {
+      width: 100%;
+      max-width: min(100%, 1120px);
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+    }
+    .viz-box.anatomy-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card {
+      background: #faf5fd;
+      border-color: var(--border);
+    }
+    [data-theme="dark"] .viz-box.anatomy-card .viz-caption {
+      color: #6a1b9a;
+    }
+    [data-theme="sepia"] .viz-box.anatomy-card {
+      background: #fffdf7;
+    }
+
+    /* === EDGE-TO-EDGE RESOLUTION-ADAPTIVE FULL-WIDTH FIT === */
+    html {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      font-size: clamp(14.5px, 0.35vw + 13.5px, 17.5px);
+      overflow-x: clip;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: clamp(220px, 18vw, 300px) minmax(0, 1fr);
+      gap: 0;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      min-height: 100vh;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      border-radius: 0;
+      border-right: 1px solid var(--border);
+      box-shadow: none;
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .main-container {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      min-height: 100vh;
+      border-radius: 0;
+      box-shadow: none;
+      padding: clamp(12px, 1.8vw, 28px);
+    }
+
+    .chapter-header {
+      width: 100%;
+      padding: clamp(16px, 2vw, 28px);
+      margin-bottom: clamp(14px, 1.6vw, 22px);
+      border-radius: 10px;
+    }
+
+    .chapter-header h1 {
+      font-size: clamp(20px, 1.6vw + 13px, 28px);
+    }
+
+    .chapter-header .subtitle {
+      font-size: clamp(12.5px, 0.35vw + 11.5px, 15px);
+    }
+
+    .section {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.3vw, 20px);
+    }
+
+    .section h2 {
+      padding: clamp(11px, 1.1vw, 15px) clamp(12px, 1.4vw, 20px);
+      font-size: clamp(16px, 0.65vw + 13.5px, 20px);
+    }
+
+    .section-body {
+      padding: clamp(12px, 1.4vw, 20px);
+    }
+
+    .toolbar-wrapper {
+      width: 100%;
+      margin-bottom: clamp(12px, 1.4vw, 20px);
+    }
+
+    .utility-bar {
+      width: 100%;
+      padding: clamp(10px, 1.1vw, 14px) clamp(10px, 1.3vw, 18px);
+    }
+
+    .viz-box {
+      width: 100%;
+      padding: clamp(10px, 1.2vw, 16px);
+    }
+
+    table {
+      width: 100%;
+      font-size: clamp(12.5px, 0.25vw + 11.8px, 15px);
+    }
+
+    @media (max-width: 900px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .toc {
+        position: sticky;
+        top: 0;
+        height: auto;
+        max-height: 56px;
+        width: 100%;
+        border-radius: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        padding: 8px 10px;
+      }
+
+      .main-container {
+        padding: 10px 8px;
+      }
+
+      .quiz-dashboard {
+        position: static;
+      }
+
+      body.toolbar-is-hidden .quiz-dashboard {
+        top: auto;
+      }
+
+      .toolbar-wrapper.is-hidden {
+        top: 58px;
+      }
+
+      .toolbar-progress {
+        margin-left: 0;
+        width: 100%;
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        font-size: clamp(14px, 3.6vw, 15.5px);
+      }
+
+      .main-container {
+        padding: 8px 6px;
+      }
+
+      .chapter-header {
+        border-radius: 8px;
+        padding: 14px 12px;
+        margin-bottom: 12px;
+      }
+
+      .section {
+        border-radius: 8px;
+        margin-bottom: 12px;
+      }
+
+      .section h2 {
+        padding: 11px 12px;
+        font-size: 16.5px;
+      }
+
+      .section-body {
+        padding: 10px 10px;
+      }
+
+      .important, .memory, .trap, .correction, .added-fact, .revision, .last-minute, .viz-box, .viz-box.anatomy-card {
+        padding: 10px 10px;
+      }
+
+      .question-item {
+        padding: 12px 10px;
+      }
+
+      .quiz-dashboard {
+        padding: 10px 12px;
+      }
+
+      .utility-bar {
+        padding: 9px 10px;
+      }
+
+      .search-input {
+        min-width: 100%;
+      }
+
+      .util-btn {
+        padding: 6px 9px;
+        font-size: 12px;
+      }
+
+      .toolbar-toggle-btn {
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+
+      .filter-btn {
+        padding: 4px 8px;
+        font-size: 11.5px;
+      }
+    }
+
+    @media (min-width: 1600px) {
+      .layout {
+        grid-template-columns: clamp(270px, 16vw, 340px) minmax(0, 1fr);
+      }
+
+      .main-container {
+        padding: clamp(24px, 2vw, 36px);
+      }
+
+      .viz-box svg {
+        max-width: min(100%, 1240px);
+      }
+    }
+
+    @media print {
+      body, .layout, .main-container {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -431,12 +845,36 @@
       <div class="subtitle">Electronics: Semiconductors, PN Junction, Rectifiers, Transistors, Digital Logic | Kerala PSC – Legal Metrology Module IX</div>
     </header>
 
-    <div class="utility-bar">
-      <input type="search" id="noteSearch" class="search-input" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: സെനർ, ട്രാൻസിസ്റ്റർ, NAND, ഡി മോർഗൻ)...">
-      <div class="utility-btns">
-        <button type="button" class="util-btn" id="toggleRecall" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
-        <button type="button" class="util-btn" id="toggleTheme">🌙 Dark Mode</button>
-        <button type="button" class="util-btn" id="resetQuiz">🔄 Reset Quiz</button>
+    <div class="toolbar-wrapper" id="toolbarWrapper">
+      <div class="toolbar-toggle-bar">
+        <button type="button" id="toolbarToggleBtn" class="toolbar-toggle-btn" aria-expanded="true" aria-controls="topToolbarPanel">🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)</button>
+      </div>
+      <div class="utility-bar" id="topToolbarPanel" role="region" aria-label="പഠന ടൂൾബാർ">
+        <div class="toolbar-row">
+          <input type="search" id="noteSearch" class="search-input" aria-label="കുറിപ്പുകളിൽ തിരയുക" placeholder="🔍 കുറിപ്പുകളിൽ തിരയുക (ഉദാ: സെനർ, ട്രാൻസിസ്റ്റർ, NAND, ഡി മോർഗൻ)...">
+          <div class="utility-btns">
+            <button type="button" class="util-btn" id="toggleRecall" aria-pressed="false" title="പ്രധാന വാക്കുകൾ മറയ്ക്കുക">🧠 Flashcard Mode</button>
+            <button type="button" class="util-btn" id="toggleQuizMode" aria-pressed="false" title="ക്വിസ് മാത്രം തുറക്കുക">📝 Quiz Mode</button>
+            <button type="button" class="util-btn" id="toggleTheme" title="തീം മാറ്റുക">🌙 Dark Mode</button>
+            <button type="button" class="util-btn" id="toolbarExpandAll" title="എല്ലാ വിഭാഗങ്ങളും തുറക്കുക">📂 എല്ലാം തുറക്കുക</button>
+            <button type="button" class="util-btn" id="toolbarCollapseAll" title="എല്ലാ വിഭാഗങ്ങളും അടയ്ക്കുക">📁 എല്ലാം അടയ്ക്കുക</button>
+            <button type="button" class="util-btn" id="printBtn" title="പ്രിന്റ് ചെയ്യുക">🖨️ Print</button>
+            <button type="button" class="util-btn" id="resetQuiz" title="ക്വിസ് റീസെറ്റ് ചെയ്യുക">🔄 Reset Quiz</button>
+          </div>
+        </div>
+        <div class="toolbar-row toolbar-row-secondary">
+          <div class="filter-group" role="group" aria-label="വിഷയ ഫിൽട്ടർ">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">📚 എല്ലാം</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">⭐ അതിപ്രധാനം</button>
+            <button type="button" class="filter-btn" data-filter="visual" aria-pressed="false">📊 പട്ടിക / ഡയഗ്രം</button>
+            <button type="button" class="filter-btn" data-filter="revision" aria-pressed="false">🧠 റിവിഷൻ &amp; ട്രിക്കുകൾ</button>
+            <button type="button" class="filter-btn" data-filter="quiz" aria-pressed="false">📝 ക്വിസ്</button>
+          </div>
+          <div class="toolbar-progress" aria-label="പഠന പുരോഗതി">
+            <span class="toolbar-progress-text">📊 <span id="toolbarProgressPercent">0%</span></span>
+            <div class="progress-track"><div class="progress-fill" id="toolbarProgressFill"></div></div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="no-results" id="noResults" role="status">🔍 ഒന്നും കണ്ടെത്തിയില്ല. മറ്റൊരു വാക്ക് ശ്രമിക്കുക.</p>
@@ -605,6 +1043,61 @@
             <li><strong>ഒറ്റ വാചകം:</strong> "5 കൂടുതൽ ഇലക്ട്രോൺ (N); 3 കുറവ് → ഹോൾ (P)".</li>
           </ul>
         </div>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="N-ടൈപ്പ് vs P-ടൈപ്പ് ഡോപ്പിംഗ് കാർഡും Si–Ge 11-7 / 7-3 മൂല്യങ്ങളും">
+            <defs>
+              <linearGradient id="dpBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faf5fd"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#dpBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#6a1b9a">N-ടൈപ്പ് vs P-ടൈപ്പ് ഡോപ്പിംഗ് &amp; Si–Ge ("11–7, 7–3") PSC കാർഡ്</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Left: N-Type -->
+              <rect x="0" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#1565c0" stroke-width="1.5"/>
+              <rect x="0" y="0" width="234" height="30" rx="12" fill="#e3f2fd"/>
+              <text x="117" y="20" text-anchor="middle" font-size="11.4" font-weight="700" fill="#0d47a1">1. N-ടൈപ്പ് (ഡോണർ)</text>
+              <text x="117" y="51" text-anchor="middle" font-size="10.2" font-weight="700" fill="#0d47a1">പെന്റാവാലന്റ് (ഗ്രൂപ്പ് 15)</text>
+              <text x="117" y="70" text-anchor="middle" font-size="10.4" font-weight="700" fill="#bf360c">P • As • Sb • Bi</text>
+              <line x1="14" y1="81" x2="220" y2="81" stroke="#bbdefb" stroke-dasharray="4 3"/>
+              <text x="117" y="101" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5e20">ഭൂരിപക്ഷം: ഇലക്ട്രോണുകൾ</text>
+              <text x="117" y="120" text-anchor="middle" font-size="9" fill="#4a5f72">ഫെർമി ലെവൽ: കണ്ടക്ഷന് അടുത്ത്</text>
+              <rect x="14" y="132" width="206" height="24" rx="6" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="117" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#1b5e20">ആകെ ചാർജ്: നിർവീര്യം (0)!</text>
+
+              <!-- Middle: P-Type -->
+              <rect x="246" y="0" width="234" height="168" rx="12" fill="#ffffff" stroke="#ad1457" stroke-width="1.5"/>
+              <rect x="246" y="0" width="234" height="30" rx="12" fill="#fce4ec"/>
+              <text x="363" y="20" text-anchor="middle" font-size="11.4" font-weight="700" fill="#ad1457">2. P-ടൈപ്പ് (അക്സെപ്റ്റർ)</text>
+              <text x="363" y="51" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ad1457">ട്രൈവാലന്റ് (ഗ്രൂപ്പ് 13)</text>
+              <text x="363" y="70" text-anchor="middle" font-size="10.4" font-weight="700" fill="#6a1b9a">B • Al • Ga • In ("ബാഗ് ഇൻ")</text>
+              <line x1="260" y1="81" x2="466" y2="81" stroke="#f8bbd0" stroke-dasharray="4 3"/>
+              <text x="363" y="101" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5e20">ഭൂരിപക്ഷം: ഹോളുകൾ (+)</text>
+              <text x="363" y="120" text-anchor="middle" font-size="9" fill="#4a5f72">ഫെർമി ലെവൽ: വാലൻസിന് അടുത്ത്</text>
+              <rect x="260" y="132" width="206" height="24" rx="6" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="363" y="148" text-anchor="middle" font-size="9" font-weight="700" fill="#1b5e20">മാസ് ആക്ഷൻ: nₑ · nₕ = nᵢ²</text>
+
+              <!-- Right: Si vs Ge Quick Numbers -->
+              <rect x="492" y="0" width="232" height="168" rx="12" fill="#ffffff" stroke="#00695c" stroke-width="1.5"/>
+              <rect x="492" y="0" width="232" height="30" rx="12" fill="#e0f2f1"/>
+              <text x="608" y="20" text-anchor="middle" font-size="11.4" font-weight="700" fill="#00695c">3. Si vs Ge ("11–7, 7–3")</text>
+              <rect x="504" y="40" width="208" height="40" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="608" y="57" text-anchor="middle" font-size="10.2" font-weight="700" fill="#bf360c">സിലിക്കൺ (Si)</text>
+              <text x="608" y="73" text-anchor="middle" font-size="9.4" font-weight="700" fill="#14202b">ഗ്യാപ്പ്: 1.1 eV  |  ബാരിയർ: 0.7 V</text>
+
+              <rect x="504" y="88" width="208" height="40" rx="7" fill="#f3e5f5" stroke="#ce93d8"/>
+              <text x="608" y="105" text-anchor="middle" font-size="10.2" font-weight="700" fill="#6a1b9a">ജെർമേനിയം (Ge)</text>
+              <text x="608" y="121" text-anchor="middle" font-size="9.4" font-weight="700" fill="#14202b">ഗ്യാപ്പ്: 0.7 eV  |  ബാരിയർ: 0.3 V</text>
+
+              <text x="608" y="146" text-anchor="middle" font-size="9" font-weight="700" fill="#b71c1c">താപനില ↑ → പ്രതിരോധം ↓</text>
+              <text x="608" y="160" text-anchor="middle" font-size="8.4" fill="#4a5f72">0 K ൽ പൂർണ്ണ ഇൻസുലേറ്റർ!</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 5.1 – N-ടൈപ്പ്, P-ടൈപ്പ് ഡോപ്പിംഗ് താരതമ്യവും Si–Ge പ്രധാന PSC മൂല്യങ്ങളും.</div>
+        </div>
       </div>
     </section>
 
@@ -672,7 +1165,7 @@
               <tr><td><strong>പരമാവധി കാര്യക്ഷമത</strong></td><td><strong>40.6%</strong></td><td><strong>81.2%</strong></td></tr>
               <tr><td><strong>റിപ്പിൾ ഫാക്ടർ</strong></td><td><strong>1.21</strong></td><td><strong>0.482</strong></td></tr>
               <tr><td><strong>ഔട്ട്പുട്ട് ആവൃത്തി</strong></td><td>ഇൻപുട്ടിന് തുല്യം (f = 50 Hz)</td><td>ഇൻപുട്ടിന്റെ ഇരട്ടി (2f = 100 Hz)</td></tr>
-              <tr><td><strong>ശരാശരി DC മൂല്യം</strong></td><td>I<sub>m</sub>/π</td><td>2I_m/π</td></tr>
+              <tr><td><strong>ശരാശരി DC മൂല്യം</strong></td><td>I<sub>m</sub>/π</td><td>2I<sub>m</sub>/π</td></tr>
               <tr><td><strong>ഉപയോഗം</strong></td><td>ലളിതമായ, ചെറിയ ആവശ്യങ്ങൾ</td><td>മൊബൈൽ ചാർജർ, പവർ സപ്ലൈ</td></tr>
             </tbody>
           </table>
@@ -703,6 +1196,54 @@
           <li><span class="stars">⭐⭐⭐</span> <strong>ടണൽ ഡയോഡ് (Tunnel / Esaki Diode):</strong> <strong>വളരെ ഉയർന്ന തോതിൽ ഡോപ്പ് ചെയ്തത്</strong>; ക്വാണ്ടം ടണലിംഗ് തത്വം; <strong>നെഗറ്റീവ് റെസിസ്റ്റൻസ്</strong> മേഖല; അതിവേഗ മൈക്രോവേവ്/ഓസിലേറ്റർ ഉപയോഗം. (ലിയോ എസാക്കി.)</li>
         </ul>
         <p class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"LED = Forward (പ്രകാശം പുറത്തേക്ക് 'L'ive ആയി)"</strong>. <strong>"സെനർ, ഫോട്ടോ, വരാക്ടർ = റിവേഴ്സ്"</strong>. <strong>"സോളാർ സെൽ = ബയാസ് വേണ്ട"</strong>.</p>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="6 പ്രത്യേക ഡയോഡുകളും ബയാസിംഗും ഉപയോഗങ്ങളും – PSC മാസ്റ്റർ കാർഡ്">
+            <defs>
+              <linearGradient id="sdBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faf5fd"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="242" rx="14" fill="url(#sdBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#6a1b9a">6 പ്രത്യേക ഡയോഡുകൾ – ബയാസിംഗ് &amp; ഉപയോഗങ്ങൾ (PSC ക്വിക്ക്-മാച്ച്)</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Row 1 -->
+              <rect x="0" y="0" width="234" height="86" rx="10" fill="#fce4ec" stroke="#c62828" stroke-width="1.5"/>
+              <text x="117" y="21" text-anchor="middle" font-size="11.2" font-weight="700" fill="#b71c1c">1. സെനർ ഡയോഡ് (Zener)</text>
+              <text x="117" y="43" text-anchor="middle" font-size="9.8" font-weight="700" fill="#6a1b9a">റിവേഴ്സ് ബയാസ് (ബ്രേക്ക്‌ഡൗൺ)</text>
+              <text x="117" y="65" text-anchor="middle" font-size="9.6" font-weight="700" fill="#14202b">⚡ വോൾട്ടേജ് റെഗുലേറ്റർ</text>
+
+              <rect x="246" y="0" width="234" height="86" rx="10" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+              <text x="363" y="21" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1b5e20">2. LED (Light Emitting)</text>
+              <text x="363" y="43" text-anchor="middle" font-size="9.8" font-weight="700" fill="#1b5e20">ഫോർവേഡ് ബയാസ് (GaAs, GaP)</text>
+              <text x="363" y="65" text-anchor="middle" font-size="9.2" fill="#14202b">💡 പ്രകാശം • ബ്ലൂ LED നൊബേൽ 2014</text>
+
+              <rect x="492" y="0" width="232" height="86" rx="10" fill="#ffffff" stroke="#0d47a1" stroke-width="1.4"/>
+              <text x="608" y="21" text-anchor="middle" font-size="11.2" font-weight="700" fill="#0d47a1">3. ഫോട്ടോ ഡയോഡ്</text>
+              <text x="608" y="43" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b71c1c">റിവേഴ്സ് ബയാസ്</text>
+              <text x="608" y="65" text-anchor="middle" font-size="9.2" fill="#14202b">📷 ഒപ്റ്റിക്കൽ ഡിറ്റക്ടർ (Light → I)</text>
+
+              <!-- Row 2 -->
+              <rect x="0" y="98" width="234" height="86" rx="10" fill="#fff8e1" stroke="#f9a825" stroke-width="1.5"/>
+              <text x="117" y="119" text-anchor="middle" font-size="11.2" font-weight="700" fill="#8d4e00">4. സോളാർ സെൽ (PV Cell)</text>
+              <text x="117" y="141" text-anchor="middle" font-size="9.8" font-weight="700" fill="#00695c">ബാഹ്യ ബയാസ് വേണ്ട!</text>
+              <text x="117" y="163" text-anchor="middle" font-size="9.2" fill="#14202b">☀️ പ്രകാശം → വൈദ്യുതി (സിലിക്കൺ)</text>
+
+              <rect x="246" y="98" width="234" height="86" rx="10" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.4"/>
+              <text x="363" y="119" text-anchor="middle" font-size="11.2" font-weight="700" fill="#6a1b9a">5. വരാക്ടർ (Varicap)</text>
+              <text x="363" y="141" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b71c1c">റിവേഴ്സ് ബയാസ്</text>
+              <text x="363" y="163" text-anchor="middle" font-size="9.2" fill="#14202b">📻 വോൾട്ടേജ് കപ്പാസിറ്റർ (ട്യൂണിംഗ്)</text>
+
+              <rect x="492" y="98" width="232" height="86" rx="10" fill="#ffffff" stroke="#00695c" stroke-width="1.4"/>
+              <text x="608" y="119" text-anchor="middle" font-size="11.2" font-weight="700" fill="#00695c">6. ടണൽ (Esaki) ഡയോഡ്</text>
+              <text x="608" y="141" text-anchor="middle" font-size="9.8" font-weight="700" fill="#bf360c">വളരെ ഉയർന്ന ഡോപ്പിംഗ്</text>
+              <text x="608" y="163" text-anchor="middle" font-size="9.2" fill="#14202b">📡 നെഗറ്റീവ് റെസിസ്റ്റൻസ് • മൈക്രോവേവ്</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 9.1 – 6 പ്രത്യേക ഡയോഡുകളുടെ ബയാസിംഗ് രീതിയും പ്രധാന പ്രയോഗങ്ങളും.</div>
+        </div>
       </div>
     </section>
 
@@ -916,6 +1457,52 @@
           <li><span class="stars">⭐⭐⭐</span> <strong>ഡി മോർഗൻ</strong> = അഗസ്റ്റസ് ഡി മോർഗൻ (ബ്രിട്ടീഷ് ഗണിതശാസ്ത്രജ്ഞൻ).</li>
         </ul>
         <p class="trick">🧠 <span class="trick-label">Trick:</span> <strong>"വര (bar) പൊട്ടിക്കുക, ചിഹ്നം (+ ↔ ·) മാറ്റുക"</strong> ("Break the bar, change the sign").</p>
+
+        <div class="viz-box anatomy-card">
+          <svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ഡി മോർഗൻസ് തിയറം, യൂണിവേഴ്സൽ ഗേറ്റ് നിർമ്മാണം, ഹാഫ്–ഫുൾ ആഡർ PSC കാർഡ്">
+            <defs>
+              <linearGradient id="dlBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#faf5fd"/>
+                <stop offset="100%" stop-color="#f3e5f5"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="752" height="227" rx="14" fill="url(#dlBg)" stroke="#ce93d8" stroke-width="1.5"/>
+            <text x="380" y="28" text-anchor="middle" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif" font-size="16" font-weight="700" fill="#6a1b9a">ഡിജിറ്റൽ ഇലക്ട്രോണിക്സ് – ഡി മോർഗൻ · യൂണിവേഴ്സൽ ഗേറ്റ് · ആഡറുകൾ (PSC ഹിറ്റ്)</text>
+
+            <g transform="translate(18, 44)" font-family="'Noto Sans Malayalam', 'Manjari', sans-serif">
+              <!-- Left: De Morgan & Boolean Laws -->
+              <rect x="0" y="0" width="354" height="168" rx="12" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.5"/>
+              <rect x="0" y="0" width="354" height="30" rx="12" fill="#f3e5f5"/>
+              <text x="177" y="20" text-anchor="middle" font-size="11.6" font-weight="700" fill="#6a1b9a">1. ഡി മോർഗൻ ("വര പൊട്ടിക്കുക, ചിഹ്നം മാറ്റുക")</text>
+
+              <rect x="12" y="40" width="330" height="36" rx="7" fill="#fff8e1" stroke="#f9a825"/>
+              <text x="177" y="62" text-anchor="middle" font-size="11.4" font-weight="700" fill="#bf360c">1st: (A + B)' = A' · B'   |   2nd: (A · B)' = A' + B'</text>
+
+              <rect x="12" y="82" width="330" height="34" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="177" y="103" text-anchor="middle" font-size="10.2" font-weight="700" fill="#1b5e20">ബൂളിയൻ: A+1=1 • A·0=0 • A+Ā=1 • A·Ā=0</text>
+
+              <rect x="12" y="122" width="330" height="36" rx="7" fill="#e3f2fd" stroke="#64b5f6"/>
+              <text x="177" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#0d47a1">യൂണിവേഴ്സൽ (NAND, NOR): NOT=1 • AND/OR=2,3</text>
+              <text x="177" y="152" text-anchor="middle" font-size="8.6" fill="#4a5f72">XOR: വ്യത്യസ്തം→1 | XNOR: സമം→1 | ബൂൾ (1854)</text>
+
+              <!-- Right: Half Adder vs Full Adder -->
+              <rect x="370" y="0" width="354" height="168" rx="12" fill="#ffffff" stroke="#00695c" stroke-width="1.5"/>
+              <rect x="370" y="0" width="354" height="30" rx="12" fill="#e0f2f1"/>
+              <text x="547" y="20" text-anchor="middle" font-size="11.6" font-weight="700" fill="#00695c">2. ഹാഫ് ആഡർ vs ഫുൾ ആഡർ ("ഹാഫ് 5, ഫുൾ 9")</text>
+
+              <rect x="382" y="40" width="330" height="54" rx="7" fill="#e8f5e9" stroke="#81c784"/>
+              <text x="547" y="58" text-anchor="middle" font-size="10.4" font-weight="700" fill="#00695c">ഹാഫ് ആഡർ (2 ബിറ്റ്): 1 XOR + 1 AND</text>
+              <text x="547" y="75" text-anchor="middle" font-size="9.8" font-weight="700" fill="#14202b">S = A ⊕ B   •   C = A · B   •   5 NAND</text>
+              <text x="547" y="89" text-anchor="middle" font-size="8.4" fill="#4a5f72">(സബ്ട്രാക്റ്ററിൽ Borrow = A'B)</text>
+
+              <rect x="382" y="102" width="330" height="56" rx="7" fill="#fce4ec" stroke="#c62828"/>
+              <text x="547" y="120" text-anchor="middle" font-size="10.4" font-weight="700" fill="#b71c1c">ഫുൾ ആഡർ (3 ബിറ്റ്): 2 ഹാഫ് + 1 OR</text>
+              <text x="547" y="137" text-anchor="middle" font-size="9.4" font-weight="700" fill="#14202b">S = A ⊕ B ⊕ Cᵢₙ  |  Cₒᵤₜ = AB + BCᵢₙ + ACᵢₙ</text>
+              <text x="547" y="152" text-anchor="middle" font-size="9" font-weight="700" fill="#6a1b9a">NAND മാത്രം: 9 ഗേറ്റുകൾ!</text>
+            </g>
+          </svg>
+          <div class="viz-caption">ചിത്രം 16.1 – ഡി മോർഗൻസ് തിയറം, യൂണിവേഴ്സൽ ഗേറ്റുകൾ, ഹാഫ്–ഫുൾ ആഡറുകൾ – PSC ക്വിക്ക്-റഫറൻസ് കാർഡ്.</div>
+        </div>
       </div>
     </section>
 
@@ -1489,6 +2076,7 @@
             <span class="sc-total">📝 ആകെ: <span id="scTotal">0</span></span>
             <span class="sc-correct">✅ ശരി: <span id="scCorrect">0</span></span>
             <span class="sc-wrong">❌ തെറ്റ്: <span id="scWrong">0</span></span>
+            <span class="sc-net" title="കേരള PSC നെഗറ്റീവ് മാർക്കിങ് (-1/3)">🎯 PSC മാർക്ക് (-⅓): <span id="scNet">0.00</span></span>
           </div>
           <button type="button" class="util-btn" id="resetQuizBottom">🔄 റീസെറ്റ്</button>
         </div>
@@ -1747,7 +2335,7 @@
       </h2>
       <div class="section-body">
         <div style="overflow-x: auto;">
-          <table style="max-width: 680px; margin: 0 auto; text-align: center;">
+          <table style="text-align: center;">
             <thead><tr><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th><th>Q.No</th><th>Answer</th></tr></thead>
             <tbody>
               <tr><td>1</td><td>(B)</td><td>5</td><td>(B)</td><td>9</td><td>(B)</td><td>13</td><td>(A)</td></tr>
@@ -1855,18 +2443,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
   sections.forEach(function (sec) {
     var h2 = sec.querySelector('h2');
-    if (h2 && !h2.querySelector('.toggle-icon')) {
-      var icon = document.createElement('span');
-      icon.className = 'toggle-icon';
-      icon.textContent = '▾';
-      h2.appendChild(icon);
+    if (h2) {
+      if (!h2.querySelector('.toggle-icon')) {
+        var icon = document.createElement('span');
+        icon.className = 'toggle-icon';
+        icon.textContent = '▾';
+        h2.appendChild(icon);
+      }
+      h2.setAttribute('aria-expanded', sec.classList.contains('collapsed') ? 'false' : 'true');
     }
   });
 
   function toggleSection(sec) {
     var isCollapsed = sec.classList.toggle('collapsed');
     var h2 = sec.querySelector('h2');
-    if (h2) h2.setAttribute('aria-expanded', !isCollapsed);
+    if (h2) h2.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
     if (!isCollapsed) {
       sec.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -1876,6 +2467,22 @@ document.addEventListener('DOMContentLoaded', function () {
     sec.classList.remove('collapsed');
     var h2 = sec.querySelector('h2');
     if (h2) h2.setAttribute('aria-expanded', 'true');
+  }
+
+  function expandAllSections() {
+    sections.forEach(function (s) {
+      s.classList.remove('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'true');
+    });
+  }
+
+  function collapseAllSections() {
+    sections.forEach(function (s) {
+      s.classList.add('collapsed');
+      var h2 = s.querySelector('h2');
+      if (h2) h2.setAttribute('aria-expanded', 'false');
+    });
   }
 
   sections.forEach(function (sec) {
@@ -1898,38 +2505,73 @@ document.addEventListener('DOMContentLoaded', function () {
 
   var expandAllBtn = document.getElementById('expandAll');
   var collapseAllBtn = document.getElementById('collapseAll');
+  var toolbarExpandAllBtn = document.getElementById('toolbarExpandAll');
+  var toolbarCollapseAllBtn = document.getElementById('toolbarCollapseAll');
 
-  if (expandAllBtn) {
-    expandAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.remove('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'true');
-      });
+  if (expandAllBtn) expandAllBtn.addEventListener('click', expandAllSections);
+  if (collapseAllBtn) collapseAllBtn.addEventListener('click', collapseAllSections);
+  if (toolbarExpandAllBtn) toolbarExpandAllBtn.addEventListener('click', expandAllSections);
+  if (toolbarCollapseAllBtn) toolbarCollapseAllBtn.addEventListener('click', collapseAllSections);
+
+  // === TOOLBAR SHOW / HIDE WITH STICKY BUTTON & LOCALSTORAGE ===
+  var toolbarWrapper = document.getElementById('toolbarWrapper');
+  var toolbarToggleBtn = document.getElementById('toolbarToggleBtn');
+  var toolbarStorageKey = 'keralaToolbarHiddenElec79';
+
+  function applyToolbarState(isHidden) {
+    if (!toolbarWrapper || !toolbarToggleBtn) return;
+    toolbarWrapper.classList.toggle('is-hidden', isHidden);
+    document.body.classList.toggle('toolbar-is-hidden', isHidden);
+    toolbarToggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+    toolbarToggleBtn.textContent = isHidden
+      ? '🔽 ടൂൾബാർ കാണിക്കുക (Show)'
+      : '🔼 ടൂൾബാർ മറയ്ക്കുക (Hide)';
+  }
+
+  var initialToolbarHidden = false;
+  try {
+    initialToolbarHidden = localStorage.getItem(toolbarStorageKey) === '1';
+  } catch (e) {}
+  applyToolbarState(initialToolbarHidden);
+
+  if (toolbarToggleBtn) {
+    toolbarToggleBtn.addEventListener('click', function () {
+      var willHide = !toolbarWrapper.classList.contains('is-hidden');
+      applyToolbarState(willHide);
+      try {
+        localStorage.setItem(toolbarStorageKey, willHide ? '1' : '0');
+      } catch (e) {}
     });
   }
 
-  if (collapseAllBtn) {
-    collapseAllBtn.addEventListener('click', function () {
-      sections.forEach(function (s) {
-        s.classList.add('collapsed');
-        var h2 = s.querySelector('h2');
-        if (h2) h2.setAttribute('aria-expanded', 'false');
-      });
+  // === PRINT BUTTON ===
+  var printBtn = document.getElementById('printBtn');
+  if (printBtn) {
+    printBtn.addEventListener('click', function () {
+      window.print();
     });
   }
 
-  // THEME TOGGLE
+  // === THEME TOGGLE ===
   var themeBtn = document.getElementById('toggleTheme');
   var themes = ['light', 'dark', 'sepia'];
   var currentThemeIdx = 0;
 
+  function updateThemeLabel(themeName) {
+    if (!themeBtn) return;
+    themeBtn.textContent = themeName === 'dark'
+      ? '📜 Sepia'
+      : themeName === 'sepia'
+        ? '☀️ Light'
+        : '🌙 Dark Mode';
+  }
+
   try {
-    var savedTheme = localStorage.getItem('keralaTheme175elec');
+    var savedTheme = localStorage.getItem('keralaThemeElec79');
     if (savedTheme && themes.indexOf(savedTheme) !== -1) {
       currentThemeIdx = themes.indexOf(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
-      if (themeBtn) themeBtn.textContent = savedTheme === 'dark' ? '📜 Sepia' : savedTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
+      updateThemeLabel(savedTheme);
     }
   } catch (e) {}
 
@@ -1938,17 +2580,18 @@ document.addEventListener('DOMContentLoaded', function () {
       currentThemeIdx = (currentThemeIdx + 1) % themes.length;
       var nextTheme = themes[currentThemeIdx];
       document.documentElement.setAttribute('data-theme', nextTheme);
-      themeBtn.textContent = nextTheme === 'dark' ? '📜 Sepia' : nextTheme === 'sepia' ? '☀️ Light' : '🌙 Dark';
-      try { localStorage.setItem('keralaTheme175elec', nextTheme); } catch (e) {}
+      updateThemeLabel(nextTheme);
+      try { localStorage.setItem('keralaThemeElec79', nextTheme); } catch (e) {}
     });
   }
 
-  // ACTIVE RECALL
+  // === ACTIVE RECALL (FLASHCARD MODE) ===
   var recallBtn = document.getElementById('toggleRecall');
   if (recallBtn) {
     recallBtn.addEventListener('click', function () {
       var active = document.body.classList.toggle('recall-mode');
       recallBtn.classList.toggle('active', active);
+      recallBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
       document.querySelectorAll('strong.revealed').forEach(function (el) {
         el.classList.remove('revealed');
       });
@@ -1961,36 +2604,99 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // LIVE SEARCH
+  // === FILTER BUTTONS + LIVE SEARCH + QUIZ MODE ===
   var searchInput = document.getElementById('noteSearch');
-  if (searchInput) {
-    searchInput.addEventListener('input', function () {
-      var query = this.value.trim().toLowerCase();
-      sections.forEach(function (sec) {
-        if (!query) {
-          sec.style.display = '';
-          return;
+  var filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  var quizModeBtn = document.getElementById('toggleQuizMode');
+  var activeFilter = 'all';
+  var quizModeActive = false;
+
+  var revisionIds = ['sec0', 'sec21', 'sec23', 'sec27', 'sec28', 'sec29'];
+  var quizIds = ['sec25', 'sec26'];
+  var highIds = ['sec0', 'sec3', 'sec4', 'sec5', 'sec6', 'sec7', 'sec8', 'sec9', 'sec10', 'sec12', 'sec14', 'sec16', 'sec17', 'sec19', 'sec21'];
+
+  function matchesFilter(sec, filter) {
+    var id = sec.getAttribute('id') || '';
+    if (filter === 'all') return true;
+    if (filter === 'high') return highIds.indexOf(id) !== -1 || sec.textContent.indexOf('⭐⭐⭐⭐⭐') !== -1;
+    if (filter === 'visual') return !!(sec.querySelector('table') || sec.querySelector('svg'));
+    if (filter === 'revision') return revisionIds.indexOf(id) !== -1;
+    if (filter === 'quiz') return quizIds.indexOf(id) !== -1;
+    return true;
+  }
+
+  function applyFiltersAndSearch() {
+    var query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var effectiveFilter = quizModeActive ? 'quiz' : activeFilter;
+    var visibleCount = 0;
+
+    sections.forEach(function (sec) {
+      var filterOk = matchesFilter(sec, effectiveFilter);
+      var queryOk = !query || sec.textContent.toLowerCase().indexOf(query) !== -1;
+      if (filterOk && queryOk) {
+        sec.style.display = '';
+        if (query || effectiveFilter !== 'all') {
+          openOnly(sec);
         }
-        var text = sec.textContent.toLowerCase();
-        if (text.indexOf(query) !== -1) {
-          sec.classList.remove('collapsed');
-          sec.style.display = '';
-        } else {
-          sec.style.display = 'none';
-        }
-      });
-      if (!query) {
-        sections.forEach(function (sec) { sec.style.display = ''; });
+        visibleCount++;
+      } else {
+        sec.style.display = 'none';
       }
-      var nr = document.getElementById('noResults');
-      if (nr) nr.style.display = (query && sections.every(function (s) { return s.style.display === 'none'; })) ? 'block' : 'none';
+    });
+
+    var nr = document.getElementById('noResults');
+    if (nr) nr.style.display = (visibleCount === 0) ? 'block' : 'none';
+  }
+
+  function setActiveFilter(filterName) {
+    activeFilter = filterName;
+    filterBtns.forEach(function (btn) {
+      var isMatch = btn.getAttribute('data-filter') === filterName;
+      btn.classList.toggle('active', isMatch);
+      btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
     });
   }
 
-  // PROGRESS
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var chosen = btn.getAttribute('data-filter') || 'all';
+      quizModeActive = (chosen === 'quiz');
+      if (quizModeBtn) {
+        quizModeBtn.classList.toggle('active', quizModeActive);
+        quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      }
+      setActiveFilter(chosen);
+      applyFiltersAndSearch();
+    });
+  });
+
+  if (quizModeBtn) {
+    quizModeBtn.addEventListener('click', function () {
+      quizModeActive = !quizModeActive;
+      quizModeBtn.classList.toggle('active', quizModeActive);
+      quizModeBtn.setAttribute('aria-pressed', quizModeActive ? 'true' : 'false');
+      setActiveFilter(quizModeActive ? 'quiz' : 'all');
+      applyFiltersAndSearch();
+      if (quizModeActive) {
+        var quizSec = document.getElementById('sec25');
+        if (quizSec) {
+          openOnly(quizSec);
+          quizSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', applyFiltersAndSearch);
+  }
+
+  // === PROGRESS (SIDEBAR + TOOLBAR SYNC) ===
   var doneChecks = Array.from(document.querySelectorAll('.section-done-check'));
   var progressFill = document.getElementById('progressFill');
   var progressPercent = document.getElementById('progressPercent');
+  var toolbarProgressFill = document.getElementById('toolbarProgressFill');
+  var toolbarProgressPercent = document.getElementById('toolbarProgressPercent');
 
   function updateProgress() {
     var total = doneChecks.length;
@@ -1998,12 +2704,14 @@ document.addEventListener('DOMContentLoaded', function () {
     var pct = total > 0 ? Math.round((checked / total) * 100) : 0;
     if (progressFill) progressFill.style.width = pct + '%';
     if (progressPercent) progressPercent.textContent = pct + '%';
+    if (toolbarProgressFill) toolbarProgressFill.style.width = pct + '%';
+    if (toolbarProgressPercent) toolbarProgressPercent.textContent = pct + '%';
   }
 
   doneChecks.forEach(function (chk) {
     var secId = chk.getAttribute('data-sec');
     try {
-      if (localStorage.getItem('keralaSecDone175elec_' + secId) === '1') {
+      if (localStorage.getItem('keralaSecDoneElec79_' + secId) === '1') {
         chk.checked = true;
       }
     } catch (e) {}
@@ -2011,15 +2719,15 @@ document.addEventListener('DOMContentLoaded', function () {
     chk.addEventListener('click', function (e) { e.stopPropagation(); });
     chk.addEventListener('change', function () {
       try {
-        if (chk.checked) localStorage.setItem('keralaSecDone175elec_' + secId, '1');
-        else localStorage.removeItem('keralaSecDone175elec_' + secId);
+        if (chk.checked) localStorage.setItem('keralaSecDoneElec79_' + secId, '1');
+        else localStorage.removeItem('keralaSecDoneElec79_' + secId);
       } catch (e) {}
       updateProgress();
     });
   });
   updateProgress();
 
-  // TOC
+  // === TOC ===
   tocLinks.forEach(function (link) {
     link.addEventListener('click', function (e) {
       e.preventDefault();
@@ -2028,11 +2736,22 @@ document.addEventListener('DOMContentLoaded', function () {
       var target = document.querySelector(targetId);
       if (!target) return;
 
+      if (target.style.display === 'none') {
+        quizModeActive = false;
+        if (quizModeBtn) {
+          quizModeBtn.classList.remove('active');
+          quizModeBtn.setAttribute('aria-pressed', 'false');
+        }
+        if (searchInput) searchInput.value = '';
+        setActiveFilter('all');
+        applyFiltersAndSearch();
+      }
+
       openOnly(target);
       tocLinks.forEach(function (l) { l.classList.remove('active'); });
       link.classList.add('active');
 
-      var headerOffset = 20;
+      var headerOffset = window.innerWidth <= 900 ? 72 : 20;
       var targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
       window.scrollTo({ top: targetPosition, behavior: 'smooth' });
     });
@@ -2057,9 +2776,9 @@ document.addEventListener('DOMContentLoaded', function () {
     sections.forEach(function (sec) { observer.observe(sec); });
   }
 
-  // MCQ
+  // === MCQ WITH SAVE / SHOW / MARK / LOCK & PSC NEGATIVE MARKING (-1/3) ===
   var questionItems = Array.from(document.querySelectorAll('.question-item'));
-  var quizPrefix = 'keralaElectronics175Q_';
+  var quizPrefix = 'keralaElec79Q_';
 
   function updateScoreboard() {
     var total = questionItems.length;
@@ -2079,12 +2798,15 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       } catch (e) {}
     });
+    var netScore = correct - (wrong / 3);
     var scTotal = document.getElementById('scTotal');
     var scCorrect = document.getElementById('scCorrect');
     var scWrong = document.getElementById('scWrong');
+    var scNet = document.getElementById('scNet');
     if (scTotal) scTotal.textContent = total;
     if (scCorrect) scCorrect.textContent = correct;
     if (scWrong) scWrong.textContent = wrong;
+    if (scNet) scNet.textContent = netScore.toFixed(2);
   }
 
   questionItems.forEach(function (item) {
@@ -2119,7 +2841,7 @@ document.addEventListener('DOMContentLoaded', function () {
           state.saved = !!parsed.saved;
           state.marked = !!parsed.marked;
           state.locked = !!parsed.locked;
-          state.correctLetter = parsed.correctLetter || correctLetter;
+          state.correctLetter = correctLetter || parsed.correctLetter;
         }
       }
     } catch (e) {}
@@ -2196,7 +2918,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (opt === correctLetter) span.classList.add('correct');
         if (opt === state.selected && opt !== correctLetter) span.classList.add('wrong');
       });
-      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct' : '❌ Wrong';
+      statusSpan.textContent = (state.selected === correctLetter) ? '✅ Correct (+1)' : '❌ Wrong (-0.33)';
       if (answerBlock) answerBlock.style.display = 'block';
     }
 
