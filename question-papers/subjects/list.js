@@ -6,6 +6,32 @@
    ===================================================================== */
 window.MOCK_TESTS_SUBJECTS = [
   {
+    "id": "kpsc-100-mock-test-2026",
+    "key": "kpsc-100-mock-test-2026",
+    "title": "KPSC Mock Test – 100 Q (2026 Syllabus)",
+    "titleMl": "",
+    "updated": "2026-12-17 15:05:05",
+    "desc": "102 questions",
+    "file": "kpsc_100_mock_test_2026.html",
+    "qs": 102,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "Uncategorised"
+  },
+  {
+    "id": "kpsc-100-mock-test-2026-set2",
+    "key": "kpsc-100-mock-test-2026-set2",
+    "title": "Kerala PSC Main Examination Mock Test — Set 2 (100 Marks)",
+    "titleMl": "",
+    "updated": "2026-12-17 15:05:05",
+    "desc": "101 questions",
+    "file": "kpsc_100_mock_test_2026_set2.html",
+    "qs": 101,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "Uncategorised"
+  },
+  {
     "id": "kpsc-degree-level-mock-test-01",
     "key": "kpsc-degree-level-mock-test-01",
     "title": "KPSC Degree-Level Mock Test 01 — 100 Questions",

@@ -7,17 +7,30 @@
    ===================================================================== */
 window.KPSC_PAPERS = [
   {
-    "id": "kpsc-degree-level-mock-test-01",
+    "id": "kpsc-100-mock-test-2026-set2",
     "kind": "html",
-    "title": "KPSC Degree-Level Mock Test 01 — 100 Questions",
+    "title": "Kerala PSC Main Examination Mock Test — Set 2 (100 Marks)",
     "titleMl": "",
-    "url": "subjects/KPSC_Degree_Level_Mock_Test_01.html",
-    "file": "question-papers/subjects/KPSC_Degree_Level_Mock_Test_01.html",
+    "url": "subjects/kpsc_100_mock_test_2026_set2.html",
+    "file": "question-papers/subjects/kpsc_100_mock_test_2026_set2.html",
     "qs": 101,
     "duration": 0,
     "tag": "BOTH",
     "subject": "",
-    "updated": "2026-12-13 16:03:11"
+    "updated": "2026-12-17 15:05:05"
+  },
+  {
+    "id": "kpsc-100-mock-test-2026",
+    "kind": "html",
+    "title": "KPSC Mock Test – 100 Q (2026 Syllabus)",
+    "titleMl": "",
+    "url": "subjects/kpsc_100_mock_test_2026.html",
+    "file": "question-papers/subjects/kpsc_100_mock_test_2026.html",
+    "qs": 102,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "",
+    "updated": "2026-12-17 15:05:05"
   },
   {
     "id": "qp-002",
@@ -29,7 +42,7 @@ window.KPSC_PAPERS = [
     "qs": 100,
     "duration": 75,
     "tag": "573",
-    "updated": "2026-12-13 16:03:11"
+    "updated": "2026-12-17 15:05:05"
   },
   {
     "id": "qp-001",
@@ -41,7 +54,7 @@ window.KPSC_PAPERS = [
     "qs": 99,
     "duration": 74,
     "tag": "573",
-    "updated": "2026-12-13 16:03:11"
+    "updated": "2026-12-17 15:05:05"
   },
   {
     "id": "qp-573-bio-001",
@@ -53,6 +66,19 @@ window.KPSC_PAPERS = [
     "qs": 25,
     "duration": 12,
     "tag": "573",
+    "updated": "2026-12-17 15:05:05"
+  },
+  {
+    "id": "kpsc-degree-level-mock-test-01",
+    "kind": "html",
+    "title": "KPSC Degree-Level Mock Test 01 — 100 Questions",
+    "titleMl": "",
+    "url": "subjects/KPSC_Degree_Level_Mock_Test_01.html",
+    "file": "question-papers/subjects/KPSC_Degree_Level_Mock_Test_01.html",
+    "qs": 101,
+    "duration": 0,
+    "tag": "BOTH",
+    "subject": "",
     "updated": "2026-12-13 16:03:11"
   },
   {
