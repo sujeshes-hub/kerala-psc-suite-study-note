@@ -7,6 +7,42 @@
    ===================================================================== */
 window.KPSC_PAPERS = [
   {
+    "id": "qp-002",
+    "kind": "json",
+    "title": "Full Length Mock Test 2",
+    "titleMl": "പൂർണ്ണ ദൈർഘ്യ മോക്ക് ടെസ്റ്റ് 2",
+    "url": "../mock-test.html?paper=question-papers/573/qp-573-002-full-mock-2.json",
+    "data": "question-papers/573/qp-573-002-full-mock-2.json",
+    "qs": 100,
+    "duration": 75,
+    "tag": "573",
+    "updated": "2026-12-18 14:54:32"
+  },
+  {
+    "id": "qp-001",
+    "kind": "json",
+    "title": "Full Length Mock Test 1",
+    "titleMl": "പൂർണ്ണ ദൈർഘ്യ മോക്ക് ടെസ്റ്റ് 1",
+    "url": "../mock-test.html?paper=question-papers/573/qp-573-001-full-mock-1.json",
+    "data": "question-papers/573/qp-573-001-full-mock-1.json",
+    "qs": 99,
+    "duration": 74,
+    "tag": "573",
+    "updated": "2026-12-18 14:54:32"
+  },
+  {
+    "id": "qp-573-bio-001",
+    "kind": "json",
+    "title": "Biology & Public Health Mock Test",
+    "titleMl": "ജീവശാസ്ത്രവും പൊതുജനാരോഗ്യവും",
+    "url": "../mock-test.html?paper=question-papers/573/qp-573-bio-001.json",
+    "data": "question-papers/573/qp-573-bio-001.json",
+    "qs": 25,
+    "duration": 12,
+    "tag": "573",
+    "updated": "2026-12-18 14:54:32"
+  },
+  {
     "id": "kpsc-100-mock-test-2026-set2",
     "kind": "html",
     "title": "Kerala PSC Main Examination Mock Test — Set 2 (100 Marks)",
@@ -22,50 +58,14 @@ window.KPSC_PAPERS = [
   {
     "id": "kpsc-100-mock-test-2026",
     "kind": "html",
-    "title": "KPSC Mock Test – 100 Q (2026 Syllabus)",
+    "title": "KPSC Mock Test – 100 Q (2026 Syllabus) (Firebase Sync)",
     "titleMl": "",
     "url": "subjects/kpsc_100_mock_test_2026.html",
     "file": "question-papers/subjects/kpsc_100_mock_test_2026.html",
-    "qs": 102,
+    "qs": 104,
     "duration": 0,
     "tag": "BOTH",
     "subject": "",
-    "updated": "2026-12-17 15:05:05"
-  },
-  {
-    "id": "qp-002",
-    "kind": "json",
-    "title": "Full Length Mock Test 2",
-    "titleMl": "പൂർണ്ണ ദൈർഘ്യ മോക്ക് ടെസ്റ്റ് 2",
-    "url": "../mock-test.html?paper=question-papers/573/qp-573-002-full-mock-2.json",
-    "data": "question-papers/573/qp-573-002-full-mock-2.json",
-    "qs": 100,
-    "duration": 75,
-    "tag": "573",
-    "updated": "2026-12-17 15:05:05"
-  },
-  {
-    "id": "qp-001",
-    "kind": "json",
-    "title": "Full Length Mock Test 1",
-    "titleMl": "പൂർണ്ണ ദൈർഘ്യ മോക്ക് ടെസ്റ്റ് 1",
-    "url": "../mock-test.html?paper=question-papers/573/qp-573-001-full-mock-1.json",
-    "data": "question-papers/573/qp-573-001-full-mock-1.json",
-    "qs": 99,
-    "duration": 74,
-    "tag": "573",
-    "updated": "2026-12-17 15:05:05"
-  },
-  {
-    "id": "qp-573-bio-001",
-    "kind": "json",
-    "title": "Biology & Public Health Mock Test",
-    "titleMl": "ജീവശാസ്ത്രവും പൊതുജനാരോഗ്യവും",
-    "url": "../mock-test.html?paper=question-papers/573/qp-573-bio-001.json",
-    "data": "question-papers/573/qp-573-bio-001.json",
-    "qs": 25,
-    "duration": 12,
-    "tag": "573",
     "updated": "2026-12-17 15:05:05"
   },
   {
