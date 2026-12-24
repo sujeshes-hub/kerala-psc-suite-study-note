@@ -8,12 +8,12 @@ window.MOCK_TESTS_SUBJECTS = [
   {
     "id": "kpsc-100-mock-test-2026",
     "key": "kpsc-100-mock-test-2026",
-    "title": "KPSC Mock Test – 100 Q (2026 Syllabus)",
+    "title": "KPSC Mock Test – 100 Q (2026 Syllabus) (Firebase Sync)",
     "titleMl": "",
     "updated": "2026-12-17 15:05:05",
-    "desc": "102 questions",
+    "desc": "104 questions",
     "file": "kpsc_100_mock_test_2026.html",
-    "qs": 102,
+    "qs": 104,
     "duration": 0,
     "tag": "BOTH",
     "subject": "Uncategorised"
