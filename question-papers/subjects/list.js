@@ -6,6 +6,19 @@
    ===================================================================== */
 window.MOCK_TESTS_SUBJECTS = [
   {
+    "id": "kpsc-100-mock-test-2026-set3",
+    "key": "kpsc-100-mock-test-2026-set3",
+    "title": "Kerala PSC Main Examination Mock Test — Set 3 (100 Marks)",
+    "titleMl": "",
+    "updated": "2026-12-24 14:51:40",
+    "desc": "101 questions",
+    "file": "kpsc_100_mock_test_2026_set3.html",
+    "qs": 101,
+    "duration": 76,
+    "tag": "BOTH",
+    "subject": "Uncategorised"
+  },
+  {
     "id": "kpsc-100-mock-test-2026",
     "key": "kpsc-100-mock-test-2026",
     "title": "KPSC Mock Test – 100 Q (2026 Syllabus) (Firebase Sync)",
