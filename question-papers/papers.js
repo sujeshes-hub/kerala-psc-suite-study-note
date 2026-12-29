@@ -7,17 +7,17 @@
    ===================================================================== */
 window.KPSC_PAPERS = [
   {
-    "id": "kpsc-100-mock-test-2026-set3",
+    "id": "kpsc-100-mock-test-2026-set4-improved",
     "kind": "html",
-    "title": "Kerala PSC Main Examination Mock Test — Set 3 (100 Marks)",
+    "title": "Kerala PSC Main Examination Mock Test — Set 4 (100 Marks)",
     "titleMl": "",
-    "url": "subjects/kpsc_100_mock_test_2026_set3.html",
-    "file": "question-papers/subjects/kpsc_100_mock_test_2026_set3.html",
+    "url": "subjects/kpsc_100_mock_test_2026_set4_improved.html",
+    "file": "question-papers/subjects/kpsc_100_mock_test_2026_set4_improved.html",
     "qs": 101,
     "duration": 76,
     "tag": "BOTH",
     "subject": "",
-    "updated": "2026-12-24 14:51:40"
+    "updated": "2026-12-29 16:17:30"
   },
   {
     "id": "qp-002",
@@ -29,7 +29,7 @@ window.KPSC_PAPERS = [
     "qs": 100,
     "duration": 75,
     "tag": "573",
-    "updated": "2026-12-24 14:51:40"
+    "updated": "2026-12-29 16:17:30"
   },
   {
     "id": "qp-001",
@@ -41,7 +41,7 @@ window.KPSC_PAPERS = [
     "qs": 99,
     "duration": 74,
     "tag": "573",
-    "updated": "2026-12-24 14:51:40"
+    "updated": "2026-12-29 16:17:30"
   },
   {
     "id": "qp-573-bio-001",
@@ -53,6 +53,19 @@ window.KPSC_PAPERS = [
     "qs": 25,
     "duration": 12,
     "tag": "573",
+    "updated": "2026-12-29 16:17:30"
+  },
+  {
+    "id": "kpsc-100-mock-test-2026-set3",
+    "kind": "html",
+    "title": "Kerala PSC Main Examination Mock Test — Set 3 (100 Marks)",
+    "titleMl": "",
+    "url": "subjects/kpsc_100_mock_test_2026_set3.html",
+    "file": "question-papers/subjects/kpsc_100_mock_test_2026_set3.html",
+    "qs": 101,
+    "duration": 76,
+    "tag": "BOTH",
+    "subject": "",
     "updated": "2026-12-24 14:51:40"
   },
   {

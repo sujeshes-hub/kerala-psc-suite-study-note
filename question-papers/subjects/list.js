@@ -6,6 +6,19 @@
    ===================================================================== */
 window.MOCK_TESTS_SUBJECTS = [
   {
+    "id": "kpsc-100-mock-test-2026-set4-improved",
+    "key": "kpsc-100-mock-test-2026-set4-improved",
+    "title": "Kerala PSC Main Examination Mock Test — Set 4 (100 Marks)",
+    "titleMl": "",
+    "updated": "2026-12-29 16:17:30",
+    "desc": "101 questions",
+    "file": "kpsc_100_mock_test_2026_set4_improved.html",
+    "qs": 101,
+    "duration": 76,
+    "tag": "BOTH",
+    "subject": "Uncategorised"
+  },
+  {
     "id": "kpsc-100-mock-test-2026-set3",
     "key": "kpsc-100-mock-test-2026-set3",
     "title": "Kerala PSC Main Examination Mock Test — Set 3 (100 Marks)",
